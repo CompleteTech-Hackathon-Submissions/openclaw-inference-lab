@@ -60,6 +60,41 @@ Reuse decides the answer. A few batches would not repay the search, while a long
 
 The projection assumes pooled stays in place before undo, savings add linearly and no further agent turn is needed. It says nothing about end-to-end performance. To test it, process the same 150,000 batches in fresh labs in a dense control arm and in an arm that includes tuning, keep and restore. Alternate which goes first, repeat, and time each arm from start to last checked result. The projection fails if the tuned arm's total is not lower or any digit differs. Not run.
 
+## Physical laptop studies
+
+Operator-verified physical experiments on a Dell Inspiron 16 Plus 7630 over OpenSSH, recorded without rerunning them. The studies above used disposable control targets on the controller machine. Visual report: [studies/physical/lab.html](studies/physical/lab.html).
+
+| Run | Workload | Result |
+|---|---|---|
+| OC-047 | CPU meter batch | 84.44% [83.93, 85.33] confirmation. Kept, job 128/128, restored. [Field report](studies/physical/field-report.md) |
+| OC-051 | CUDA meter batch | −0.64% [−4.42, +1.09]. Rejected, dense restored. |
+| OC-052 | Guest kernels | Original, candidate, fresh original. Descriptive only, no promotion. |
+
+The runs are never aggregated. The direct browser, CUDA CLI and guest recovery checks are separate operator evidence. Guides: [SYSTEMS.md](SYSTEMS.md).
+
+```mermaid
+sequenceDiagram
+    participant A as OpenClaw agent (Lighthouse)
+    participant S as Six-tool skill
+    participant P as NVIDIA OpenShell proxy
+    participant B as Operator TLS broker + fixed-command OpenSSH
+    participant W as Inspiron worker (isolated, non-root)
+    A->>S: Choose a tool call
+    S->>P: Request
+    alt Denied by policy
+        P-->>S: Refused before the broker
+    else Allowed
+        P->>B: Forward
+        B->>W: Fixed command
+        W-->>B: Verified receipt
+        B-->>P: Receipt
+        P-->>S: Receipt
+    end
+    S-->>A: Result
+```
+
+The operator supplied the SSH transport outside this checkout. This is one enforced route, not a managed cluster, host-wide network sandbox or bare-metal recovery. See the [trust assumptions](studies/physical/lab.html#trust).
+
 ## Regression tests are a different kind of evidence
 
 Isolated boundary tests, without a model, verified both rollback and retention. One SQLite run reached no confirmation and exited 3. A separate run confirmed and exercised undo. Both are preserved: the second does not replace the first. Neither is an agent decision.

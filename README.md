@@ -23,6 +23,12 @@
 
 ---
 
+## New: physical laptop lab
+
+Open **[studies/physical/lab.html](studies/physical/lab.html)** from a local checkout. Three native OpenClaw runs (OC-047, OC-051, OC-052) on a physical Dell Inspiron 16 Plus 7630 over OpenSSH. The CPU change cleared the 15% gate and was restored. The GPU change was rejected. The guest kernel run is descriptive only.
+
+This is different from the earlier overview below, whose two studies ran on **disposable control targets on the controller machine**. See also the [CPU workbench](studies/physical/index.html) and [case study](CASE_STUDY.md#physical-laptop-studies).
+
 ## Start here: the research overview
 
 Open [index.html](index.html) from a local checkout. No server or connection is needed. **The 82% cut was rejected. The 45% cut got the job.**

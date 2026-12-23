@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Physical laptop lab · OpenClaw Device Lab</title>
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement,choice="system";
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  try{var s=window.localStorage.getItem("ct-theme");if(s==="auto")s="system";if(s==="light"||s==="dark"||s==="system")choice=s;}catch(e){}
+  function apply(){
+    root.setAttribute("data-theme",choice==="system"?(mq&&mq.matches?"dark":"light"):choice);
+    document.querySelectorAll("[data-theme-choice]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-choice")===choice));});
+  }
+  root.className="js";
+  apply();
+  if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
+  document.addEventListener("DOMContentLoaded",function(){
+    apply();
+    document.querySelectorAll("[data-theme-choice]").forEach(function(b){b.addEventListener("click",function(){
+      choice=b.getAttribute("data-theme-choice");
+      try{window.localStorage.setItem("ct-theme",choice);}catch(e){}
+      apply();
+    });});
+  });
+}());
+</script>
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--ink:#0F172A;--muted:#475569;--rule:#CBD5E1;--link:#005ADD;--mark:#005ADD;--gold:#835F00;--goldfill:#A87C00;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0F172A;--card:#001F3F;--ink:#F8FAFC;--muted:#C1CFE3;--rule:#2C4A73;--link:#4FC0FF;--mark:#00A7FD;--gold:#FFC300;--goldfill:#FFC300;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0F172A;--card:#001F3F;--ink:#F8FAFC;--muted:#C1CFE3;--rule:#2C4A73;--link:#4FC0FF;--mark:#00A7FD;--gold:#FFC300;--goldfill:#FFC300;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(12px,3.5vw,36px)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--goldfill);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:2}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:12px}
+.brand{margin:0;border-left:4px solid var(--goldfill);padding-left:10px;font-size:.9rem}.brand span{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.controls>span{font-size:.8rem;color:var(--muted)}
+:root:not(.js) .controls{display:none}
+button{font:inherit;font-size:.82rem;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:6px 11px;min-height:34px;cursor:pointer}
+button[aria-pressed="true"]{background:#005ADD;border-color:#005ADD;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0}
+nav a{font-size:.82rem;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.18;margin:0 0 .6rem}
+h1{font-size:clamp(1.7rem,4.8vw,3rem);letter-spacing:-.03em;margin:clamp(18px,3vw,32px) 0 .6rem}
+h1 span{display:block}h1 span+span{color:var(--gold)}
+h2{font-size:clamp(1.25rem,2.6vw,1.7rem);border-top:2px solid var(--ink);padding-top:.8rem}
+h3{font-size:1.05rem}
+section{margin:clamp(34px,5vw,56px) 0}
+.lede{max-width:70ch;margin:0 0 1rem}
+.note,figcaption{font-size:.84rem;color:var(--muted)}
+code,table,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font-size:.86em;overflow-wrap:anywhere}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.gatefig{background:#001F3F;color:#F8FAFC;border-radius:12px;border-top:5px solid #00A7FD;padding:clamp(12px,2.4vw,26px)}
+.gatefig .note,.gatefig figcaption{color:#C7D5E8}
+.lane{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:4px 20px;align-items:center;padding:8px 0;border-bottom:1px solid #2C4A73}
+.lane h2{font-size:.9rem;border:0;padding:0;margin:0}
+.lane strong{display:block;font:700 clamp(1.9rem,5vw,3rem)/1.1 "JetBrains Mono",ui-monospace,monospace;color:#4FC0FF}
+.lane.no strong{color:#FFC300}
+.lane small{display:block;font-size:.8rem;color:#C7D5E8}
+.plot{padding:0 12px;min-width:0}
+.gatefig svg text{fill:#C7D5E8;font-size:12px}
+.gate{stroke:#FFC300;stroke-width:2;stroke-dasharray:6 4}
+.floor{stroke:#2C4A73;stroke-width:1}
+.short{fill:#FFC30017}
+.dot{fill:#00A7FD;fill-opacity:.8}.no .dot{fill:#FFC300}
+.trip{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0 12px;text-align:center;font:600 .82rem "JetBrains Mono",ui-monospace,monospace}
+.trip li{border:2px solid #00A7FD;border-radius:8px;padding:8px 6px;flex:1;min-width:0}
+.trip li.arrow{border:0;flex:0;padding:0}
+.trip li.alt{border-style:dashed}
+@media (max-width:660px){.lane{grid-template-columns:minmax(0,1fr)}.trip{font-size:.72rem;padding:0}}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;align-items:start}
+.two ul,.two ol{padding-left:20px}
+.seq{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:6px}
+.seq .node{fill:var(--bg);stroke:var(--mark);stroke-width:2}
+.seq .enforce{stroke:var(--goldfill);stroke-width:3}
+.seq .wire{fill:none;stroke:var(--ink);stroke-width:2}
+.seq .back{fill:none;stroke:var(--mark);stroke-width:3;stroke-dasharray:7 4}
+.seq .head{fill:var(--ink)}.seq .backhead{fill:var(--mark)}
+.seq text{fill:var(--ink);font-size:14px}
+.seq text.title{font-size:15px;font-weight:700}
+.seq text.stop{fill:var(--gold);font-weight:700}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+caption{text-align:left;padding:8px 10px;font-weight:700}
+th,td{padding:6px 8px;border-top:1px solid var(--rule);text-align:right;vertical-align:top}
+td{white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+table.wordy td{white-space:normal;text-align:left;min-width:8em}
+summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}
+.chartbox .plot{padding:14px 10px 4px 46px}
+.chartbox svg text{fill:var(--muted);font-size:12px}
+.grid{stroke:var(--rule);stroke-width:1}
+.goal{stroke:var(--goldfill);stroke-width:2.5;stroke-dasharray:7 4}
+.swatch{display:inline-block;width:28px;border-top:3px dashed var(--goldfill);vertical-align:middle;margin-right:6px}
+.goalkey{display:block;color:var(--ink);font-weight:600}
+[data-set]{margin-top:18px}
+#projection{margin:18px 0}
+#projection input{font:inherit;color:var(--ink);background:var(--card);min-height:34px;min-width:0}
+#projection input[type="number"]{width:8.5em;border:1px solid var(--rule);border-radius:5px;padding:4px 8px}
+#projection input[type="range"]{width:min(100%,320px);accent-color:var(--mark)}
+#projection-result{font-weight:700}
+:root:not(.js) #projection figure{display:none}
+.trend{stroke:var(--mark);stroke-width:3}
+.trend.debit{stroke-dasharray:7 4}
+.zero{stroke:var(--ink);stroke-width:1.5}
+.even-at{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 4}
+.marker{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.bounds{fill:var(--mark);fill-opacity:.16}
+.median{stroke:var(--mark);stroke-width:2}
+.pt{fill:var(--mark);stroke:var(--mark);stroke-width:2;cursor:pointer}
+.pt.BA{fill:var(--card)}
+.pt:focus{outline:none;stroke:var(--goldfill);stroke-width:5}
+[id^="detail-"]{min-height:3.2em;font-size:.88rem;margin:6px 0}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border-left:4px solid var(--mark);padding:4px 12px;margin:0 0 6px;background:var(--card)}
+.steps li.fail{border-left:8px double var(--goldfill)}
+.direct{border-left:3px dashed var(--rule);padding-left:clamp(10px,2vw,20px)}
+.direct h2{font-size:1.2rem}
+footer{border-top:3px solid #005ADD;padding:16px 0 32px;font-size:.82rem;color:var(--muted)}footer p{margin:.2rem 0}
+@media (max-width:520px){.chartbox svg text.even{display:none}.chartbox{padding:8px 4px}}
+@media print{
+:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--muted:#333;--rule:#bbb;--link:#005ADD;--mark:#005ADD;--gold:#6B4E00;--goldfill:#8A6700;color-scheme:light}
+body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,.controls,.skip{display:none!important}
+.tablewrap{overflow:visible}td{white-space:normal}th,td{padding:2px 4px}
+.gatefig,.seq,.box,tr,.lane{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header><div class="wrap">
+<div class="bar">
+<p class="brand"><strong>OpenClaw Device Lab</strong> <span>by CompleteTech LLC</span></p>
+<div class="controls" role="group" aria-label="Theme">
+<button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+<button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+</div></div>
+<nav aria-label="Sections"><a href="#path">Request path</a><a href="#runs">Three runs</a><a href="#compare">Pairs</a><a href="#direct">Operator checks</a><a href="#recovery">Guest recovery</a><a href="#trust">Trust</a><a href="#next">Next test</a><a href="#evidence">Evidence</a><a href="../../index.html">Earlier overview</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<h1><span>The CPU change cleared the gate.</span> <span>The GPU change did not.</span></h1>
+<p class="lede">Three native OpenClaw runs on a <strong>physical Dell Inspiron 16 Plus 7630</strong>, reached over OpenSSH. The operator verified them. The <a href="../../index.html">earlier overview</a> is different work: its two studies ran on disposable control targets on the controller machine.</p>
+
+<figure class="gatefig" aria-label="Three native runs. CPU passed the 15 percent gate, GPU did not, the guest kernel run had no speed gate.">
+<div class="lane">
+<div><h2>OC-047 · CPU meter batch</h2><strong>84.44%</strong><small>shorter, fresh confirmation, bounds 83.93 to 85.33%. Kept, ran the job, then restored.</small></div>
+<div class="plot"><svg height="66" role="img" aria-label="CPU: all 16 confirmation pairs lie far above the 15 percent gate.">
+<rect class="short" x="0%" y="0" width="22.727%" height="48"/><line class="floor" x1="0%" y1="48" x2="100%" y2="48"/><line class="gate" x1="22.727%" y1="0" x2="22.727%" y2="48"/>
+<g><circle class="dot" cx="88.216%" cy="12" r="4"/><circle class="dot" cx="87.599%" cy="24" r="4"/><circle class="dot" cx="85.393%" cy="36" r="4"/><circle class="dot" cx="83.833%" cy="18" r="4"/><circle class="dot" cx="84.797%" cy="30" r="4"/><circle class="dot" cx="85.697%" cy="10" r="4"/><circle class="dot" cx="85.822%" cy="22" r="4"/><circle class="dot" cx="85.951%" cy="34" r="4"/><circle class="dot" cx="85.688%" cy="40" r="4"/><circle class="dot" cx="85.652%" cy="16" r="4"/><circle class="dot" cx="85.904%" cy="28" r="4"/><circle class="dot" cx="85.958%" cy="40" r="4"/><circle class="dot" cx="85.784%" cy="14" r="4"/><circle class="dot" cx="86.655%" cy="26" r="4"/><circle class="dot" cx="85.935%" cy="38" r="4"/><circle class="dot" cx="85.900%" cy="20" r="4"/></g>
+<text x="9.091%" y="62" text-anchor="middle">0</text><text x="22.727%" y="62" text-anchor="start" dx="3">15% gate</text><text x="100%" y="62" text-anchor="end">100% shorter</text></svg></div>
+</div>
+<div class="lane no">
+<div><h2>OC-051 · CUDA meter batch</h2><strong>−0.64%</strong><small>rejected, bounds −4.42 to +1.09%. 0 of 16 pairs above the gate. Dense kept.</small></div>
+<div class="plot"><svg height="66" role="img" aria-label="GPU: all 16 pairs lie near zero, below the 15 percent gate.">
+<rect class="short" x="0%" y="0" width="22.727%" height="48"/><line class="floor" x1="0%" y1="48" x2="100%" y2="48"/><line class="gate" x1="22.727%" y1="0" x2="22.727%" y2="48"/>
+<g><circle class="dot" cx="3.759%" cy="12" r="4"/><circle class="dot" cx="6.237%" cy="24" r="4"/><circle class="dot" cx="11.371%" cy="36" r="4"/><circle class="dot" cx="8.364%" cy="18" r="4"/><circle class="dot" cx="6.492%" cy="30" r="4"/><circle class="dot" cx="12.002%" cy="10" r="4"/><circle class="dot" cx="9.868%" cy="22" r="4"/><circle class="dot" cx="8.017%" cy="34" r="4"/><circle class="dot" cx="9.455%" cy="40" r="4"/><circle class="dot" cx="8.657%" cy="16" r="4"/><circle class="dot" cx="5.021%" cy="28" r="4"/><circle class="dot" cx="5.076%" cy="40" r="4"/><circle class="dot" cx="10.078%" cy="14" r="4"/><circle class="dot" cx="9.943%" cy="26" r="4"/><circle class="dot" cx="9.101%" cy="38" r="4"/><circle class="dot" cx="8.372%" cy="20" r="4"/></g>
+<text x="9.091%" y="62" text-anchor="middle">0</text><text x="22.727%" y="62" text-anchor="start" dx="3">15% gate</text><text x="100%" y="62" text-anchor="end">100% shorter</text></svg></div>
+</div>
+<div class="lane">
+<div><h2>OC-052 · guest kernel, out and back</h2><small>Descriptive only. No speed gate, no promotion. A fresh original was verified.</small></div>
+<ol class="trip" aria-label="Guest kernels in order"><li>6.12.118<br>original</li><li class="arrow" aria-hidden="true">→</li><li class="alt">6.12.117<br>candidate</li><li class="arrow" aria-hidden="true">→</li><li>6.12.118<br>fresh original</li></ol>
+</div>
+<figcaption>Each dot is one matched pair, measured against its own control. The CPU and GPU lanes are different workloads. They share a percent axis to show the gate, and are never pooled or compared head to head.</figcaption>
+</figure>
+
+<section id="path">
+<h2>The request path of a native run</h2>
+<div class="two">
+<figure class="seq">
+<svg viewBox="0 0 320 466" role="img" aria-labelledby="seq-t seq-d">
+<title id="seq-t">Actual request path and verified receipt</title>
+<desc id="seq-d">A native OpenClaw agent on Lighthouse uses the six-tool skill. Requests pass an enforced NVIDIA OpenShell network proxy, then the operator TLS broker and dedicated fixed-command OpenSSH transport, to an isolated non-root worker on the Inspiron. A verified receipt returns. Denied requests stop at the proxy.</desc>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0L10 5L0 10Z"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="backhead" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="node" x="10" y="8" width="264" height="54" rx="8"/><text class="title" x="142" y="31" text-anchor="middle">1 · Native OpenClaw agent</text><text x="142" y="51" text-anchor="middle">on Lighthouse</text>
+<path class="wire" d="M142 62V90" marker-end="url(#h)"/>
+<rect class="node" x="10" y="92" width="264" height="74" rx="8"/><text class="title" x="142" y="115" text-anchor="middle">2 · Six-tool skill</text><text x="142" y="136" text-anchor="middle">status · baseline · trial</text><text x="142" y="155" text-anchor="middle">keep · restore · job</text>
+<path class="wire" d="M142 166V194" marker-end="url(#h)"/>
+<rect class="node enforce" x="10" y="196" width="264" height="54" rx="8"/><text class="title" x="142" y="219" text-anchor="middle">3 · NVIDIA OpenShell</text><text x="142" y="239" text-anchor="middle">enforced network proxy</text>
+<text class="stop" x="10" y="275">× Blocked</text>
+<path class="wire" d="M142 250V290" marker-end="url(#h)"/>
+<rect class="node" x="10" y="292" width="264" height="54" rx="8"/><text class="title" x="142" y="315" text-anchor="middle">4 · Operator TLS broker</text><text x="142" y="335" text-anchor="middle">+ fixed-command OpenSSH</text>
+<path class="wire" d="M142 346V374" marker-end="url(#h)"/>
+<rect class="node" x="10" y="376" width="264" height="54" rx="8"/><text class="title" x="142" y="399" text-anchor="middle">5 · Inspiron worker</text><text x="142" y="419" text-anchor="middle">isolated, non-root</text>
+<path class="back" d="M274 403H304V35H276" marker-end="url(#r)"/>
+<text x="310" y="456" text-anchor="end">┄ verified receipt back ↑</text>
+</svg>
+</figure>
+<div>
+<p>OpenClaw chooses the tool call. OpenShell decides whether the request may use the network route. The worker checks the grant, measures the work and applies the gates. The receipt returns over the same route.</p>
+<div class="box"><h3>Stopped before the broker</h3><ul><li>Real OpenShell preflights in recovery denied <code>PUT /v1/baseline</code> and a forbidden <code>DELETE</code>.</li><li>In that separate policy check, one allowed status reached SSH. Zero denied execution attempts did.</li></ul></div>
+<p class="note">This is one enforced route. It is not a managed cluster, a host-wide network sandbox or bare-metal recovery. <a href="#trust">Trust assumptions</a>.</p>
+</div>
+</div>
+</section>
+<section id="runs">
+<h2>Three native OpenClaw runs on the laptop</h2>
+<p class="note">Separate studies. Nothing here is added, averaged or pooled across runs.</p>
+
+<h3 id="oc047">OC-047 · CPU: the agent chose packed, confirmed it, then restored dense</h3>
+<p>320 synthetic meter digits per batch. Calls: <code>status → baseline → trial → keep → status → job → restore → status</code>. The keep step ran a fresh confirmation. 8 of 8 calls matched physical SSH calls.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="OC-047 results"><table>
+<caption>Paired median wall-time reduction, packed against dense</caption>
+<thead><tr><th scope="col">phase</th><th scope="col">median</th><th scope="col">paired bounds</th><th scope="col">above 15%</th><th scope="col">AB · BA</th></tr></thead>
+<tbody><tr><td>trial</td><td>84.56%</td><td>84.21 to 84.77%</td><td>16/16</td><td>8/8 · 8/8</td></tr><tr><td>fresh confirmation</td><td>84.44%</td><td>83.93 to 85.33%</td><td>16/16</td><td>8/8 · 8/8</td></tr></tbody></table></div>
+<p>Confirmation median paired absolute saving: 2,511,420 ns per batch. The separate job scored 128/128 and the original dense profile was restored. No saving is accruing, so any payback figure would be hypothetical. This is no LLM or whole-laptop speed claim.</p>
+<p>Full turn 86.830291 s, including 9.506513244 s in SSH.</p>
+<details><summary>SSH time for each of the eight calls</summary><div class="tablewrap" tabindex="0" role="region" aria-label="OC-047 SSH times"><table><thead><tr><th scope="col">call</th><th scope="col">SSH ms</th></tr></thead><tbody>
+<tr><td>1 status</td><td>1083.114</td></tr><tr><td>2 baseline</td><td>806.96</td></tr><tr><td>3 trial</td><td>916.533</td></tr><tr><td>4 keep</td><td>979.184</td></tr><tr><td>5 status</td><td>937.995</td></tr><tr><td>6 job</td><td>949.116</td></tr><tr><td>7 restore</td><td>1149.095</td></tr><tr><td>8 status</td><td>2684.516</td></tr></tbody></table></div></details>
+<p class="note">Source: signed controller <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/b1e09d3"><code>b1e09d3</code></a> with the unchanged signed target CPU subset <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/f3dafe2"><code>f3dafe2</code></a>. <a href="../../PROMPTS.md#oc-047--operator--native-controller--physical-laptop-inference">Exact request</a>.</p>
+
+<div class="box" id="projection">
+<h3>What if the faster profile had stayed?</h3>
+<p><strong>Measured batch result.</strong> Fresh confirmation saved a median 2,511,420 ns per identical 320-digit batch.<br><strong>Hypothetical session benefit.</strong> No savings are retained. The actual run restored dense.</p>
+<div class="controls" role="group" aria-label="Future batches">
+<label for="batches">Future 320-digit batches (0 to 100,000)</label>
+<input id="batches" type="number" min="0" max="100000" step="1" value="1000" inputmode="numeric">
+<input id="batches-range" type="range" min="0" max="100000" step="1" value="1000" aria-label="Future batches slider">
+<button type="button" data-count="1000">1,000</button>
+<button type="button" data-count="34575">Break-even</button>
+<button type="button" data-count="50000">50,000</button>
+</div>
+<p id="projection-result" class="mono" aria-live="polite">1,000 future batches. Projected net deficit 84.318871 s.</p>
+<figure class="chartbox"><div class="plot" id="projection-chart"></div>
+<figcaption>Vertical axis is projected net time in seconds, horizontal axis is future batches. Dashed slope is deficit, solid slope is surplus. Dotted vertical line is break-even. The selected count is a square in deficit and a circle in surplus.</figcaption></figure>
+<p class="note">Hypothetical break-even is 34,575 identical batches. At 1,000 the projected deficit is 84.318871 s. At 50,000 the projected surplus is 38.740709 s.</p>
+<p class="note">Net time is batches × 2,511,420 ns − 86,830,291,000 ns. The full OC-047 OpenClaw turn is subtracted once. It already includes restoration and SSH, so no overlapping span is counted again. This illustration assumes the faster profile remained available without further controller or deployment cost. It does not extend to other tasks or devices.</p>
+</div>
+
+<h3 id="oc051">OC-051 · GPU: rejected, dense kept</h3>
+<p>Unprompted by run or choice IDs, the agent chose <code>status → trial → status</code>: three bound calls over SSH. Dense median 257,548 ns, packed 261,505.5 ns. Paired reduction −0.64% [−4.42, +1.09], 0/8 in each order, so no confirmation ran.</p>
+<p>53 launches, 10,650,880 exact scores. Dense job 128/128. Dense restoration and device cleanup verified. Turn 35.614914 s, including 5.97712676 s in SSH. Same physical workload and trial protocol as the operator CLI check below, but separate observations.</p>
+<p class="note"><a href="../../PROMPTS.md#oc-051--operator--native-controller--physical-laptop-gpu">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a></p>
+
+<h3 id="oc052">OC-052 · Guest: original, candidate, fresh original</h3>
+<p>Unprompted by run or choice IDs, the agent chose <code>status → trial → status</code>: three bound calls over SSH. Each diskless guest changed and restored <code>vm.swappiness</code> (60 → 10 → 60). Three distinct verified challenges, matching CRCs and a fresh inverse. No timeout in this run. The operator prepared the independent guest control.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="OC-052 guest boots"><table>
+<caption>Pipe workload measured after restoration, 4 MiB per sample, seven samples</caption>
+<thead><tr><th scope="col">guest</th><th scope="col">boot ms</th><th scope="col">median ns</th><th scope="col">samples ns</th></tr></thead>
+<tbody><tr><td>6.12.118 original</td><td>740</td><td>1,212,217</td><td>1219601, 1212217, 1199644,<br>1238988, 1199413, 1200799, 1234076</td></tr><tr><td>6.12.117 candidate</td><td>730</td><td>1,195,036</td><td>1222485, 1183448, 1187985,<br>1230547, 1190517, 1195036, 1202716</td></tr><tr><td>6.12.118 fresh original</td><td>740</td><td>1,204,087</td><td>1291386, 1194516, 1193305,<br>1232344, 1196427, 1204087, 1248073</td></tr></tbody></table></div>
+<p>Descriptive only. No sustained gain and no host promotion. The samples were taken with the setting restored, so they say nothing about the effect of the setting. Turn 25.216215 s, including 3.422957537 s in SSH.</p>
+<p class="note"><a href="../../PROMPTS.md#oc-052--operator--native-controller--physical-laptop-guest">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a> · <a href="../../guest/README.md">Guest guide</a></p>
+
+<div class="box"><h3>OC-051 and OC-052 checks</h3><ul>
+<li>Signed release <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/a6015ee3a251857764087b3562856d1a864b2333"><code>a6015ee3a251857764087b3562856d1a864b2333</code></a>, <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51298239132">CI run 51298239132</a> passed.</li>
+<li>In an independent preflight for each, the recovery policy let one status reach SSH and blocked a valid <code>PUT /v1/trial</code> with 403 before SSH. The operator switched policy, not the agent.</li>
+<li>Both reopened receipts matched the original trial replies byte for byte. No controller changes were retained.</li></ul></div>
+</section>
+<section id="compare">
+<h2>Pair by pair against the 15% gate</h2>
+<p>Each pair times A (the original) and B (the candidate) back to back. Reduction is (A − B) / A, so above zero means B was faster. The dashed gold line is the 15% threshold.</p>
+<p class="note"><strong>Confidence limits are paired order-statistic bounds.</strong> Sort the 16 paired reductions and take the 3rd and 14th values. The shaded band spans them and the solid line is the median. Nominal coverage assumes independent, continuous pairs, so drift or serial dependence can make it optimistic. Each chart has its own vertical scale.</p>
+<div class="controls" role="group" aria-label="Native run phase"><span>Native runs</span>
+<button type="button" data-group="native" data-pick="cpu-trial" aria-pressed="false">CPU trial</button>
+<button type="button" data-group="native" data-pick="cpu-confirm" aria-pressed="true">CPU confirmation</button>
+<button type="button" data-group="native" data-pick="gpu" aria-pressed="false">OC-051 GPU</button></div>
+<div id="native-chart" data-show="cpu-confirm"></div>
+<noscript><p>Charts and pair tables need scripts. CPU values are in <a href="matched-pairs.csv">matched-pairs.csv</a>. The other raw values are in <a href="../../PROMPTS.md#oc-053--operator--builder--physical-research-report">the archived OC-053 request</a>.</p></noscript>
+</section>
+<section id="direct" class="direct">
+<h2>Separate direct operator checks</h2>
+<p class="note">The operator ran these on the same laptop, not a native OpenClaw agent. They are supporting checks, kept apart from the three runs above and from each other.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Direct operator checks"><table class="wordy">
+<thead><tr><th scope="col">check</th><th scope="col">median and bounds</th><th scope="col">decision</th><th scope="col">scope</th></tr></thead>
+<tbody>
+<tr><td>Browser WebGL2, dense vs pooled, 320 rows</td><td>0% [−50, 25]</td><td>Rejected. 128/128 job, restored.</td><td>53 batches, 167,680 exact scores. The shipped lab showed ANGLE Vulkan on the RTX 4060 Laptop. The app alone labels the adapter unverified.</td></tr>
+<tr><td>Native CUDA CLI, CC 8.9, control dense vs packed, 320 rows ×64</td><td>−0.40% [−2.68, 1.29]</td><td>Rejected, no qualifying pairs. Dense job 128/128, restored.</td><td>53 launches, 10,650,880 scores. Timing includes transfers and readback.</td></tr>
+</tbody></table></div>
+<p class="note">No energy estimate. Guides: <a href="../../CUDA.md">CUDA.md</a>, <a href="../../accelerator/README.md">browser lab</a>.</p>
+<div class="controls" role="group" aria-label="Direct check"><span>Direct checks</span>
+<button type="button" data-group="direct" data-pick="webgl" aria-pressed="true">WebGL2</button>
+<button type="button" data-group="direct" data-pick="cuda" aria-pressed="false">CUDA CLI</button></div>
+<div id="direct-chart" data-show="webgl"></div>
+
+<h2 id="recovery">Guest recovery, including a deliberate failure</h2>
+<p>Diskless KVM guests inside the Inspiron, driven over SSH. The host stayed on 6.18.64 and its setting did not change.</p>
+<ol class="steps">
+<li>1 · 6.12.118 control. Healthy.</li>
+<li>2 · 6.12.117 trial. Healthy.</li>
+<li>3 · 6.12.118 inverse. Healthy.</li>
+<li class="fail">4 · ✕ 6.12.117 deliberately stalled. The witness never arrived and the boot timed out.</li>
+<li>5 · 6.12.118 recovery. A new original booted and verified.</li>
+</ol>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Guest recovery observations"><table>
+<caption>Operator observations in boot order</caption>
+<thead><tr><th scope="col">boot</th><th scope="col">boot ms</th><th scope="col">seven 4 MiB pipe samples, ns</th></tr></thead>
+<tbody>
+<tr><td>1 control</td><td>738</td><td>1234378, 1202805, 1195369, 1249392,<br>1183582, 1187205, 1209912</td></tr>
+<tr><td>2 trial</td><td>731</td><td>1526925, 1531386, 1509330, 1528877,<br>1562725, 1523393, 1528815</td></tr>
+<tr><td>3 inverse</td><td>734</td><td>1233650, 1228408, 1279085, 1236743,<br>1231171, 1229092, 1238385</td></tr>
+<tr><td>4 stalled</td><td>30091</td><td>none, no witness</td></tr>
+<tr><td>5 recovery</td><td>738</td><td>1235910, 1179894, 1205563, 1192207,<br>1184477, 1204449, 1201398</td></tr>
+</tbody></table></div>
+<p class="note">All four healthy guests changed <code>vm.swappiness</code> 60 → 10 → 60 with verified samples. Boot times include watchdog waiting. The pipe workload runs after restoration, so no speed difference here can be attributed to the setting. No promotion.</p>
+</section>
+
+<section id="trust">
+<h2>Trust assumptions</h2>
+<ul>
+<li><strong>The operator is trusted.</strong> The physical SSH transport was supplied outside this checkout, with the grants, policy switching and isolation. This page cannot verify them.</li>
+<li><strong>The endpoint pins are trusted.</strong> The TLS broker and the dedicated fixed-command OpenSSH route are assumed to reach the intended Inspiron and run only the signed worker.</li>
+<li><strong>Enforcement covers one route.</strong> OpenShell constrains requests sent through its proxy. It does not restrict other processes or other network paths on Lighthouse or the laptop.</li>
+<li><strong>The worker is non-root and isolated as the operator set it up.</strong> Receipts detect mismatches, not a malicious writer with the same user rights.</li>
+<li><strong>Numbers are sanitized operator observations.</strong> Opening this page reruns and probes nothing.</li>
+</ul>
+</section>
+
+<section id="next">
+<h2>One next test</h2>
+<div class="box">
+<p><strong>Repeat the CPU result in one fresh, separately authorized study on the same laptop.</strong> Fix the plan first: the same 320-digit workload, one baseline, one packed trial and one fresh confirmation, then restore dense.</p>
+<p><strong>Falsifier:</strong> the claim that packed clears the gate here fails if the confirmation's lower paired bound is at or below 15%, or if any score or digit differs. An unsteady or drifting run is inconclusive. Do not retry it.</p>
+<p class="note">Proposed, not run.</p>
+</div>
+</section>
+
+<section id="evidence">
+<h2>Open the evidence</h2>
+<div class="two">
+<ul>
+<li><a href="index.html">Detailed CPU workbench</a> (signed, deterministic output)</li>
+<li><a href="field-report.md">CPU field report</a></li>
+<li><a href="matched-pairs.csv">CPU matched pairs CSV</a></li>
+<li><a href="results.svg">CPU results chart</a></li>
+</ul>
+<ul>
+<li><a href="../../PROMPTS.md#oc-047--operator--native-controller--physical-laptop-inference">Operator prompts</a></li>
+<li><a href="../../CASE_STUDY.md#physical-laptop-studies">Case study</a></li>
+<li><a href="../../SYSTEMS.md">SYSTEMS.md</a> and <a href="../../BOUNDARY.md">boundary guide</a></li>
+<li><a href="../../README.md">README</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab · Private</p><p>Innovation at Every Integration</p><p>Offline page. No upload, automatic run, remote asset or device probe. Source links open only if you choose them.</p></div></footer>
+<script type="application/json" id="lab-data">
+{"goal":15,"projection":{"saving_ns":2511420,"turn_ns":86830291000,"max":100000},"sets":[
+{"id":"cpu-trial","group":"native","title":"OC-047 CPU trial, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[0,100],"pairs":[[3002095,457451],[3492934,482954],[3057749,466842],[2974272,466418],[2962840,456568],[2995809,456041],[2963270,453861],[2980275,455678],[2968747,469621],[3018807,464798],[2935942,463292],[2974513,462292],[2953098,470430],[2983103,466337],[2960951,464265],[3011363,465450]]},
+{"id":"cpu-confirm","group":"native","title":"OC-047 CPU fresh confirmation, dense vs packed","b":"packed","unit":"ns","first":"BA","y":[0,100],"pairs":[[4226055,547804],[3371666,459922],[2982628,479254],[3130026,556649],[3565265,596211],[2968585,467049],[2975716,464095],[2967177,458551],[2957020,465540],[2972609,469156],[2966639,459998],[2984687,461008],[2949129,461162],[3154595,463074],[2970874,459655],[2973152,461126]]},
+{"id":"gpu","group":"native","title":"OC-051 CUDA, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[-10,20],"reference":[347385,272015,265796,255509,260546,261008,254313,262671,257004,252644,264098,261758,300182,259168,254643,260891],"pairs":[[254915,269866],[255655,263680],[268101,261378],[255464,257508],[259996,267429],[264529,256057],[258823,256611],[261479,264568],[258284,257250],[260391,261633],[256544,268029],[253382,264571],[265867,262980],[256546,254141],[256812,256784],[255339,257359]]},
+{"id":"webgl","group":"direct","title":"Direct WebGL2, dense vs pooled","b":"pooled","unit":"µs","first":"AB","y":[-90,70],"pairs":[[2500,2600],[3600,1500],[1300,1700],[1800,1800],[1700,3100],[1500,1400],[1800,1800],[1800,2000],[1700,1600],[1600,1200],[1600,1200],[1400,2200],[1600,1300],[700,900],[600,500],[800,1200]]},
+{"id":"cuda","group":"direct","title":"Direct CUDA CLI, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[-10,20],"reference":[265527,256461,254387,254033,255942,259576,267217,254206,253680,258626,258851,259883,267423,260605,255512,257427],"pairs":[[255403,258861],[253591,255641],[264430,256731],[254158,257654],[259329,256966],[261515,255856],[262954,259570],[256002,262848],[255823,258623],[254180,262377],[255092,255046],[262708,261432],[262417,259657],[254174,261526],[257913,262456],[256714,256088]]}
+]}
+</script>
+<script id="lab-core">
+var Lab=(function(){
+"use strict";
+function summary(set,goal){
+  var r=set.pairs.map(function(p){return 100*(p[0]-p[1])/p[0];});
+  var s=r.slice().sort(function(x,y){return x-y;});
+  var other=set.first==="AB"?"BA":"AB";
+  // Outward rounding, as the field reports print it: median and low bound down, high bound up.
+  return {reductions:r,median:Math.floor(50*(s[7]+s[8]))/100,low:Math.floor(100*s[2])/100,high:Math.ceil(100*s[13])/100,
+    above:r.filter(function(v){return v>goal;}).length,
+    order:r.map(function(v,i){return i%2?other:set.first;})};
+}
+// Hypothetical session net. Whole microseconds round surplus down and deficit up.
+function project(count,p){
+  if(!Number.isSafeInteger(count)||count<0||count>p.max)return null;
+  var net=count*p.saving_ns-p.turn_ns;
+  return {net:net,us:Math.floor(net/1000),breakEven:Math.ceil(p.turn_ns/p.saving_ns)};
+}
+return {summary:summary,project:project};
+}());
+</script>
+<script>
+(function(){
+"use strict";
+if(!window.document)return;
+var data=JSON.parse(document.getElementById("lab-data").textContent);
+var NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,text){var n=document.createElement(tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;return n;}
+function sv(parent,tag,attrs,text){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
+function num(v){return v.toLocaleString("en-US");}
+function pc(v){return (v<0?"−":"")+Math.abs(v).toFixed(2)+"%";}
+function build(set){
+  var s=Lab.summary(set,data.goal),lo=set.y[0],hi=set.y[1],H=240;
+  function y(v){return (hi-v)/(hi-lo)*H;}
+  function x(i){return ((i+0.5)/16*100)+"%";}
+  var box=el("article",{id:"set-"+set.id,"data-set":set.id});
+  box.appendChild(el("h3",{},set.title));
+  box.appendChild(el("p",{},"Median "+pc(s.median)+", bounds "+pc(s.low)+" to "+pc(s.high)+", "+s.above+" of 16 above 15%."));
+  var fig=el("figure",{"class":"box chartbox"}),plot=el("div",{"class":"plot"});
+  var svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("height",H+40);svg.setAttribute("role","group");
+  svg.setAttribute("aria-label",set.title+". Vertical axis paired reduction in percent, horizontal axis pair number.");
+  sv(svg,"rect",{"class":"bounds",x:"0%",width:"100%",y:y(s.high),height:Math.max(1,y(s.low)-y(s.high))});
+  var step=(hi-lo)>60?25:10;
+  for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){
+    sv(svg,"line",{"class":"grid",x1:"0%",x2:"100%",y1:y(v),y2:y(v)});
+    sv(svg,"text",{x:-6,y:y(v)+4,"text-anchor":"end"},(v<0?"−":"")+Math.abs(v)+"%");
+  }
+  sv(svg,"line",{"class":"median",x1:"0%",x2:"100%",y1:y(s.median),y2:y(s.median)});
+  sv(svg,"line",{"class":"goal",x1:"0%",x2:"100%",y1:y(data.goal),y2:y(data.goal)});
+  var detail=el("p",{id:"detail-"+set.id,"class":"mono","aria-live":"polite"},"Focus or tap a point for its raw times.");
+  s.reductions.forEach(function(r,i){
+    var text="Pair "+(i+1)+" "+s.order[i]+": A dense "+num(set.pairs[i][0])+" "+set.unit+", B "+set.b+" "+num(set.pairs[i][1])+" "+set.unit+", reduction "+pc(r);
+    var c=sv(svg,"circle",{"class":"pt "+s.order[i],cx:x(i),cy:y(r),r:6,tabindex:"0",role:"img","aria-label":text});
+    sv(c,"title",{},text);
+    function show(){detail.textContent=text;}
+    c.addEventListener("focus",show);c.addEventListener("click",show);c.addEventListener("mouseenter",show);
+    sv(svg,"text",{"class":i%2?"even":"odd",x:x(i),y:H+18,"text-anchor":"middle"},i+1);
+  });
+  sv(svg,"text",{x:"50%",y:H+36,"text-anchor":"middle"},"pair number (run order)");
+  plot.appendChild(svg);fig.appendChild(plot);fig.appendChild(detail);
+  var caption=el("figcaption",{}),key=el("span",{"class":"goalkey"});
+  key.appendChild(el("span",{"class":"swatch","aria-hidden":"true"}));
+  key.appendChild(document.createTextNode("Gold dashed line is the 15% threshold"));
+  caption.appendChild(key);
+  caption.appendChild(document.createTextNode("Vertical: paired reduction (A − B) / A. ● AB pair, ○ BA pair. Solid line: median. Shade: paired bounds."));
+  fig.appendChild(caption);
+  box.appendChild(fig);
+  var d=el("details",{});d.appendChild(el("summary",{},"Raw numbers, all 16 pairs"));
+  var wrap=el("div",{"class":"tablewrap",tabindex:"0",role:"region","aria-label":set.title+" raw numbers"}),t=el("table",{});
+  t.appendChild(el("caption",{},set.title+", "+set.unit));
+  var head=el("tr",{}),thead=el("thead",{}),body=el("tbody",{});
+  var cols=["pair","order","A "+set.unit,"B "+set.unit,"reduction"];if(set.reference)cols.push("reference "+set.unit);
+  cols.forEach(function(c){head.appendChild(el("th",{scope:"col"},c));});thead.appendChild(head);t.appendChild(thead);
+  set.pairs.forEach(function(p,i){
+    var row=el("tr",{}),cells=[i+1,s.order[i],num(p[0]),num(p[1]),pc(s.reductions[i])];if(set.reference)cells.push(num(set.reference[i]));
+    cells.forEach(function(c){row.appendChild(el("td",{},String(c)));});body.appendChild(row);
+  });
+  t.appendChild(body);wrap.appendChild(t);d.appendChild(wrap);box.appendChild(d);
+  return box;
+}
+data.sets.forEach(function(set){document.getElementById(set.group+"-chart").appendChild(build(set));});
+(function(){
+  var p=data.projection,H=200,TOP=180,BOTTOM=-100;
+  var input=document.getElementById("batches"),range=document.getElementById("batches-range"),result=document.getElementById("projection-result");
+  function x(n){return (n/p.max*100)+"%";}
+  function y(s){return (TOP-s)/(TOP-BOTTOM)*H;}
+  function at(n){return (n*p.saving_ns-p.turn_ns)/1e9;}
+  var svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("height",H+40);svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Hypothetical net time rises with future batches and crosses zero at 34,575.");
+  [-100,0,100].forEach(function(v){
+    sv(svg,"line",{"class":v?"grid":"zero",x1:"0%",x2:"100%",y1:y(v),y2:y(v)});
+    sv(svg,"text",{x:-6,y:y(v)+4,"text-anchor":"end"},(v<0?"−":"")+Math.abs(v)+" s");
+  });
+  var cross=p.turn_ns/p.saving_ns;
+  sv(svg,"line",{"class":"trend debit",x1:"0%",y1:y(at(0)),x2:x(cross),y2:y(0)});
+  sv(svg,"line",{"class":"trend",x1:x(cross),y1:y(0),x2:"100%",y2:y(at(p.max))});
+  sv(svg,"line",{"class":"even-at",x1:x(cross),x2:x(cross),y1:0,y2:H});
+  [[0,"start"],[p.max/2,"middle"],[p.max,"end"]].forEach(function(t){sv(svg,"text",{x:x(t[0]),y:H+18,"text-anchor":t[1]},num(t[0]));});
+  sv(svg,"text",{x:"50%",y:H+36,"text-anchor":"middle"},"future identical batches");
+  var circle=sv(svg,"circle",{"class":"marker",r:7}),square=sv(svg,"rect",{"class":"marker",width:12,height:12,transform:"translate(-6,-6)"});
+  document.getElementById("projection-chart").appendChild(svg);
+  function show(text){
+    var count=/^\d+$/.test(text)?Number(text):NaN,r=Lab.project(count,p);
+    circle.style.display=square.style.display="none";
+    input.setAttribute("aria-invalid",String(!r));
+    if(!r){result.textContent="Enter a whole number from 0 to "+num(p.max)+".";return;}
+    range.value=count;
+    var mark=r.net<0?square:circle;
+    mark.setAttribute(r.net<0?"x":"cx",x(count));mark.setAttribute(r.net<0?"y":"cy",y(r.net/1e9));mark.style.display="";
+    result.textContent=num(count)+" future batches. Projected net "+(r.net<0?"deficit ":"surplus ")+(Math.abs(r.us)/1e6).toFixed(6)+" s.";
+  }
+  function set(value){input.value=value;show(String(value));}
+  input.addEventListener("input",function(){show(input.value);});
+  range.addEventListener("input",function(){set(range.value);});
+  document.querySelectorAll("[data-count]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-count"));});});
+  show(input.value);
+}());
+function pick(button){
+  var group=button.getAttribute("data-group"),id=button.getAttribute("data-pick");
+  data.sets.forEach(function(set){if(set.group===group)document.getElementById("set-"+set.id).hidden=set.id!==id;});
+  document.querySelectorAll('[data-group="'+group+'"]').forEach(function(b){b.setAttribute("aria-pressed",String(b===button));});
+}
+document.querySelectorAll("[data-pick]").forEach(function(b){
+  b.addEventListener("click",function(){pick(b);});
+  if(b.getAttribute("aria-pressed")==="true")pick(b);
+});
+var closed=[],hidden=[];
+window.addEventListener("beforeprint",function(){
+  closed=Array.prototype.filter.call(document.querySelectorAll("details"),function(d){return !d.open;});closed.forEach(function(d){d.open=true;});
+  hidden=Array.prototype.filter.call(document.querySelectorAll("[data-set]"),function(n){return n.hidden;});hidden.forEach(function(n){n.hidden=false;});
+});
+window.addEventListener("afterprint",function(){closed.forEach(function(d){d.open=false;});hidden.forEach(function(n){n.hidden=true;});});
+}());
+</script>
+</body>
+</html>
