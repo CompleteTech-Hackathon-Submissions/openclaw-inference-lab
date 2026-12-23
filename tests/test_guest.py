@@ -1,6 +1,7 @@
 """OC-045. Synthetic bytes and subprocess doubles only; never invoke QEMU, gcc or init."""
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -111,6 +112,69 @@ class Protocol(unittest.TestCase):
             proc.wait.assert_called_once_with(timeout=2)
 
 
+class Admission(unittest.TestCase):
+    def admit(self, *, uid=65534, mode=0o100555, executable=True, mount=os.ST_RDONLY,
+              symlink=False, swapped=False, data=b'approved', version='11.1.2'):
+        info = Mock(st_uid=uid, st_mode=mode, st_dev=1, st_ino=2)
+        opened = Mock(st_uid=uid, st_mode=mode, st_dev=1, st_ino=3) if swapped else info
+        kvm = Mock(st_mode=0o20660, st_rdev=os.makedev(10, 232))
+
+        def open_fixed(path, flags):
+            if path == '/dev/kvm':
+                return 42
+            self.assertEqual(path, '/usr/bin/qemu-system-x86_64')
+            self.assertTrue(flags & os.O_NOFOLLOW)
+            if symlink:
+                raise OSError('symlink')
+            return 41
+
+        banner = f'QEMU emulator version {version}\nCopyright\n'.encode()
+        self.probe = Mock(return_value=('clean', banner))
+        with (patch.object(vm, 'QEMU_11_SHA256', hashlib.sha256(b'approved').hexdigest()),
+              patch.object(vm.os, 'stat', return_value=info), patch.object(vm.os, 'access', return_value=executable),
+              patch.object(vm.os, 'open', side_effect=open_fixed), patch.object(vm.os, 'close'),
+              patch.object(vm.os, 'fdopen', return_value=BytesIO(data)),
+              patch.object(vm.os, 'fstat', side_effect=lambda fd: opened if fd == 41 else kvm),
+              patch.object(vm.os, 'fstatvfs', return_value=Mock(f_flag=mount), side_effect=OSError if mount is None else None),
+              patch.object(vm.fcntl, 'ioctl', return_value=12), patch.object(vm.os.path, 'isfile', return_value=True),
+              patch.object(vm, '_sealed', return_value=nullcontext(43)), patch.object(vm, '_watch', self.probe),
+              ExitStack() as lifetime):
+            fd = vm._capabilities(40, lifetime)
+            self.probe.assert_called_once_with([vm.QEMU, '-no-user-config', '-version'], (40,), 3, pinned=fd)
+            return fd
+
+    def test_exact_pin_and_legacy_are_separate(self):
+        self.assertEqual(vm.QEMU_11_SHA256, '86b23d46eb6af7a8e0bd959b1ba76d34646c89ab69749747e58a3df3fa62083c')
+        for uid in (0, 65534):
+            self.assertEqual(self.admit(uid=uid), 41)
+        self.assertIsNone(self.admit(uid=0, mode=0o100755, mount=0, version='7.2.9 (distribution)'))
+        self.assertIsNone(self.admit(uid=0, data=b'legacy', version='7.2'))
+        for case in [dict(version='11.1.20'), dict(version='11.1.2-rc1'), dict(version='7.2.0'),
+                     dict(uid=0, version='7.2.0'), dict(uid=0, data=b'other'), dict(uid=0, mount=0),
+                     dict(uid=0, mode=0o100755), dict(uid=0, symlink=True)]:
+            with self.subTest(case), self.assertRaisesRegex(vm.Refused, 'unsupported_qemu'):
+                self.admit(**case)
+
+    def test_untrusted_files_never_reach_version_probe(self):
+        for case in [dict(data=b'substitute'), dict(mount=0), dict(mount=None), dict(symlink=True),
+                     dict(swapped=True), dict(uid=1000), dict(mode=0o100755), dict(mode=0o40555),
+                     dict(executable=False), dict(uid=0, mode=0o100777, version='7.2'),
+                     dict(data=b'legacy', version='7.2')]:
+            with self.subTest(case), self.assertRaisesRegex(vm.Refused, 'untrusted_qemu'):
+                self.admit(**case)
+            self.probe.assert_not_called()
+
+    def test_pinned_boot_executes_verified_descriptor(self):
+        with (patch.object(vm, '_sealed', side_effect=[nullcontext(15), nullcontext(16)]),
+              patch.object(vm.selectors, 'DefaultSelector') as selector, patch.object(vm.subprocess, 'Popen') as start):
+            selector.return_value.__enter__.return_value.get_map.return_value = {}
+            start.return_value.wait.return_value = 0
+            vm._launch(14, b'kernel', b'archive', 41)
+            self.assertEqual(start.call_args.args[0][0], vm.QEMU)
+            self.assertEqual(start.call_args.kwargs['executable'], '/proc/self/fd/41')
+            self.assertEqual(start.call_args.kwargs['pass_fds'], (14, 15, 16, 41))
+
+
 class Controller(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -131,7 +195,7 @@ class Controller(unittest.TestCase):
         self.grant.chmod(0o500)
         self.lab = vm.GuestLab(self.home)
         self.enterContext(patch.object(vm, '_platform'))
-        self.caps = self.enterContext(patch.object(vm, '_capabilities'))
+        self.caps = self.enterContext(patch.object(vm, '_capabilities', return_value=None))
         self.launch = self.enterContext(patch.object(vm, '_launch', side_effect=self.fake))
         self.enterContext(patch.object(vm.secrets, 'token_hex', side_effect=lambda n: f'{len(self.history())+1:032x}'))
         self.effects = []
@@ -147,7 +211,7 @@ class Controller(unittest.TestCase):
     def history(self):
         return json.loads(self.log.read_bytes())['boots']
 
-    def fake(self, lock, image, ramdisk):
+    def fake(self, lock, image, ramdisk, pinned):
         last = self.history()[-1]
         self.assertEqual(last['result'], 'pending')
         release = self.pins[last['kernel']]['release']

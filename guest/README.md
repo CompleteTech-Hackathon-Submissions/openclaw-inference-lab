@@ -17,6 +17,8 @@ The new tests use synthetic bytes, real private journal files, pipes and a forke
 
 Use an isolated x86_64 Linux account with trusted system QEMU 7.2, firmware, `/dev/kvm` access (API 12), procfs, sealed memfds, static glibc and gcc. No root, downloads, mounts, credentials or network. Use a trusted local filesystem with directory flock, atomic rename and fsync. Keep **all** files and output outside Git. Use an existing private temporary directory outside the source tree. Stop on any error.
 
+**NixOS / Bubblewrap exception:** the same CLI also accepts exactly QEMU 11.1.2 at `/usr/bin/qemu-system-x86_64` with the compiled-in SHA-256 pin, regular non-symlink mode 0555, executable on a read-only mount and owned by UID 0 or unmapped-root UID 65534. Probe and boots use the verified descriptor. No path or policy override; the 7.2 route still requires root ownership.
+
 From the checkout, set `CONTROL` and `CANDIDATE` to absolute paths for the two approved local bzImage inputs and `CONTROL_SHA256` and `CANDIDATE_SHA256` to their **independently approved** lowercase hex hashes, not values learned from the staged copies. Inspect the C source before building. Use a new private directory per authorization, not to reset a failed run.
 
 ```sh

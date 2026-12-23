@@ -1,7 +1,7 @@
 """Optional diskless KVM lane. Operator binds GuestLab; expose only act(action)."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import ctypes
 import hashlib
 import json
@@ -25,6 +25,7 @@ if sys.platform == 'linux':
 
 Action = Literal['status', 'baseline', 'trial', 'drill', 'recover']
 QEMU = '/usr/bin/qemu-system-x86_64'
+QEMU_11_SHA256 = '86b23d46eb6af7a8e0bd959b1ba76d34646c89ab69749747e58a3df3fa62083c'
 SECONDS, OUTPUT, LIMIT = 30, 65536, 10
 CAPS = {'baseline': 2, 'trial': 2, 'drill': 1}
 ALTERNATE = ('trial', 'drill')
@@ -166,7 +167,7 @@ def _sealed(data):
         os.close(fd)
 
 
-def _watch(argv, fds, seconds):
+def _watch(argv, fds, seconds, *, pinned=None):
     """Single-threaded controller only. Bound both pipes, discard stderr, always reap."""
     parent = os.getpid()
     prctl = ctypes.CDLL(None).prctl
@@ -181,7 +182,11 @@ def _watch(argv, fds, seconds):
     serial = bytearray()
     total = 0
     with selectors.DefaultSelector() as sel:
-        p = subprocess.Popen(argv, cwd='/', env={'LC_ALL': 'C'}, pass_fds=fds, start_new_session=True,
+        # Execute the same open inode for the version probe and every pinned boot.
+        executable = None if pinned is None else f'/proc/self/fd/{pinned}'
+        if pinned is not None:
+            fds = (*fds, pinned)
+        p = subprocess.Popen(argv, executable=executable, cwd='/', env={'LC_ALL': 'C'}, pass_fds=fds, start_new_session=True,
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              preexec_fn=arm, bufsize=0)
         try:
@@ -228,13 +233,31 @@ def _platform():
     _need(len(os.listdir('/proc/self/task')) == 1, 'single_thread_required')
 
 
-def _capabilities(lock):
+def _pinned_qemu(info, lifetime):
+    if info.st_uid not in (0, 65534) or stat.S_IMODE(info.st_mode) != 0o555:
+        return None
+    try:
+        fd = os.open(QEMU, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        f = lifetime.enter_context(os.fdopen(fd, 'rb'))
+        opened = os.fstat(fd)
+        if (os.path.samestat(info, opened) and opened.st_mode == info.st_mode and opened.st_uid == info.st_uid
+                and os.fstatvfs(fd).f_flag & os.ST_RDONLY
+                and hashlib.file_digest(f, 'sha256').hexdigest() == QEMU_11_SHA256):
+            return fd
+    except OSError:
+        pass  # no proof; only the original trusted 7.2 route can still qualify
+    return None
+
+
+def _capabilities(lock, lifetime):
     try:
         info = os.stat(QEMU)
     except OSError:
         raise Refused('qemu_unavailable') from None
-    _need(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o6022
-          and os.access(QEMU, os.X_OK), 'untrusted_qemu')
+    _need(stat.S_ISREG(info.st_mode) and os.access(QEMU, os.X_OK), 'untrusted_qemu')
+    pinned = _pinned_qemu(info, lifetime)
+    legacy = info.st_uid == 0 and not info.st_mode & 0o6022
+    _need(pinned is not None or legacy, 'untrusted_qemu')
     try:
         kvm = os.open('/dev/kvm', os.O_RDWR | os.O_NOFOLLOW)
     except OSError:
@@ -247,18 +270,21 @@ def _capabilities(lock):
         os.close(kvm)
     with _sealed(b'probe') as fd:
         _need(os.path.isfile(f'/proc/self/fd/{fd}'), 'memfd_required')
-    exit_kind, version = _watch([QEMU, '-no-user-config', '-version'], (lock,), 3)
-    _need(exit_kind == 'clean' and re.match(rb'QEMU emulator version 7\.2(?:\.|\s)', version), 'unsupported_qemu')
+    exit_kind, version = _watch([QEMU, '-no-user-config', '-version'], (lock,), 3, pinned=pinned)
+    matches = (version.partition(b'\n')[0] == b'QEMU emulator version 11.1.2' if pinned is not None
+               else re.match(rb'QEMU emulator version 7\.2(?:\.|\s)', version))
+    _need(exit_kind == 'clean' and matches, 'unsupported_qemu')
+    return pinned
 
 
-def _launch(lock, kernel, ramdisk):
+def _launch(lock, kernel, ramdisk, pinned=None):
     with _sealed(kernel) as k, _sealed(ramdisk) as r:
         args = [QEMU, '-no-user-config', '-nodefaults', '-machine', 'pc-i440fx-7.2,accel=kvm',
                 '-cpu', 'qemu64', '-smp', '1', '-m', '384M', '-display', 'none', '-nic', 'none',
                 '-monitor', 'none', '-parallel', 'none', '-serial', 'stdio', '-no-reboot',
                 '-kernel', f'/proc/self/fd/{k}', '-initrd', f'/proc/self/fd/{r}',
                 '-append', 'console=ttyS0,115200n8 quiet loglevel=0 rdinit=/init panic=-1']
-        return _watch(args, (lock, k, r), SECONDS)
+        return _watch(args, (lock, k, r), SECONDS, pinned=pinned)
 
 
 def _expected_crc():
@@ -327,7 +353,7 @@ def _history(state, pins):
     return data['boots']
 
 
-def _attempt(state, pins, boots, images, step):
+def _attempt(state, pins, boots, images, pinned, step):
     role = 'candidate' if step in ALTERNATE else 'control'
     token = secrets.token_hex(16)
     commitment = _sha(token.encode('ascii'))
@@ -338,7 +364,7 @@ def _attempt(state, pins, boots, images, step):
     drill = step == 'drill'
     start = time.monotonic_ns()
     try:
-        kind, serial = _launch(state, images[role], _initramfs(images['init'], token, drill))
+        kind, serial = _launch(state, images[role], _initramfs(images['init'], token, drill), pinned)
     except (OSError, subprocess.SubprocessError):
         kind, serial = 'launch_failed', b''
     record['wall_ms'] = (time.monotonic_ns() - start) // 1_000_000
@@ -361,7 +387,7 @@ class GuestLab:
         _platform()
         with (_directory(self._home, 0o700) as root,
               _directory('state', 0o700, root) as state,
-              _directory('grant', 0o500, root) as grant):
+              _directory('grant', 0o500, root) as grant, ExitStack() as lifetime):
             try:
                 fcntl.flock(state, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
@@ -374,7 +400,7 @@ class GuestLab:
             last = boots[-1] if boots else None
             unfinished = last and (last['result'] == 'pending' or last['step'] in ALTERNATE)
             images = _images(grant, pins, unfinished or action == 'recover')
-            _capabilities(state)
+            pinned = _capabilities(state, lifetime)
 
             def blocked():
                 return bool(boots and (boots[-1]['kernel'] != 'control' or boots[-1]['result'] != 'verified'))
@@ -387,7 +413,7 @@ class GuestLab:
                               remaining_boots=LIMIT - len(boots), pins=pins, boots=boots)
 
             def boot(step):
-                return _attempt(state, pins, boots, images, step)
+                return _attempt(state, pins, boots, images, pinned, step)
 
             if preparing:
                 _commit(state, pins, boots)
