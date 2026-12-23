@@ -12,7 +12,7 @@ def binding(mask):
 
 
 def local_seal(head, private):
-    # Keep OC-032 standalone seals compatible. Neither private binding enters public replay.
+    # Keep OC-020 standalone seals compatible. Neither private binding enters public replay.
     parts = [head, private['mask_binding']]
     if 'grant_binding' in private:
         parts.append(private['grant_binding'])

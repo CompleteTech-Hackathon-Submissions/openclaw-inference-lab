@@ -1,12 +1,12 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**OC-028 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-023 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
+**OC-016 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-011 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
 
 ### Reviewer path
 
-1. **Refusal:** [OC-024](PROMPTS.md) stopped at OpenShell. Only status reached SSH. The separate integration test also checked zero origin HTTP, SSH and file deltas for denied baseline and keep.
-2. **Decision:** [OC-025 and OC-026](REPRODUCIBILITY.md#native-operator-session) distinguish a rejected unstable report from two independently recomputed compression confirmations. Review each against its own control.
-3. **Undo:** OC-027 reopened three workers on the same target, restored one and matched all three fingerprints. The report was already original. See [sequence](README.md#who-decided-what) and [trust limits](BOUNDARY.md#scope-and-trust).
+1. **Refusal:** [OC-012](PROMPTS.md) stopped at OpenShell. Only status reached SSH. The separate integration test also checked zero origin HTTP, SSH and file deltas for denied baseline and keep.
+2. **Decision:** [OC-013 and OC-014](REPRODUCIBILITY.md#native-operator-session) distinguish a rejected unstable report from two independently recomputed compression confirmations. Review each against its own control.
+3. **Undo:** OC-015 reopened three workers on the same target, restored one and matched all three fingerprints. The report was already original. See [sequence](README.md#who-decided-what) and [trust limits](BOUNDARY.md#scope-and-trust).
 
 Stop for review. The broader roadmap below is not a list of verified capabilities. Whole-sandbox confinement, general remote hardware, lease-based recovery and system tuning remain outside this acceptance. Presentation is separate.
 

@@ -33,9 +33,9 @@
 
   <!-- Chapter labels -->
   <g fill="#F8FAFC" fill-opacity="0.72" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-    <text x="40" y="200">OC-024 · recover</text>
-    <text x="40" y="364">OC-026 · tune</text>
-    <text x="40" y="644">OC-027 · recover</text>
+    <text x="40" y="200">OC-012 · recover</text>
+    <text x="40" y="364">OC-014 · tune</text>
+    <text x="40" y="644">OC-015 · recover</text>
   </g>
 
   <!-- Refused call -->
@@ -90,7 +90,7 @@
   </g>
   <path d="M772 344h136v22h-136zM756 460h68v20h-68z" fill="#0F172A"/>
   <g font-size="16" text-anchor="middle">
-    <text x="840" y="360" fill="#F8FAFC" fill-opacity="0.72" textLength="128" lengthAdjust="spacingAndGlyphs">2 kept in OC-026</text>
+    <text x="840" y="360" fill="#F8FAFC" fill-opacity="0.72" textLength="128" lengthAdjust="spacingAndGlyphs">2 kept in OC-014</text>
     <text x="792" y="475" fill="#00A7FD" textLength="52" lengthAdjust="spacingAndGlyphs">undone</text>
     <text x="780" y="790" fill="#F8FAFC" font-weight="600">original</text>
   </g>

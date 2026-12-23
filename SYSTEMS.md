@@ -1,4 +1,4 @@
-# OC-050 · guarded systems comparison
+# OC-038 · guarded systems comparison
 
 **Separate operator exercise, not a rehearsal step.** [Normal offline setup](NATIVE.md) and the [disposable proxy lab](BOUNDARY.md) provision neither a systems grant nor devices. Leave them unchanged. Check the signed build first with the existing non-root offline suites (`python3 -B -m unittest discover -s tests -v` and `node --test tests/plugin.test.mjs`). Test doubles do not establish physical results or policy enforcement.
 

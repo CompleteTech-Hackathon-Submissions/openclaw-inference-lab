@@ -23,9 +23,11 @@
 
 ---
 
+[OC-001 · initial request](PROMPTS.md#oc-001--operator--builder--initial-request)
+
 ## New: physical laptop lab
 
-Open **[studies/physical/lab.html](studies/physical/lab.html)** from a local checkout. Three native OpenClaw runs (OC-047, OC-051, OC-052) on a physical Dell Inspiron 16 Plus 7630 over OpenSSH. The CPU change cleared the 15% gate and was restored. The GPU change was rejected. The guest kernel run is descriptive only.
+Open **[studies/physical/lab.html](studies/physical/lab.html)** from a local checkout. Three native OpenClaw runs (OC-035, OC-039, OC-040) on a physical Dell Inspiron 16 Plus 7630 over OpenSSH. The CPU change cleared the 15% gate and was restored. The GPU change was rejected. The guest kernel run is descriptive only.
 
 This is different from the earlier overview below, whose two studies ran on **disposable control targets on the controller machine**. See also the [CPU workbench](studies/physical/index.html) and [case study](CASE_STUDY.md#physical-laptop-studies).
 
@@ -38,7 +40,7 @@ Reading path for a developer:
 1. [Overview](index.html): paired reductions, rank intervals, the 15% goal and each phase.
 2. Study 1, packed rejected: [report](reports/field-report.md), [CSV](reports/matched-pairs.csv), [workbench](reports/index.html).
 3. Study 2, pooled confirmed, kept, then restored: [report](studies/pooled/field-report.md), [CSV](studies/pooled/matched-pairs.csv), [workbench](studies/pooled/index.html).
-4. [Case study](CASE_STUDY.md) for calls, policy and sources, and [OC-041 and OC-042](PROMPTS.md#oc-041--operator--native-controller--tune--pooled) for the exact requests.
+4. [Case study](CASE_STUDY.md) for calls, policy and sources, and [OC-029 and OC-030](PROMPTS.md#oc-029--operator--native-controller--tune--pooled) for the exact requests.
 5. Offline checks: `/usr/bin/python3 -B -m unittest tests.test_overview -v` compares the overview with the checked-in CSV and report numbers.
 
 The two studies used separate disposable CPU labs and are never pooled. The classifier is tiny and synthetic. Neither study supports a physical GPU or whole-system claim.
@@ -49,7 +51,7 @@ A CompleteTech LLC lab where OpenClaw tunes a bounded workload, the target measu
 
 **Evidence:** [signed release `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [disconnected CI run](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51253978641) · [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) · [native turns](REPRODUCIBILITY.md#native-operator-session). These are separate evidence. The opt-in OpenShell and pinned SSH route was independently accepted on that release. Local operation remains the default.
 
-One actual operator request, [OC-026](PROMPTS.md#oc-026--operator--native-controller--tune--compression):
+One actual operator request, [OC-014](PROMPTS.md#oc-014--operator--native-controller--tune--compression):
 
 > Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
 
@@ -82,11 +84,11 @@ sequenceDiagram
     participant P as OpenShell
     participant B as TLS broker
     participant T as SSH target
-    Note over C,P: OC-024 · recover
+    Note over C,P: OC-012 · recover
     C->>P: Report baseline
     P-->>C: HTTP 403 · stop
     Note over B,T: No baseline forwarded
-    Note over C,P: OC-026 · tune
+    Note over C,P: OC-014 · tune
     C->>P: Choose trial 3
     P->>B: Allow
     B->>T: Test 3 workers against 2
@@ -97,7 +99,7 @@ sequenceDiagram
     P->>B: Allow
     B->>T: Compare again
     T->>T: 12/12 wins, gates pass, retain 3
-    Note over C,P: OC-027 · recover
+    Note over C,P: OC-015 · recover
     C->>P: Request restore
     P->>B: Allow
     B->>T: Restore original profile
@@ -108,17 +110,17 @@ sequenceDiagram
 
 ### A valid request, stopped by policy
 
-In `recover` mode (OC-024), OpenClaw asked for a report baseline. The request was valid, but that mode does not allow it. OpenShell returned HTTP 403 and OpenClaw stopped. Only the earlier status call reached SSH, and no report state was created.
+In `recover` mode (OC-012), OpenClaw asked for a report baseline. The request was valid, but that mode does not allow it. OpenShell returned HTTP 403 and OpenClaw stopped. Only the earlier status call reached SSH, and no report state was created.
 
 ### A faster index, rejected
 
-In `tune` mode (OC-025), a report index trial won 12/12 pairs, with medians of 1.54 ms for the control and 0.078 ms for the candidate, including the index build charge. It still **failed the stability gate**. OpenClaw made no keep call, the trial rolled back, and the report came from the original configuration. Its counts and digest were checked independently against the CSV.
+In `tune` mode (OC-013), a report index trial won 12/12 pairs, with medians of 1.54 ms for the control and 0.078 ms for the candidate, including the index build charge. It still **failed the stability gate**. OpenClaw made no keep call, the trial rolled back, and the report came from the original configuration. Its counts and digest were checked independently against the CSV.
 
 ### How we know the original came back
 
-In OC-027, OpenClaw called status, restore, then status. The target reopened at three workers. After restore, the `original`, `active` and `verified` fingerprints matched at one worker. The report state was also original.
+In OC-015, OpenClaw called status, restore, then status. The target reopened at three workers. After restore, the `original`, `active` and `verified` fingerprints matched at one worker. The report state was also original.
 
-Across OC-024 to OC-027 there were 20 calls: one denied, and 19 bound receipts matching 19 SSH executions on the one target.
+Across OC-012 to OC-015 there were 20 calls: one denied, and 19 bound receipts matching 19 SSH executions on the one target.
 
 ### Inference workbench
 

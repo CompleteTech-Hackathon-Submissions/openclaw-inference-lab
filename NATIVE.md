@@ -1,6 +1,6 @@
 # Device Lab · native verification protocol
 
-Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-021 local evidence](REPRODUCIBILITY.md#earlier-m2-local-release) records the recheck after OC-015. For the separately accepted guarded session, see [OC-024–OC-027](REPRODUCIBILITY.md#native-operator-session) and the [verifier topology](BOUNDARY.md#verified-controller-path). The setup here is for local operation.
+Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-009 local evidence](REPRODUCIBILITY.md#earlier-m2-local-release) records the recheck after OC-003. For the separately accepted guarded session, see [OC-012–OC-015](REPRODUCIBILITY.md#native-operator-session) and the [verifier topology](BOUNDARY.md#verified-controller-path). The setup here is for local operation.
 
 The opt-in [guarded systems comparison](SYSTEMS.md) uses only status and trial. It is separate from this local exercise; do not add physical grants or device access to rehearsal.
 
@@ -62,7 +62,7 @@ From that profile run `openclaw plugins list`, `openclaw plugins doctor` and `op
 
 ### Native inference review
 
-**OC-033 evidence, two different kinds.** At signed commit `4cf070c0c5798ce123812bc642234a65dc086494` (CI `51269426854`), 63 Python and 4 Node checks passed. Regression tests: isolated boundary tests verified both rollback and retention. One SQLite run reached no confirmation and exited 3. A separate run confirmed and exercised undo. Both are preserved. Real agent evidence: the [OC-034 to OC-036 session](CASE_STUDY.md), where a fast trial failed stability and nothing was retained. The protocol below remains the way to repeat the review.
+**OC-021 evidence, two different kinds.** At signed commit `4cf070c0c5798ce123812bc642234a65dc086494` (CI `51269426854`), 63 Python and 4 Node checks passed. Regression tests: isolated boundary tests verified both rollback and retention. One SQLite run reached no confirmation and exited 3. A separate run confirmed and exercised undo. Both are preserved. Real agent evidence: the [OC-022 to OC-024 session](CASE_STUDY.md), where a fast trial failed stability and nothing was retained. The protocol below remains the way to repeat the review.
 
 The [verified local core](INFERENCE.md) is now a third lane on the same six names. Check `inference` in every registered lane enum and the four challengers in trial and keep. Use the operator's actual goal, permissions and stop conditions in a fresh turn. Do not prescribe the winning profile. No model gets CLI access.
 
@@ -82,7 +82,7 @@ Review the raw pairs, job readings and proofs privately. Replay checks consisten
 
 ### Numbered example prompts
 
-The operator submitted EX-01 through EX-05 unchanged as [OC-016 through OC-020](PROMPTS.md), respectively. Restart the gateway between the first two prompts without changing the grants or work volume.
+The operator submitted EX-01 through EX-05 unchanged as [OC-004 through OC-008](PROMPTS.md), respectively. Restart the gateway between the first two prompts without changing the grants or work volume.
 
 Submit **one at a time** to the real fresh verifier agent. These specify goals, not a tool sequence. Record the actual submitted text and any retries separately under the operator's assigned IDs. The disconnected exercise uses no external service. Separately, an operator-approved **native OpenAI controller** may be tested on a fresh isolated verifier profile using only the synthetic fixtures above and exactly the six lab tools. This is a separate controller test, not disconnected evidence. No live inputs, credentials in prompts, extra agent tools or network access for the workload.
 

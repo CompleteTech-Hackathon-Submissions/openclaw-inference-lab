@@ -1,6 +1,6 @@
-# OC-032 · Local CPU inference study
+# OC-020 · Local CPU inference study
 
-**Historical verification · `7e73bbf`.** The operator reported 54 Python and 3 Node checks, exact scores on 2,176 additional inputs, one recovery after killing a trial after intent, duplicate refusal, a new trial and confirmation, a 128-digit job and clean restoration. A one-CPU allocation offered no pinning. No GPU device was available. These are not results for the [OC-033 native integration](NATIVE.md#native-inference-review).
+**Historical verification · `7e73bbf`.** The operator reported 54 Python and 3 Node checks, exact scores on 2,176 additional inputs, one recovery after killing a trial after intent, duplicate refusal, a new trial and confirmation, a 128-digit job and clean restoration. A one-CPU allocation offered no pinning. No GPU device was available. These are not results for the [OC-021 native integration](NATIVE.md#native-inference-review).
 
 Use a trusted checkout, non-root Linux, Python 3.11+ with SQLite 3.33+, private local storage supporting directory locks and fsync, and no network. Use a fresh directory for standalone tuning. A granted study only permits offline CLI inspection after native recovery, not CLI changes. No install. From the checkout:
 

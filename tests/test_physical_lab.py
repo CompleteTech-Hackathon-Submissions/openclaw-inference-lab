@@ -36,7 +36,7 @@ class PhysicalLab(unittest.TestCase):
 
     def test_other_pairs_match_archived_observations(self):
         ledger = (ROOT / 'PROMPTS.md').read_text(encoding='utf-8')
-        entry = ledger.split('## OC-053 ', 1)[1]
+        entry = ledger.split('## OC-041 ', 1)[1]
         native, direct = (json.loads(line[2:]) for line in entry.splitlines() if line.startswith('> {'))
         self.assertEqual(SETS['gpu']['pairs'], native['oc051_pairs_ns'])
         self.assertEqual(SETS['gpu']['reference'], native['oc051_reference_ns'])

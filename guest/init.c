@@ -1,4 +1,4 @@
-/* OC-045: guest PID 1 only. No shell, external programs, or persistent storage. */
+/* OC-033: guest PID 1 only. No shell, external programs, or persistent storage. */
 #define _GNU_SOURCE
 #include <fcntl.h>
 #include <inttypes.h>

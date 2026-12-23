@@ -29,6 +29,6 @@ The [existing offline suite](../README.md#run-the-tests-without-a-model) discove
 
 ## Independent review result
 
-Operator-reported, not rerun here. WebGL2 in disconnected headless Chromium used a **software renderer**. The first uninstrumented OC-040 review observed a 31.25% paired reduction with rank interval −16.67% to 60.00%. It was **rejected** for the timing floor, stability, lower bound and order criterion. All 53 draws were checked, covering 167,680 logits. Dense handled the job with 128/128 held-out digits, then reset to dense. Independent fault checks for lost context, cancellation, corrupt readback and unavailable API passed.
+Operator-reported, not rerun here. WebGL2 in disconnected headless Chromium used a **software renderer**. The first uninstrumented OC-028 review observed a 31.25% paired reduction with rank interval −16.67% to 60.00%. It was **rejected** for the timing floor, stability, lower bound and order criterion. All 53 draws were checked, covering 167,680 logits. Dense handled the job with 128/128 held-out digits, then reset to dense. Independent fault checks for lost context, cancellation, corrupt readback and unavailable API passed.
 
 This browser experiment runs locally after a click and is separate from the agent-controlled native studies. It proves no physical GPU speedup.

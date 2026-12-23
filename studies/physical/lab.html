@@ -161,21 +161,21 @@ nav,.controls,.skip{display:none!important}
 
 <figure class="gatefig" aria-label="Three native runs. CPU passed the 15 percent gate, GPU did not, the guest kernel run had no speed gate.">
 <div class="lane">
-<div><h2>OC-047 · CPU meter batch</h2><strong>84.44%</strong><small>shorter, fresh confirmation, bounds 83.93 to 85.33%. Kept, ran the job, then restored.</small></div>
+<div><h2>OC-035 · CPU meter batch</h2><strong>84.44%</strong><small>shorter, fresh confirmation, bounds 83.93 to 85.33%. Kept, ran the job, then restored.</small></div>
 <div class="plot"><svg height="66" role="img" aria-label="CPU: all 16 confirmation pairs lie far above the 15 percent gate.">
 <rect class="short" x="0%" y="0" width="22.727%" height="48"/><line class="floor" x1="0%" y1="48" x2="100%" y2="48"/><line class="gate" x1="22.727%" y1="0" x2="22.727%" y2="48"/>
 <g><circle class="dot" cx="88.216%" cy="12" r="4"/><circle class="dot" cx="87.599%" cy="24" r="4"/><circle class="dot" cx="85.393%" cy="36" r="4"/><circle class="dot" cx="83.833%" cy="18" r="4"/><circle class="dot" cx="84.797%" cy="30" r="4"/><circle class="dot" cx="85.697%" cy="10" r="4"/><circle class="dot" cx="85.822%" cy="22" r="4"/><circle class="dot" cx="85.951%" cy="34" r="4"/><circle class="dot" cx="85.688%" cy="40" r="4"/><circle class="dot" cx="85.652%" cy="16" r="4"/><circle class="dot" cx="85.904%" cy="28" r="4"/><circle class="dot" cx="85.958%" cy="40" r="4"/><circle class="dot" cx="85.784%" cy="14" r="4"/><circle class="dot" cx="86.655%" cy="26" r="4"/><circle class="dot" cx="85.935%" cy="38" r="4"/><circle class="dot" cx="85.900%" cy="20" r="4"/></g>
 <text x="9.091%" y="62" text-anchor="middle">0</text><text x="22.727%" y="62" text-anchor="start" dx="3">15% gate</text><text x="100%" y="62" text-anchor="end">100% shorter</text></svg></div>
 </div>
 <div class="lane no">
-<div><h2>OC-051 · CUDA meter batch</h2><strong>−0.64%</strong><small>rejected, bounds −4.42 to +1.09%. 0 of 16 pairs above the gate. Dense kept.</small></div>
+<div><h2>OC-039 · CUDA meter batch</h2><strong>−0.64%</strong><small>rejected, bounds −4.42 to +1.09%. 0 of 16 pairs above the gate. Dense kept.</small></div>
 <div class="plot"><svg height="66" role="img" aria-label="GPU: all 16 pairs lie near zero, below the 15 percent gate.">
 <rect class="short" x="0%" y="0" width="22.727%" height="48"/><line class="floor" x1="0%" y1="48" x2="100%" y2="48"/><line class="gate" x1="22.727%" y1="0" x2="22.727%" y2="48"/>
 <g><circle class="dot" cx="3.759%" cy="12" r="4"/><circle class="dot" cx="6.237%" cy="24" r="4"/><circle class="dot" cx="11.371%" cy="36" r="4"/><circle class="dot" cx="8.364%" cy="18" r="4"/><circle class="dot" cx="6.492%" cy="30" r="4"/><circle class="dot" cx="12.002%" cy="10" r="4"/><circle class="dot" cx="9.868%" cy="22" r="4"/><circle class="dot" cx="8.017%" cy="34" r="4"/><circle class="dot" cx="9.455%" cy="40" r="4"/><circle class="dot" cx="8.657%" cy="16" r="4"/><circle class="dot" cx="5.021%" cy="28" r="4"/><circle class="dot" cx="5.076%" cy="40" r="4"/><circle class="dot" cx="10.078%" cy="14" r="4"/><circle class="dot" cx="9.943%" cy="26" r="4"/><circle class="dot" cx="9.101%" cy="38" r="4"/><circle class="dot" cx="8.372%" cy="20" r="4"/></g>
 <text x="9.091%" y="62" text-anchor="middle">0</text><text x="22.727%" y="62" text-anchor="start" dx="3">15% gate</text><text x="100%" y="62" text-anchor="end">100% shorter</text></svg></div>
 </div>
 <div class="lane">
-<div><h2>OC-052 · guest kernel, out and back</h2><small>Descriptive only. No speed gate, no promotion. A fresh original was verified.</small></div>
+<div><h2>OC-040 · guest kernel, out and back</h2><small>Descriptive only. No speed gate, no promotion. A fresh original was verified.</small></div>
 <ol class="trip" aria-label="Guest kernels in order"><li>6.12.118<br>original</li><li class="arrow" aria-hidden="true">→</li><li class="alt">6.12.117<br>candidate</li><li class="arrow" aria-hidden="true">→</li><li>6.12.118<br>fresh original</li></ol>
 </div>
 <figcaption>Each dot is one matched pair, measured against its own control. The CPU and GPU lanes are different workloads. They share a percent axis to show the gate, and are never pooled or compared head to head.</figcaption>
@@ -214,17 +214,17 @@ nav,.controls,.skip{display:none!important}
 <h2>Three native OpenClaw runs on the laptop</h2>
 <p class="note">Separate studies. Nothing here is added, averaged or pooled across runs.</p>
 
-<h3 id="oc047">OC-047 · CPU: the agent chose packed, confirmed it, then restored dense</h3>
+<h3 id="oc035">OC-035 · CPU: the agent chose packed, confirmed it, then restored dense</h3>
 <p>320 synthetic meter digits per batch. Calls: <code>status → baseline → trial → keep → status → job → restore → status</code>. The keep step ran a fresh confirmation. 8 of 8 calls matched physical SSH calls.</p>
-<div class="tablewrap" tabindex="0" role="region" aria-label="OC-047 results"><table>
+<div class="tablewrap" tabindex="0" role="region" aria-label="OC-035 results"><table>
 <caption>Paired median wall-time reduction, packed against dense</caption>
 <thead><tr><th scope="col">phase</th><th scope="col">median</th><th scope="col">paired bounds</th><th scope="col">above 15%</th><th scope="col">AB · BA</th></tr></thead>
 <tbody><tr><td>trial</td><td>84.56%</td><td>84.21 to 84.77%</td><td>16/16</td><td>8/8 · 8/8</td></tr><tr><td>fresh confirmation</td><td>84.44%</td><td>83.93 to 85.33%</td><td>16/16</td><td>8/8 · 8/8</td></tr></tbody></table></div>
 <p>Confirmation median paired absolute saving: 2,511,420 ns per batch. The separate job scored 128/128 and the original dense profile was restored. No saving is accruing, so any payback figure would be hypothetical. This is no LLM or whole-laptop speed claim.</p>
 <p>Full turn 86.830291 s, including 9.506513244 s in SSH.</p>
-<details><summary>SSH time for each of the eight calls</summary><div class="tablewrap" tabindex="0" role="region" aria-label="OC-047 SSH times"><table><thead><tr><th scope="col">call</th><th scope="col">SSH ms</th></tr></thead><tbody>
+<details><summary>SSH time for each of the eight calls</summary><div class="tablewrap" tabindex="0" role="region" aria-label="OC-035 SSH times"><table><thead><tr><th scope="col">call</th><th scope="col">SSH ms</th></tr></thead><tbody>
 <tr><td>1 status</td><td>1083.114</td></tr><tr><td>2 baseline</td><td>806.96</td></tr><tr><td>3 trial</td><td>916.533</td></tr><tr><td>4 keep</td><td>979.184</td></tr><tr><td>5 status</td><td>937.995</td></tr><tr><td>6 job</td><td>949.116</td></tr><tr><td>7 restore</td><td>1149.095</td></tr><tr><td>8 status</td><td>2684.516</td></tr></tbody></table></div></details>
-<p class="note">Source: signed controller <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/b1e09d3"><code>b1e09d3</code></a> with the unchanged signed target CPU subset <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/f3dafe2"><code>f3dafe2</code></a>. <a href="../../PROMPTS.md#oc-047--operator--native-controller--physical-laptop-inference">Exact request</a>.</p>
+<p class="note">Source: signed controller <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/b1e09d3"><code>b1e09d3</code></a> with the unchanged signed target CPU subset <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/f3dafe2"><code>f3dafe2</code></a>. <a href="../../PROMPTS.md#oc-035--operator--native-controller--physical-laptop-inference">Exact request</a>.</p>
 
 <div class="box" id="projection">
 <h3>What if the faster profile had stayed?</h3>
@@ -241,24 +241,24 @@ nav,.controls,.skip{display:none!important}
 <figure class="chartbox"><div class="plot" id="projection-chart"></div>
 <figcaption>Vertical axis is projected net time in seconds, horizontal axis is future batches. Dashed slope is deficit, solid slope is surplus. Dotted vertical line is break-even. The selected count is a square in deficit and a circle in surplus.</figcaption></figure>
 <p class="note">Hypothetical break-even is 34,575 identical batches. At 1,000 the projected deficit is 84.318871 s. At 50,000 the projected surplus is 38.740709 s.</p>
-<p class="note">Net time is batches × 2,511,420 ns − 86,830,291,000 ns. The full OC-047 OpenClaw turn is subtracted once. It already includes restoration and SSH, so no overlapping span is counted again. This illustration assumes the faster profile remained available without further controller or deployment cost. It does not extend to other tasks or devices.</p>
+<p class="note">Net time is batches × 2,511,420 ns − 86,830,291,000 ns. The full OC-035 OpenClaw turn is subtracted once. It already includes restoration and SSH, so no overlapping span is counted again. This illustration assumes the faster profile remained available without further controller or deployment cost. It does not extend to other tasks or devices.</p>
 </div>
 
-<h3 id="oc051">OC-051 · GPU: rejected, dense kept</h3>
+<h3 id="oc039">OC-039 · GPU: rejected, dense kept</h3>
 <p>Unprompted by run or choice IDs, the agent chose <code>status → trial → status</code>: three bound calls over SSH. Dense median 257,548 ns, packed 261,505.5 ns. Paired reduction −0.64% [−4.42, +1.09], 0/8 in each order, so no confirmation ran.</p>
 <p>53 launches, 10,650,880 exact scores. Dense job 128/128. Dense restoration and device cleanup verified. Turn 35.614914 s, including 5.97712676 s in SSH. Same physical workload and trial protocol as the operator CLI check below, but separate observations.</p>
-<p class="note"><a href="../../PROMPTS.md#oc-051--operator--native-controller--physical-laptop-gpu">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a></p>
+<p class="note"><a href="../../PROMPTS.md#oc-039--operator--native-controller--physical-laptop-gpu">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a></p>
 
-<h3 id="oc052">OC-052 · Guest: original, candidate, fresh original</h3>
+<h3 id="oc040">OC-040 · Guest: original, candidate, fresh original</h3>
 <p>Unprompted by run or choice IDs, the agent chose <code>status → trial → status</code>: three bound calls over SSH. Each diskless guest changed and restored <code>vm.swappiness</code> (60 → 10 → 60). Three distinct verified challenges, matching CRCs and a fresh inverse. No timeout in this run. The operator prepared the independent guest control.</p>
-<div class="tablewrap" tabindex="0" role="region" aria-label="OC-052 guest boots"><table>
+<div class="tablewrap" tabindex="0" role="region" aria-label="OC-040 guest boots"><table>
 <caption>Pipe workload measured after restoration, 4 MiB per sample, seven samples</caption>
 <thead><tr><th scope="col">guest</th><th scope="col">boot ms</th><th scope="col">median ns</th><th scope="col">samples ns</th></tr></thead>
 <tbody><tr><td>6.12.118 original</td><td>740</td><td>1,212,217</td><td>1219601, 1212217, 1199644,<br>1238988, 1199413, 1200799, 1234076</td></tr><tr><td>6.12.117 candidate</td><td>730</td><td>1,195,036</td><td>1222485, 1183448, 1187985,<br>1230547, 1190517, 1195036, 1202716</td></tr><tr><td>6.12.118 fresh original</td><td>740</td><td>1,204,087</td><td>1291386, 1194516, 1193305,<br>1232344, 1196427, 1204087, 1248073</td></tr></tbody></table></div>
 <p>Descriptive only. No sustained gain and no host promotion. The samples were taken with the setting restored, so they say nothing about the effect of the setting. Turn 25.216215 s, including 3.422957537 s in SSH.</p>
-<p class="note"><a href="../../PROMPTS.md#oc-052--operator--native-controller--physical-laptop-guest">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a> · <a href="../../guest/README.md">Guest guide</a></p>
+<p class="note"><a href="../../PROMPTS.md#oc-040--operator--native-controller--physical-laptop-guest">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a> · <a href="../../guest/README.md">Guest guide</a></p>
 
-<div class="box"><h3>OC-051 and OC-052 checks</h3><ul>
+<div class="box"><h3>OC-039 and OC-040 checks</h3><ul>
 <li>Signed release <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/a6015ee3a251857764087b3562856d1a864b2333"><code>a6015ee3a251857764087b3562856d1a864b2333</code></a>, <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51298239132">CI run 51298239132</a> passed.</li>
 <li>In an independent preflight for each, the recovery policy let one status reach SSH and blocked a valid <code>PUT /v1/trial</code> with 403 before SSH. The operator switched policy, not the agent.</li>
 <li>Both reopened receipts matched the original trial replies byte for byte. No controller changes were retained.</li></ul></div>
@@ -270,9 +270,9 @@ nav,.controls,.skip{display:none!important}
 <div class="controls" role="group" aria-label="Native run phase"><span>Native runs</span>
 <button type="button" data-group="native" data-pick="cpu-trial" aria-pressed="false">CPU trial</button>
 <button type="button" data-group="native" data-pick="cpu-confirm" aria-pressed="true">CPU confirmation</button>
-<button type="button" data-group="native" data-pick="gpu" aria-pressed="false">OC-051 GPU</button></div>
+<button type="button" data-group="native" data-pick="gpu" aria-pressed="false">OC-039 GPU</button></div>
 <div id="native-chart" data-show="cpu-confirm"></div>
-<noscript><p>Charts and pair tables need scripts. CPU values are in <a href="matched-pairs.csv">matched-pairs.csv</a>. The other raw values are in <a href="../../PROMPTS.md#oc-053--operator--builder--physical-research-report">the archived OC-053 request</a>.</p></noscript>
+<noscript><p>Charts and pair tables need scripts. CPU values are in <a href="matched-pairs.csv">matched-pairs.csv</a>. The other raw values are in <a href="../../PROMPTS.md#oc-041--operator--builder--physical-research-report">the archived OC-041 request</a>.</p></noscript>
 </section>
 <section id="direct" class="direct">
 <h2>Separate direct operator checks</h2>
@@ -341,7 +341,7 @@ nav,.controls,.skip{display:none!important}
 <li><a href="results.svg">CPU results chart</a></li>
 </ul>
 <ul>
-<li><a href="../../PROMPTS.md#oc-047--operator--native-controller--physical-laptop-inference">Operator prompts</a></li>
+<li><a href="../../PROMPTS.md#oc-035--operator--native-controller--physical-laptop-inference">Operator prompts</a></li>
 <li><a href="../../CASE_STUDY.md#physical-laptop-studies">Case study</a></li>
 <li><a href="../../SYSTEMS.md">SYSTEMS.md</a> and <a href="../../BOUNDARY.md">boundary guide</a></li>
 <li><a href="../../README.md">README</a></li>
@@ -352,9 +352,9 @@ nav,.controls,.skip{display:none!important}
 <footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab · Private</p><p>Innovation at Every Integration</p><p>Offline page. No upload, automatic run, remote asset or device probe. Source links open only if you choose them.</p></div></footer>
 <script type="application/json" id="lab-data">
 {"goal":15,"projection":{"saving_ns":2511420,"turn_ns":86830291000,"max":100000},"sets":[
-{"id":"cpu-trial","group":"native","title":"OC-047 CPU trial, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[0,100],"pairs":[[3002095,457451],[3492934,482954],[3057749,466842],[2974272,466418],[2962840,456568],[2995809,456041],[2963270,453861],[2980275,455678],[2968747,469621],[3018807,464798],[2935942,463292],[2974513,462292],[2953098,470430],[2983103,466337],[2960951,464265],[3011363,465450]]},
-{"id":"cpu-confirm","group":"native","title":"OC-047 CPU fresh confirmation, dense vs packed","b":"packed","unit":"ns","first":"BA","y":[0,100],"pairs":[[4226055,547804],[3371666,459922],[2982628,479254],[3130026,556649],[3565265,596211],[2968585,467049],[2975716,464095],[2967177,458551],[2957020,465540],[2972609,469156],[2966639,459998],[2984687,461008],[2949129,461162],[3154595,463074],[2970874,459655],[2973152,461126]]},
-{"id":"gpu","group":"native","title":"OC-051 CUDA, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[-10,20],"reference":[347385,272015,265796,255509,260546,261008,254313,262671,257004,252644,264098,261758,300182,259168,254643,260891],"pairs":[[254915,269866],[255655,263680],[268101,261378],[255464,257508],[259996,267429],[264529,256057],[258823,256611],[261479,264568],[258284,257250],[260391,261633],[256544,268029],[253382,264571],[265867,262980],[256546,254141],[256812,256784],[255339,257359]]},
+{"id":"cpu-trial","group":"native","title":"OC-035 CPU trial, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[0,100],"pairs":[[3002095,457451],[3492934,482954],[3057749,466842],[2974272,466418],[2962840,456568],[2995809,456041],[2963270,453861],[2980275,455678],[2968747,469621],[3018807,464798],[2935942,463292],[2974513,462292],[2953098,470430],[2983103,466337],[2960951,464265],[3011363,465450]]},
+{"id":"cpu-confirm","group":"native","title":"OC-035 CPU fresh confirmation, dense vs packed","b":"packed","unit":"ns","first":"BA","y":[0,100],"pairs":[[4226055,547804],[3371666,459922],[2982628,479254],[3130026,556649],[3565265,596211],[2968585,467049],[2975716,464095],[2967177,458551],[2957020,465540],[2972609,469156],[2966639,459998],[2984687,461008],[2949129,461162],[3154595,463074],[2970874,459655],[2973152,461126]]},
+{"id":"gpu","group":"native","title":"OC-039 CUDA, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[-10,20],"reference":[347385,272015,265796,255509,260546,261008,254313,262671,257004,252644,264098,261758,300182,259168,254643,260891],"pairs":[[254915,269866],[255655,263680],[268101,261378],[255464,257508],[259996,267429],[264529,256057],[258823,256611],[261479,264568],[258284,257250],[260391,261633],[256544,268029],[253382,264571],[265867,262980],[256546,254141],[256812,256784],[255339,257359]]},
 {"id":"webgl","group":"direct","title":"Direct WebGL2, dense vs pooled","b":"pooled","unit":"µs","first":"AB","y":[-90,70],"pairs":[[2500,2600],[3600,1500],[1300,1700],[1800,1800],[1700,3100],[1500,1400],[1800,1800],[1800,2000],[1700,1600],[1600,1200],[1600,1200],[1400,2200],[1600,1300],[700,900],[600,500],[800,1200]]},
 {"id":"cuda","group":"direct","title":"Direct CUDA CLI, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[-10,20],"reference":[265527,256461,254387,254033,255942,259576,267217,254206,253680,258626,258851,259883,267423,260605,255512,257427],"pairs":[[255403,258861],[253591,255641],[264430,256731],[254158,257654],[259329,256966],[261515,255856],[262954,259570],[256002,262848],[255823,258623],[254180,262377],[255092,255046],[262708,261432],[262417,259657],[254174,261526],[257913,262456],[256714,256088]]}
 ]}

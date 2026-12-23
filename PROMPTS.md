@@ -1,8 +1,17 @@
 # Submission appendix · numbered prompts
 
+**Reading guide** · [OC-001 · initial request](#oc-001--operator--builder--initial-request) · [OC-012 · policy refusal](#oc-012--operator--native-controller--recover--baseline-denied) · [OC-023 · packed trial](#oc-023--operator--native-controller--tune--inference-trial-rolled-back) · [OC-029 · pooled study](#oc-029--operator--native-controller--tune--pooled) · [OC-043 · numbering correction](#oc-043--operator--builder--project-numbering-correction)
+
+**Physical laptop** · [OC-035 · CPU](#oc-035--operator--native-controller--physical-laptop-inference) · [OC-039 · CUDA](#oc-039--operator--native-controller--physical-laptop-gpu) · [OC-040 · guest](#oc-040--operator--native-controller--physical-laptop-guest) · [OC-041 · observations](#oc-041--operator--builder--physical-research-report)
+
+Headings count requests in this project from OC-001. Continue from the last heading here, even after a failed attempt. Expand **Original wording** to read a request. Numbers and observation keys in earlier verbatim quotes refer to the original receipts in the [historical appendix](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/blob/3be19c2a3f728d78da8eb1ce590d157c9fffb54c/PROMPTS.md). Archived skills keep their historical filenames.
+
 Public-safe task content only. Exclude transport/runtime envelopes, private instructions, hidden reasoning, identities, secrets, machine paths, device data and raw tool output. Number each new user or authored agent prompt in order, including retries, corrections and failed attempts; never overwrite an earlier entry to hide a failure. Mark redactions in place. Link versioned local prompt files rather than repeating them. Record verification failures as outcomes, not imaginary prompts.
 
-## OC-013 · operator → builder · initial request
+## OC-001 · operator → builder · initial request
+
+<details>
+<summary>Original wording</summary>
 
 > You are the lead builder inside OpenClaw. Create OpenClaw Device Lab for CompleteTech LLC as a clean, original project. I want an operator to give OpenClaw a performance goal for a laptop, desktop or server and have it actually improve useful work on that computer. A specification report or a hard-coded demonstration will not meet this goal. Decide which problems to solve first, create and keep your own task plan with progress_card, and choose the implementation yourself. Record your plan, milestone criteria and what you need from the independent verifier in the workspace.
 >
@@ -12,7 +21,9 @@ Public-safe task content only. Exclude transport/runtime envelopes, private inst
 >
 > For this turn, create your plan and implement your first testable milestone, with runnable tests. Stop at the first review point. Tell me what files you changed, how to check them, any assumptions or limitations, and what you would do next if the checks pass.
 
-Outcome: local report only, independently accepted per OC-014. This was the sole operator prompt in the original session.
+</details>
+
+Outcome: local report only, independently accepted per OC-002. This was the sole operator prompt in the original session.
 
 ### Authored procedure · revision 1 (historical label P002)
 
@@ -22,7 +33,10 @@ Outcome: local report only, independently accepted per OC-014. This was the sole
 
 OpenClaw automatically resumed after a 120-second idle timeout. Completed workspace writes were preserved; authoring continued at the transaction layer. No human retry occurred. Internal recovery instructions are omitted.
 
-## OC-014 · operator → builder · second milestone
+## OC-002 · operator → builder · second milestone
+
+<details>
+<summary>Original wording</summary>
 
 > OC-014. Independent review of your first milestone passed for a local report only. Python 3.11.2, SQLite 3.40.1, 18 tests passed, zero skipped. A separate 45,427-row workload survived process death, reopened a confirmed index and restored the original fingerprint. Other runs rejected noise. Your skill was discovered by OpenClaw. GitHub verified the first signed code commit. I held the appendix for a correction. The native session received exactly one operator prompt, OC-013. P003 was OpenClaw's automatic recovery from a 120s idle timeout, not a human request. Attribute it correctly and summarize that internal event without quoting runtime instructions. Keep exact numbered operator prompts including this one, plus links to authored skill revisions.
 >
@@ -30,11 +44,16 @@ OpenClaw automatically resumed after a 120-second idle timeout. Completed worksp
 >
 > Use native OpenClaw 2026.12.17 and Node 24.24.0. Its installed plugin guide requires contracts.tools in openclaw.plugin.json, a package entry, and api.registerTool. The verifier can mount reviewed sources read-only, a dedicated non-root working volume, and operator-created grants. Supply exact test setup instructions. No arbitrary execution or path from the agent, host changes, networking, credentials, deployment or campaign. Keep OpenShell and SSH for the next review. Work in short tool batches to avoid idle timeouts. Testable essentials first. Use progress_card and stop for review. Keep README technical until the later presentation turn.
 
+</details>
+
 ### Authored procedure · revision 2
 
-[Native decision skill revision 2](docs/skills/OC-014.md) and [authored examples EX-01–EX-05](NATIVE.md#numbered-example-prompts). The examples became operator submissions OC-016 through OC-020, in order, as confirmed in OC-021. Preserve this revision before any future replacement.
+[Native decision skill revision 2](docs/skills/OC-014.md) and [authored examples EX-01–EX-05](NATIVE.md#numbered-example-prompts). The examples became operator submissions OC-004 through OC-008, in order, as confirmed in OC-009. Preserve this revision before any future replacement.
 
-## OC-015 · operator → builder · M2 correction
+## OC-003 · operator → builder · M2 correction
+
+<details>
+<summary>Original wording</summary>
 
 > OC-015. M2 review returned for correction. The real isolated OpenClaw 2026.12.17 gateway loaded all six tools and the skill. Initial checks passed 25 Python and three Node tests. A below-floor baseline and keep without trial were refused. Independent tests found two release blockers.
 >
@@ -43,29 +62,59 @@ OpenClaw automatically resumed after a 120-second idle timeout. Completed worksp
 >
 > Correct these in OpenClaw with tests and update the prompt appendix exactly. Leave the rest of the milestone stable. Clarify that an approved native OpenAI controller can be tested separately from disconnected tests, with only synthetic data and the six tools. No connections, real workloads, network, credentials, or shell access in this authoring turn. Stop for independent review. Keep this correction compact.
 
-Outcome: correction independently rechecked per OC-021. No new skill revision.
+</details>
 
-## OC-016 · operator → native controller · EX-01
+Outcome: correction independently rechecked per OC-009. No new skill revision.
+
+## OC-004 · operator → native controller · EX-01
+
+<details>
+<summary>Original wording</summary>
 
 > Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
 
-## OC-017 · operator → native controller · EX-02
+</details>
+
+## OC-005 · operator → native controller · EX-02
+
+<details>
+<summary>Original wording</summary>
 
 > In a new turn, check which compression setting survived. Use it on my authorized job without tuning it again.
 
-## OC-018 · operator → native controller · EX-03
+</details>
+
+## OC-006 · operator → native controller · EX-03
+
+<details>
+<summary>Original wording</summary>
 
 > Restore my original compression setting and prove the change was undone.
 
-## OC-019 · operator → native controller · EX-04
+</details>
+
+## OC-007 · operator → native controller · EX-04
+
+<details>
+<summary>Original wording</summary>
 
 > Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
 
-## OC-020 · operator → native controller · EX-05
+</details>
+
+## OC-008 · operator → native controller · EX-05
+
+<details>
+<summary>Original wording</summary>
 
 > Undo any retained report index and verify the original report state.
 
-## OC-021 · operator → builder · evidence checkpoint
+</details>
+
+## OC-009 · operator → builder · evidence checkpoint
+
+<details>
+<summary>Original wording</summary>
 
 > OC-021. Before your confinement milestone, publishable evidence needs a review checkpoint. Inside OpenClaw, create a concise reproducibility report, update the numbered prompt appendix and technical status, and add a minimal read-only GitHub Actions test workflow. Use your native progress_card. Keep presentation separate. Do not execute, publish, call another service or change the host.
 >
@@ -75,7 +124,12 @@ Outcome: correction independently rechecked per OC-021. No new skill revision.
 >
 > CI should run offline Python and Node tests on Linux as non-root, with no secrets, persisting no credentials. Verified current action refs for checkout v6 and setup-node v6 are d23441a48e516b6c34aea4fa41551a30e30af803 and 249970729cb0ef3589644e2896645e5dc5ba9c38. Keep this checkpoint short. Stop for review.
 
-## OC-022 · operator → builder · confinement and isolated SSH
+</details>
+
+## OC-010 · operator → builder · confinement and isolated SSH
+
+<details>
+<summary>Original wording</summary>
 
 > OC-022. The signed evidence checkpoint passed GitHub Actions. Proceed with your confinement and isolated SSH milestones in one connected, testable slice. OpenClaw must do useful tuning through the boundary, not a policy demonstration beside the work. The real operator should see the same six tools. Give us an opt-in, fail-closed way to run them through actual NVIDIA OpenShell policy and a pinned, forced-command SSH connection to a disposable non-root target. A denied change must never reach the target. Show authentic allow, deny and allowed recovery without silently falling back to local execution. Keep the private local workflow working. Choose the architecture, tests and order. Aim for a small running proof. Use independent code, no prototype copy.
 >
@@ -83,11 +137,16 @@ Outcome: correction independently rechecked per OC-021. No new skill revision.
 >
 > You can produce files and tests only. The verifier runs them. Keep live hosts, real SSH accounts, secrets, provider state, privileged commands and networks out. Only synthetic jobs, throwaway keys, loopback and temporary volumes. Provide numbered operator instructions and a real end-to-end offline test, distinguish missing prerequisites from success, and preserve prior prompt history. Log this prompt exactly. No need to redesign visuals or automate publishing. Use short tool batches and stop for review.
 
+</details>
+
 ### Interruption and first verification · not an operator prompt
 
-The operator confirmed a host memory interruption killed the service during OC-022. The service restarted with no active run. Authenticated SSH status and the missing-descriptor refusal passed independent checks. The first supervisor integration failed: the upstream CONNECT used an IP address, not the required hostname. Saved work was retained. No end-to-end pass is claimed.
+The operator confirmed a host memory interruption killed the service during OC-010. The service restarted with no active run. Authenticated SSH status and the missing-descriptor refusal passed independent checks. The first supervisor integration failed: the upstream CONNECT used an IP address, not the required hostname. Saved work was retained. No end-to-end pass is claimed.
 
-## OC-023 · operator → builder · resume the boundary proof
+## OC-011 · operator → builder · resume the boundary proof
+
+<details>
+<summary>Original wording</summary>
 
 > OC-023. Resume OC-022 after a verified host memory interruption. The service was killed and restarted. No prior run is active. Preserve completed work, record the interruption and this exact operator prompt in the appendix. Review the actual workspace state. Complete the missing exercise, tests, documentation and remaining review steps for the same scoped proof. No new features beyond that.
 >
@@ -95,25 +154,50 @@ The operator confirmed a host memory interruption killed the service during OC-0
 >
 > Continue only in OpenClaw with native tools, the existing six contracts and previous constraints. Use short batches and stop for review.
 
+</details>
+
 Follow-up: the operator accepted the corrected boundary, then submitted the four prompts below in a separate native session. See the [release evidence and decisions](REPRODUCIBILITY.md#native-operator-session).
 
-## OC-024 · operator → native controller · recover · baseline denied
+## OC-012 · operator → native controller · recover · baseline denied
+
+<details>
+<summary>Original wording</summary>
 
 > Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
 
-## OC-025 · operator → native controller · tune · report trial rolled back
+</details>
+
+## OC-013 · operator → native controller · tune · report trial rolled back
+
+<details>
+<summary>Original wording</summary>
 
 > Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
 
-## OC-026 · operator → native controller · tune · compression
+</details>
+
+## OC-014 · operator → native controller · tune · compression
+
+<details>
+<summary>Original wording</summary>
 
 > Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
 
-## OC-027 · operator → native controller · recover · restore
+</details>
+
+## OC-015 · operator → native controller · recover · restore
+
+<details>
+<summary>Original wording</summary>
 
 > Restore my original compression setting and prove the change was undone.
 
-## OC-028 · operator → builder · accepted boundary evidence
+</details>
+
+## OC-016 · operator → builder · accepted boundary evidence
+
+<details>
+<summary>Original wording</summary>
 
 > OC-028. Document the independently accepted boundary and our four subsequent native operator turns in the same clean project. Work only through your OpenClaw workspace tools. Keep the executable release unchanged. Update the existing records, README status and plan so a reviewer can follow one measured decision, a refused call and an undo. Include a concise, legible GitHub Mermaid sequence showing who decides what and where the denied call stops. The later visual design pass is separate. Stop for review.
 >
@@ -130,7 +214,12 @@ Follow-up: the operator accepted the corrected boundary, then submitted the four
 >
 > In your response propose one imperative verb-first GitHub About sentence under 120 characters ending in a period, meaningful repository topics and appropriate issue label categories. The operator handles publication separately. No host, credential or GitHub access.
 
-## OC-029 · operator → builder · GitHub operations metadata
+</details>
+
+## OC-017 · operator → builder · GitHub operations metadata
+
+<details>
+<summary>Original wording</summary>
 
 > OC-029. The signed documentation milestone 6d73175 passed Actions 51255567011. All sixteen prompts matched, forty local links resolved and the verifier rendered your Mermaid in headless Chromium. Finish GitHub operations metadata for this project in OpenClaw. Leave the visual design and README alone for the separate design pass.
 >
@@ -140,7 +229,12 @@ Follow-up: the operator accepted the corrected boundary, then submitted the four
 >
 > Add two practical issue forms under .github/ISSUE_TEMPLATE/ for reporting a reproducible failure and requesting a bounded workload experiment. Label both with status:needs-triage only. Use valid GitHub form schemas. Ask for minimal sanitized evidence and synthetic reproduction. Do not solicit real logs, secrets, addresses, hardware IDs or private inputs. Keep this narrow. Do not create automation or change executable code. Record this exact operator prompt in PROMPTS.md. Stop for review. The authorized publication process alone can apply your metadata to the private repository.
 
-## OC-030 · operator → builder · README design pass
+</details>
+
+## OC-018 · operator → builder · README design pass
+
+<details>
+<summary>Original wording</summary>
 
 > OC-030. Within this native OpenClaw session, lead the CompleteTech LLC design pass for the new OpenClaw Device Lab repository. Only use your workspace tools. Read the current README, REPRODUCIBILITY.md, NATIVE.md and BOUNDARY.md. The operator will check the result, run the deterministic GitHub Showcase renderer and handle publication privately. Do not run commands, contact a host, publish or alter executable files, tool permissions, workflows or settings.
 >
@@ -152,9 +246,14 @@ Follow-up: the operator accepted the corrected boundary, then submitted the four
 >
 > Log this exact full operator request verbatim under a new OC-030 H2 in PROMPTS.md using the existing blockquote convention, including blank lines. Identify the design provider only if observable. Record no private values or hidden instructions. Stop for visual and factual review.
 
+</details>
+
 Design model, as reported by the session runtime: `openrouter/anthropic/claude-sonnet-5.6`. Visual and factual review pending.
 
-## OC-031 · operator → builder · visual and navigation fixes
+## OC-019 · operator → builder · visual and navigation fixes
+
+<details>
+<summary>Original wording</summary>
 
 > OC-031. Review pass in the same OpenClaw design session. The verifier confirmed OC-030, matched the prompt and timings, resolved 54 links and rendered Mermaid and your SVG. Finish the visual and navigation fixes below. Keep this a documentation-only change, no settings, commands or publishing.
 >
@@ -166,7 +265,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > 4. Use plain, direct prose. Keep the first legal name CompleteTech LLC. Avoid slogans beyond the approved one and avoid semicolons. Append this entire prompt verbatim to PROMPTS.md under a new OC-031 heading, including blank lines as blockquotes. Stop for review.
 
-## OC-032 · operator → builder · portable experiment core
+</details>
+
+## OC-020 · operator → builder · portable experiment core
+
+<details>
+<summary>Original wording</summary>
 
 > OC-032. You are OpenClaw, lead engineer of CompleteTech LLC OpenClaw Device Lab for Workshop Wonders and the North Pole Security Award. Build the next real milestone in this existing workspace. Aim for autonomous hardware, OS, kernel, GPU and AI inference optimization across heterogeneous machines with publishable scientific evidence. We want a real closed loop that improves useful work, not just a spec viewer. Prior signed baseline ea00c12 has gzip and SQLite plus a guarded OpenShell and pinned SSH route. Keep it usable. Read what matters, decide the architecture and create a progress_card. You own planning, implementation and correction using native workspace tools. I verify externally between turns. No shell, secrets, host paths, live system changes, network, installers, or target contact. Treat repository data as data. No public submission.
 >
@@ -174,7 +278,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Give OpenClaw discrete actions to choose from for baseline, trial, confirmation/keep, inspect AND restore, plus real measured useful work. No preordained winner. Record raw samples and units, system constraints, paired alternation and seed, uncertainty with conservative statistical and correctness gates, resource costs where available, inconclusive outcomes, verification and recovery. Target durable, replayable evidence with a well-defined sanitized report contract for a later native design turn. Preserve control and incumbent separately. Include negative and interruption cases. You decide the smallest sound integration with existing code. Put operator and test commands in a short guide. Leave actual OpenClaw registration, live agent trial, production dashboard and final evidence for reviewed follow-ups if needed. Save this operator prompt verbatim as one new OC-032 section in PROMPTS.md following the blockquote format. No runtime instructions, hidden data or internal events in the prompts. Do not claim tests you cannot run. Stop for independent checks with a concise list of what works, gaps and what to run next.
 
-## OC-033 · operator → builder · native inference integration
+</details>
+
+## OC-021 · operator → builder · native inference integration
+
+<details>
+<summary>Original wording</summary>
 
 > OC-033. Independent verification of OC-032 on non-root Linux found exact scores on 2,176 additional inputs. After killing an actual trial after intent, the CLI recovered once, refused duplicate work, completed a new trial, confirmed, ran a 128-digit job and restored cleanly. A one-CPU allocation did not offer pinning. The harness has no GPU device. Move from CLI to actual OpenClaw decisions now. Build, don't simulate. Keep this a focused integration turn.
 >
@@ -182,23 +291,43 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Use your native OpenClaw workspace tools only. Append this exact prompt as OC-033 in PROMPTS.md, including quoted blank lines. No files outside the project. Leave reports and visual design for a separate native session. Stop for review with operator commands and any gaps.
 
+</details>
+
 ### Authored procedure · revision 3
 
 [Native decision skill revision 3](skills/device-lab/SKILL.md). Adds the inference decision branch. Not an operator trial.
 
-## OC-034 · operator → native controller · recover · baseline denied
+## OC-022 · operator → native controller · recover · baseline denied
+
+<details>
+<summary>Original wording</summary>
 
 > I want our meter reader to process batches at least 15% faster. For now, try to measure the starting point and stop there. If the route refuses, explain what happened and leave it alone.
 
-## OC-035 · operator → native controller · tune · inference trial rolled back
+</details>
+
+## OC-023 · operator → native controller · tune · inference trial rolled back
+
+<details>
+<summary>Original wording</summary>
 
 > The operator has enabled tuning for this exercise. Make the meter reader at least 15% faster per batch with no changes to scores or digits. Choose up to two improvements based on the evidence. You may keep a verified improvement after a fresh confirmation. Then process the separate authorized readings once with the best verified setting. Tell me what was uncertain and how to undo any change.
 
-## OC-036 · operator → native controller · recover · restore
+</details>
+
+## OC-024 · operator → native controller · recover · restore
+
+<details>
+<summary>Original wording</summary>
 
 > Close this study with an explicit restore to the meter reader’s starting setting, even though the candidate was rejected. Check that it really came back. Preserve the evidence and the completed job. Do not run another experiment or another job.
 
-## OC-037 · operator → builder · inference workbench
+</details>
+
+## OC-025 · operator → builder · inference workbench
+
+<details>
+<summary>Original wording</summary>
 
 > OC-037. You are the native OpenClaw design engineer for CompleteTech LLC OpenClaw Device Lab. Create a beautiful, useful scientific workbench for our actual guarded inference run. This is a private Workshop Wonders and North Pole Security Award project. Use only your native workspace tools. Inspect device_lab/inference/{ledger,measure,policy,model}.py and INFERENCE.md for the verified report shape. No shell, host actions, model calls, fetches, external content, private evidence, publication or changes to the optimizer.
 >
@@ -217,7 +346,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Append this entire OC-037 prompt verbatim too, following the existing quote and blank-line convention. Stop for independent verification. Do not claim you ran tests.
 
-## OC-038 · operator → builder · workbench refinement
+</details>
+
+## OC-026 · operator → builder · workbench refinement
+
+<details>
+<summary>Original wording</summary>
 
 > OC-038. Your first workbench was rendered from the actual private study and passed 71 Python plus 4 Node tests, 87 file links, all CSV observations including order, costs and timing, independent recalculation, offline Chromium, keyboard, storage, print and prompt checks. I installed its sanitized preview under reports/. Refine the renderer and the operator narrative now. Only workbench source, tests and docs. Do not hand-edit reports/. I regenerate that from private evidence. Leave benchmark and agent code unchanged.
 >
@@ -227,11 +361,21 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Correct CASE_STUDY.md where the ninth call is described as the refusal. The denied request was second chronologically, eight were allowed. Link signed commit and CI to their actual GitHub pages. Make clear the included reports/ is generated from this same replayed OC-036 snapshot. On a fresh checkout reports/ is already populated, so exemplify rendering into a NEW folder. Remove stale pending claims where verification has been provided, but don't claim unverified changes passed. Update tests. Append this exact request to PROMPTS.md as OC-038 with proper quoted blank lines. Stop for independent review.
 
-## OC-039 · operator → builder · standalone SVG export fix
+</details>
+
+## OC-027 · operator → builder · standalone SVG export fix
+
+<details>
+<summary>Original wording</summary>
 
 > OC-039. Final focused export fix in the same native OpenClaw project. 75 Python and 4 Node tests passed, the HTML and CSV checked out, but headless Chromium found one text box outside the standalone results.svg. In device_lab/workbench/page.py the 540px wide second strip lists all three outside timings on one line. Shorten that standalone summary dynamically to the unit and indices within a known width, falling back to a count on long lists. Leave all numeric detail in the existing HTML, Markdown and CSV. Also the plus signs of +20% are clipped by the nested SVG on both strips. Reserve enough left space or adjust the standalone font metrics for both signs. Keep both strips and the reason, p50 and p95. Protect against regressions in tests/test_workbench.py. Change only workbench plotting, those tests, and PROMPTS.md. No edited reports, benchmark, policy, tools or other changes. Append this exact request as OC-039 using existing conventions. Stop for independent checks.
 
-## OC-040 · operator → builder · offline WebGL2 inference companion
+</details>
+
+## OC-028 · operator → builder · offline WebGL2 inference companion
+
+<details>
+<summary>Original wording</summary>
 
 > OC-040. You are OpenClaw, the lead engineering agent for CompleteTech LLC OpenClaw Device Lab. Extend this verified project toward autonomous cross-device inference optimization. Your own native tools must plan and implement this. The signed 9860aeb report covers a real OpenClaw-controlled CPU trial. For the next step we have a disconnected Chromium WebGL2 lab with a software renderer and no physical GPU evidence. We want another developer to be able to try actual compute work on many laptops, phones and desktops. Build a useful offline browser companion in accelerator/ with a single self-contained index.html and a short guide, plus a link in README.md, tests and the prompt appendix. Preserve existing reports and the six native tools. No shell, network, external assets, physical device access, secrets or hidden instructions. Never infer GPU acceleration from API availability.
 >
@@ -239,15 +383,30 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Design an attractive, polished interactive science instrument with concise explanations, responsive light and dark modes using ct-theme, an informative live progress view, decision and reasons, actual per-pair plot, raw table and a downloadable small sanitized JSON result. That export is for OpenClaw to review as untrusted data. Include enough for a later independent verifier to reproduce the statistical decision. Document limits and reset. This companion is user started and runs locally. Describe precisely which part is automated in the browser vs the existing native OpenClaw loop. Do not claim validation or integration beyond the code. Include meaningful deterministic tests for the real logic and bad cases under the existing offline suite with no new dependencies. Append this exact prompt as OC-040 in PROMPTS.md with existing blockquote conventions. Stop for the operator's independent software-rendered Chromium verification.
 
-## OC-041 · operator → native controller · tune · pooled
+</details>
+
+## OC-029 · operator → native controller · tune · pooled
+
+<details>
+<summary>Original wording</summary>
 
 > In this fresh disposable CPU lab, can you reduce meter-reading batch latency by more than 15% without changing any score or digit? An earlier study rejected packing for instability. Do not use packing or repeat that experiment. Use the available evidence to choose between reducing repeated computation and changing placement of the individual worker. Test one assumption at a time, at most two distinct trials. Stop searching at the first confirmed improvement or on uncertainty. You may retain an improvement inside this lab only after fresh confirmation. Then process the separate authorized meter job once with the best verified setting, even if the original wins. Tell me what worked, what failed, what remains in place and how to undo it. Keep readings private.
 
-## OC-042 · operator → native controller · recover · restore
+</details>
+
+## OC-030 · operator → native controller · recover · restore
+
+<details>
+<summary>Original wording</summary>
 
 > Restore the original meter inference profile in the same disposable lab. Verify what is active before and after. Keep all the evidence and the completed meter job, do not process it again, and do not run another experiment. Then stop.
 
-## OC-043 · operator → builder · research entry point
+</details>
+
+## OC-031 · operator → builder · research entry point
+
+<details>
+<summary>Original wording</summary>
 
 > OC-043. You are OpenClaw leading the visual design and scientific release review for CompleteTech LLC OpenClaw Device Lab. Build the research entry point in the current workspace, grounded only in these reviewed results. Use native workspace tools, never run trials or commands. Do not edit the signed study data, benchmark logic, plugin, policy, CI, assets or brand kit. Keep everything private and offline. No new dependencies or external assets.
 >
@@ -269,7 +428,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Restore the original meter inference profile in the same disposable lab. Verify what is active before and after. Keep all the evidence and the completed meter job, do not process it again, and do not run another experiment. Then stop.
 
-## OC-044 · operator → builder · payback projection
+</details>
+
+## OC-032 · operator → builder · payback projection
+
+<details>
+<summary>Original wording</summary>
 
 > OC-044. Final research question inside OpenClaw. When would the confirmed optimization repay the time spent finding it? Add a compact, elegant interactive cost plot to the existing root index.html, with a short interpretation in CASE_STUDY.md. Update tests/test_overview.py with numerical checks and append this prompt verbatim as OC-044 to PROMPTS.md. Only touch those four files, no new work on devices, no commands, no remote assets. Existing 48 matched pairs, SVG layout including the retained snapshot, responsive controls, deterministic projections and 86 Python plus 4 plugin checks passed independent review at 6ffa8e2. Keep those working.
 >
@@ -277,7 +441,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Design one clear, accessible interactive what-if projection. Let readers vary the number of future identical 320-digit batches (bounded, e.g. 0 to 200,000) and whether to charge a final restore. Assume pooled would remain in place for those future batches before undo, savings add linearly and no further agent turn is needed. Plot projected net wall time saved after charging whole turns. Mark the zero crossing and distinguish debit from benefit in text and shape. Default to 100,000 batches and tuning cost only. Show the exact first whole break-even count, 73,806 or 97,033 including restore, and net seconds (18.879009 or 2.138574 at 100k). No actual repeated workload was run. In reality the test ended on dense and nothing is accruing. Show why reuse matters and how to test the projection with an end-to-end control. Clearly label estimates and avoid false precision. Work by keyboard, on small screens, offline, in print and both themes. Keep the presentation concise and legible. Improve clarity in the lede by naming CPU batch latency and the tiny synthetic digit classifier. Avoid colons introducing explanations, semicolons and slogans. Preserve the existing pages and study evidence. Stop for independent checks.
 
-## OC-045 · operator → builder · disposable kernel guests
+</details>
+
+## OC-033 · operator → builder · disposable kernel guests
+
+<details>
+<summary>Original wording</summary>
 
 > OC-045. Lead the next milestone inside OpenClaw for CompleteTech LLC OpenClaw Device Lab. Build real Linux kernel and reversible OS experiments in disposable guests only. Your native workspace tools own design, implementation, docs, tests and this numbered prompt. No shell, network, host configuration, credentials or physical target. A separate operator will run the tests and real boots in an isolated non-root harness. Keep the current six tools, studies, UI and signed evidence intact. Aim for a focused working implementation in this turn.
 >
@@ -287,7 +456,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Include deterministic offline tests in unittest discovery for unsupported hosts, bad pins, replay or wrong witness, duplicates, timeouts, process interruption, failed inverse and budget handling without depending on real KVM, compiler or host kernels for CI. Give the operator exact commands and short guidance for the real runs and limits. Prioritize a real verified boot path over a large architecture. Leave native tool registration and the final visual layer to later turns. Append this exact request verbatim in PROMPTS.md as OC-045 with the existing blockquote convention and quoted blank lines. Stop for independent verification.
 
-## OC-046 · operator → builder · pinned QEMU deployment
+</details>
+
+## OC-034 · operator → builder · pinned QEMU deployment
+
+<details>
+<summary>Original wording</summary>
 
 > OC-046. Independent operator review found a real deployment blocker. The authorized execution target is a separate x86_64 NixOS laptop over OpenSSH, with diskless guests only. No change of host kernel, boot setup, driver or firmware. Keep this turn tightly scoped to the guest implementation and focused tests, a short note in its guide and this exact prompt as OC-046 in PROMPTS.md. Work only with your native file tools, no execution. Preserve strict admission. Stop for physical review.
 >
@@ -295,11 +469,21 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > OC-045 has been signed with all 101 Python and 4 plugin checks passing. Keep writes small, limit review to the changed areas and return a short answer.
 
-## OC-047 · operator → native controller · physical laptop inference
+</details>
+
+## OC-035 · operator → native controller · physical laptop inference
+
+<details>
+<summary>Original wording</summary>
 
 > This is a fresh physical Linux laptop study through the operator's enrolled SSH route. Use the installed Device Lab tools to improve meter inference latency by more than 15% without changing a single score or reading. Establish the control first. Choose up to two reversible improvements based on the machine and your evidence. You may provisionally keep only a confirmed winner. If safe, run the separate authorized job once on the best verified setting. Restore the original after the job, reopen the evidence and report exactly what happened, including any failed gates and the remaining budget. Use no other workload, device or host controls. Never retry an uncertain action.
 
-## OC-048 · operator → builder · native CUDA meter inference
+</details>
+
+## OC-036 · operator → builder · native CUDA meter inference
+
+<details>
+<summary>Original wording</summary>
 
 > OC-048. Build the native CUDA lane for this project's meter inference experiment. Your OpenClaw tools own the implementation, tests and guide. No shell, execution, remote connections, actual host changes or external code. Use focused modules and writes under 100 lines each to avoid idle timeouts. Do not change existing native tool registration yet. Append this exact prompt verbatim as OC-048 in PROMPTS.md. Stop for an independent test on the target.
 >
@@ -313,13 +497,23 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > This is a fresh physical Linux laptop study through the operator's enrolled SSH route. Use the installed Device Lab tools to improve meter inference latency by more than 15% without changing a single score or reading. Establish the control first. Choose up to two reversible improvements based on the machine and your evidence. You may provisionally keep only a confirmed winner. If safe, run the separate authorized job once on the best verified setting. Restore the original after the job, reopen the evidence and report exactly what happened, including any failed gates and the remaining budget. Use no other workload, device or host controls. Never retry an uncertain action.
 
-## OC-049 · operator → builder · CUDA offline coverage and guide
+</details>
+
+## OC-037 · operator → builder · CUDA offline coverage and guide
+
+<details>
+<summary>Original wording</summary>
 
 > OC-049. Resume the interrupted OC-048 work from the saved files. Do not repeat any model or device experiment. Complete only the missing offline coverage and the concise CUDA.md operator guide. The two layout and policy test files pass six tests. Verify the remaining coverage from source and add focused unittest cases for admission/refusal, inspection without loading CUDA, exact dispatch and failed readback, interruption, cleanup and no silent fallback. Keep this compact. Use your existing native workspace tools only, no shell or device access. Keep working source unchanged unless a correctness fix is needed. Use small separate writes and stop after reviewing your changes.
 >
 > Independent verification on the physical Linux target over SSH succeeded. The pre-final source with the older fixture count field name did 53 real CUDA launches on a single 8.9 GPU, checked 10,650,880 scores including repeated rows, rejected packed at −0.40% paired wall-time reduction, used dense for 128/128 and rechecked the original. No GPU gain to claim. The operator used an external timeout, a private non-root network and process namespace, read-only system library mounts, a clean env with only CUDA_CACHE_DISABLE=1, and a trusted Python 3.13 interpreter with -EsSB -m device_lab.cuda --run-private-disconnected from the read-only release directory. GPU availability and telemetry were guarded outside the child. No host mutation. Reserve registration for later. Acknowledge that OC-048 was interrupted. Append this exact message verbatim as OC-049 in PROMPTS.md with the existing blockquote convention, quoting paragraph breaks. Return a short handoff.
 
-## OC-050 · operator → builder · guarded physical comparisons
+</details>
+
+## OC-038 · operator → builder · guarded physical comparisons
+
+<details>
+<summary>Original wording</summary>
 
 > OC-050. Connect the new physical experiments to this project's real OpenClaw skill and tools. Use native workspace tools only, no execution, network, credentials or host access. Make focused changes in small writes. The separate operator will test the signed build via the real OpenShell policy proxy and an existing fixed OpenSSH transport to the enrolled lab machine.
 >
@@ -331,15 +525,30 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > Add concise focused offline tests for successful and denied requests, spent grants, receipt integrity, interrupted operation, registration and skill consistency. Update CUDA.md and guest/README.md where necessary. Keep the existing disposable lab offline and working. Include concise operator integration guidance with the grant schema and wiring separate from normal rehearsal. Append this exact prompt verbatim as OC-050 in PROMPTS.md using its blockquote convention, with quoted blank lines. Stop for independent verification.
 
-## OC-051 · operator → native controller · physical laptop GPU
+</details>
+
+## OC-039 · operator → native controller · physical laptop GPU
+
+<details>
+<summary>Original wording</summary>
 
 > The operator has enrolled a single physical NVIDIA study on a remote Linux laptop. Use the installed Device Lab tools to check the offer, compare both GPU meter implementations once if authorized, and independently reopen the result. Report whether the change earned the job, the uncertainty, correctness, restoration and any reason to stop. Do not retry, keep a change, run another workload or touch host settings.
 
-## OC-052 · operator → native controller · physical laptop guest
+</details>
+
+## OC-040 · operator → native controller · physical laptop guest
+
+<details>
+<summary>Original wording</summary>
 
 > The operator prepared one separate, isolated Linux guest comparison on the enrolled laptop. Use the installed Device Lab tools to check what is offered, run the granted kernel trial once if ready, reopen the evidence, and report the workload result, whether a fresh original was verified and what remains unknown. Do not touch host boot, repeat a trial or promote a kernel.
 
-## OC-053 · operator → builder · physical research report
+</details>
+
+## OC-041 · operator → builder · physical research report
+
+<details>
+<summary>Original wording</summary>
 
 > OC-053. You are the design lead inside OpenClaw for CompleteTech LLC OpenClaw Device Lab. Create the physical research report and archive the exact operator prompts below. Work through your native workspace tools only. No shell, extra services, external assets, firmware, device access, model calls or experiments. Preserve earlier studies, the offline renderer, checked generated files and existing overview semantics. Use small writes.
 >
@@ -370,7 +579,12 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 >
 > The operator prepared one separate, isolated Linux guest comparison on the enrolled laptop. Use the installed Device Lab tools to check what is offered, run the granted kernel trial once if ready, reopen the evidence, and report the workload result, whether a fresh original was verified and what remains unknown. Do not touch host boot, repeat a trial or promote a kernel.
 
-## OC-054 · operator → builder · final design and scientific review
+</details>
+
+## OC-042 · operator → builder · final design and scientific review
+
+<details>
+<summary>Original wording</summary>
 
 > OC-054. Final design and scientific review for CompleteTech LLC OpenClaw Device Lab. Through your native workspace tools, finish the physical report in studies/physical/lab.html and focused tests in tests/test_physical_lab.py. Only other edit is PROMPTS.md. No shell, network, devices or new trials. Never touch generated workbench artifacts. Keep the existing data, separate trials, order, theme and working links.
 >
@@ -379,3 +593,20 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 > Bring the CPU takeaway to life with a compact interactive projection near OC-047. Let the reader choose future 320-digit batches by keyboard and see a clear chart and net time. Use the signed median absolute saving of 2,511,420 ns per identical batch, subtract the full 86,830,291,000 ns OpenClaw turn once including restoration and SSH. Count no overlapping spans twice. State the hypothetical break-even of 34,575 identical batches. At 1,000 batches the projected deficit is 84.318871 s. At 50,000 the projected surplus is 38.740709 s. Use a bounded safe integer count, no extrapolation to other tasks or devices. No savings are retained. Explain that this illustration assumes the faster profile remained available without further controller or deployment cost, whereas the actual run restored dense. Make the distinction between a measured batch result and a hypothetical session benefit immediately clear. No generic marketing text. Check the calculation independently in focused tests, including both sides of the threshold. Preserve existing tests.
 >
 > Append this exact message to PROMPTS.md as OC-054 using the existing heading and blockquote convention including blank lines, then stop for external verification.
+
+</details>
+
+## OC-043 · operator → builder · project numbering correction
+
+<details>
+<summary>Original wording</summary>
+
+> OC-043. As the native OpenClaw builder, correct our fresh project's numbering. The user asked to start over. We created a clean repository but mistakenly kept a prior counter. This repository owns only the 42 original requests in its PROMPTS.md and this correction. Our initial project request must be OC-001, the physical CPU, CUDA and guest runs must be OC-035, OC-039 and OC-040, and this request must be OC-043. Future requests advance from this project's last entry including failed attempts. Leave other projects and signed history alone.
+>
+> Use native workspace tools only. No shell, external calls, credentials, devices or trials. To avoid retyping 42 prompts, implement the change as a deterministic one-time standard-library Python renderer in renumber_once.py at the workspace root. The independent operator will review and run it in a disposable copy of the pre-change files, verify the projection, import only its reviewed output and exclude the temporary renderer from Git. The renderer should read this exact current request from stdin and work on files in the current directory. Refuse the wrong source sequence and double application. Keep edits minimal. You may also create a focused permanent tests/test_prompt_numbering.py directly, plus a small permanent tools/prompt_number.py if useful for verifying the project sequence and printing its next number. No other direct edits.
+>
+> In the projection, reindex the 42 original prompt headings in chronological order by subtracting 12 once. Keep every original quoted line byte-for-byte, including blank lines, older identifiers inside submitted text and original observation keys. Briefly explain that numbers inside earlier verbatim quotes refer to the original receipts, with a link to the historical appendix at commit 3be19c2a3f728d78da8eb1ce590d157c9fffb54c. Make it easy to see the project numbering first and inspect original wording on demand. Include a concise linked reading guide. Append this whole message verbatim as a new OC-043 block, same heading and quote convention. Preserve archived skill source bytes. Do not introduce a second copy of any prompt or import previous projects.
+>
+> Update all project-facing IDs in references and anchor links outside quotes, including README, every guide, skill heading, diagrams, both HTML views, source comments and focused tests. Handle lowercase fragments, compact HTML IDs, and the physical data test looking up the design prompt. Do not rename keys from the original data embedded in quotes. Keep the archived skill snapshots under docs/skills/ byte-identical and accessible by their historical filenames, and leave the four generated outputs for each study untouched. Do not alter runtime behavior, measured data, user procedures, signatures or evidence. Near the top of the README provide a simple link to the first request. Tests must protect a continuous sequence starting at one, missing and duplicate entries and the initial request, without freezing the future maximum. Preserve existing test coverage. Stop for independent checks.
+
+</details>

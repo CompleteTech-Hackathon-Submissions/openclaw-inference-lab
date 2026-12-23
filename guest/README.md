@@ -1,4 +1,4 @@
-# OC-045 · disposable Linux guests
+# OC-033 · disposable Linux guests
 
 Optional backend. No keep action. The operator runs the [controller](../device_lab/guest.py) in an isolated, offline, non-root, single-threaded Linux process. Never run [init.c](init.c)'s binary on the controller, even as a test. The only intended execution is as PID 1 inside the VM.
 

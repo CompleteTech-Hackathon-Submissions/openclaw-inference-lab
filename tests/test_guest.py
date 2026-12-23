@@ -1,4 +1,4 @@
-"""OC-045. Synthetic bytes and subprocess doubles only; never invoke QEMU, gcc or init."""
+"""OC-033. Synthetic bytes and subprocess doubles only; never invoke QEMU, gcc or init."""
 from contextlib import ExitStack, nullcontext
 import hashlib
 from io import BytesIO
