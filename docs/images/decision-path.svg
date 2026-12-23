@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 900" width="960" height="900" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="title">Decision path: refused, measured, kept and restored</title>
+  <desc id="desc">Selected calls from one native session. In recover mode, OpenShell refused a report baseline with HTTP 403, so nothing reached the SSH target. In tune mode, a three-worker trial won 11 of 12 pairs and rolled back to two workers. A keep request then passed a fresh comparison with 12 of 12 wins and retained three workers. Back in recover mode, restore returned the setting to the original one worker with a matching fingerprint.</desc>
+
+  <rect width="960" height="900" fill="#0F172A"/>
+
+  <!-- Policy boundary -->
+  <rect x="330" y="168" width="60" height="626" fill="#001F3F"/>
+  <path d="M330 168V794M390 168V794" stroke="#005ADD" stroke-width="2"/>
+
+  <!-- Headings -->
+  <text x="40" y="52" fill="#F8FAFC" font-size="34" font-weight="700">Decision path</text>
+  <text x="40" y="80" fill="#F8FAFC" fill-opacity="0.7" font-size="17">Selected calls from one native session</text>
+
+  <g fill="#F8FAFC" font-size="21" font-weight="650">
+    <text x="40" y="130">OpenClaw</text>
+    <text x="360" y="130" text-anchor="middle" textLength="104" lengthAdjust="spacingAndGlyphs">OpenShell</text>
+    <text x="460" y="130" textLength="108" lengthAdjust="spacingAndGlyphs">SSH target</text>
+    <text x="840" y="118" text-anchor="middle">Workers</text>
+  </g>
+  <g fill="#00A7FD" font-size="16">
+    <text x="40" y="154">chooses the call</text>
+    <text x="360" y="154" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs">+ TLS broker</text>
+    <text x="460" y="154" textLength="164" lengthAdjust="spacingAndGlyphs">measures and decides</text>
+  </g>
+  <g fill="#F8FAFC" font-size="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="780" y="150">1</text>
+    <text x="840" y="150">2</text>
+    <text x="900" y="150">3</text>
+  </g>
+  <path d="M780 168V794M840 168V794M900 168V794" stroke="#F8FAFC" stroke-opacity="0.12"/>
+  <path d="M40 330H920M40 610H920" stroke="#005ADD" stroke-opacity="0.7"/>
+
+  <!-- Chapter labels -->
+  <g fill="#F8FAFC" fill-opacity="0.72" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="200">OC-024 · recover</text>
+    <text x="40" y="364">OC-026 · tune</text>
+    <text x="40" y="644">OC-027 · recover</text>
+  </g>
+
+  <!-- Refused call -->
+  <text x="40" y="244" fill="#F8FAFC" font-size="22" font-weight="600">Report baseline</text>
+  <path d="M40 262H340" fill="none" stroke="#FFC300" stroke-width="3"/>
+  <path d="M348 250L372 274M372 250L348 274" stroke="#FFC300" stroke-width="5" stroke-linecap="round"/>
+  <text x="40" y="296" fill="#FFC300" font-size="19" font-weight="700">HTTP 403 · stop</text>
+  <rect x="460" y="232" width="268" height="60" rx="6" fill="none" stroke="#F8FAFC" stroke-opacity="0.4" stroke-dasharray="4 6"/>
+  <text x="594" y="269" fill="#F8FAFC" fill-opacity="0.75" font-size="19" text-anchor="middle">Nothing forwarded</text>
+
+  <!-- Calls that crossed -->
+  <g stroke="#0081ED" stroke-width="3" fill="none">
+    <path d="M40 424H404M40 550H404M40 704H404"/>
+  </g>
+  <g fill="#0081ED">
+    <path d="M410 424l-14-7v14zM410 550l-14-7v14zM410 704l-14-7v14z"/>
+  </g>
+  <g fill="#F8FAFC" font-size="22" font-weight="600">
+    <text x="40" y="408">Try 3 workers</text>
+    <text x="40" y="534">Keep 3 workers</text>
+    <text x="40" y="688">Restore</text>
+  </g>
+
+  <!-- Returned evidence -->
+  <path d="M410 482H48M410 752H48" fill="none" stroke="#00A7FD" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M40 482l13-6v12zM40 752l13-6v12z" fill="#00A7FD"/>
+  <g fill="#00A7FD" font-size="18">
+    <text x="40" y="470">Eligible to confirm</text>
+    <text x="40" y="740">Status: original</text>
+  </g>
+
+  <!-- Target outcomes -->
+  <g fill="#F8FAFC" font-size="21" font-weight="600">
+    <text x="460" y="414">Trial against 2 workers</text>
+    <text x="460" y="540">Fresh comparison: 12/12</text>
+    <text x="460" y="694">Original profile restored</text>
+  </g>
+  <g fill="#F8FAFC" fill-opacity="0.75" font-size="18">
+    <text x="460" y="451">11/12 wins, then rolled back</text>
+    <text x="460" y="577">All gates pass, 3 retained</text>
+    <text x="460" y="731">1 worker, fingerprint matches</text>
+  </g>
+
+  <!-- Worker setting over time: dashed is temporary, solid is retained -->
+  <path d="M840 376V550H900V704H780V768" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M840 408H900V448H846" fill="none" stroke="#00A7FD" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M843 448l13-7v14z" fill="#00A7FD"/>
+  <g fill="#F8FAFC">
+    <circle cx="840" cy="376" r="6"/>
+    <circle cx="900" cy="550" r="6"/>
+    <circle cx="780" cy="768" r="8"/>
+  </g>
+  <path d="M772 344h136v22h-136zM756 460h68v20h-68z" fill="#0F172A"/>
+  <g font-size="16" text-anchor="middle">
+    <text x="840" y="360" fill="#F8FAFC" fill-opacity="0.72" textLength="128" lengthAdjust="spacingAndGlyphs">2 kept in OC-026</text>
+    <text x="792" y="475" fill="#00A7FD" textLength="52" lengthAdjust="spacingAndGlyphs">undone</text>
+    <text x="780" y="790" fill="#F8FAFC" font-weight="600">original</text>
+  </g>
+
+  <!-- Legend -->
+  <path d="M40 824H920" stroke="#005ADD" stroke-opacity="0.7"/>
+  <path d="M40 860H84" stroke="#0081ED" stroke-width="3"/>
+  <path d="M250 860H294" stroke="#00A7FD" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M556 860H600" stroke="#FFC300" stroke-width="3"/>
+  <g fill="#F8FAFC" font-size="17">
+    <text x="96" y="866">Allowed call</text>
+    <text x="306" y="866">Evidence or undone trial</text>
+    <text x="612" y="866">Refused at the boundary</text>
+  </g>
+</svg>
