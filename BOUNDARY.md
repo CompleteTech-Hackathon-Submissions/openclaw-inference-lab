@@ -2,7 +2,7 @@
 
 **Independently accepted for the scoped route.** On [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary) the real pinned `--test` returned 0. The separate native Gateway `tools.invoke` check also passed. Neither used a model. The earlier OC-023 failure remains recorded: the broker refused an IP CONNECT authority. The corrected launcher requests hostname CONNECT and the broker accepts **only** `device-lab.test:443`.
 
-**OC-033 review pending.** The inference extension uses the same six action paths, host pin and forced command. The prior route acceptance and the [local CLI checks at `7e73bbf`](INFERENCE.md) do not verify this extension.
+**OC-033 update.** The inference extension uses the same six action paths, host pin and forced command. At signed commit `4cf070c0c5798ce123812bc642234a65dc086494` (CI `51269426854`), 63 Python and 4 Node checks passed. Isolated boundary **regression tests** verified both rollback and retention: one SQLite run reached no confirmation and exited 3, and a separate run confirmed and exercised undo. Both are preserved. **Real agent evidence** is separate: the [OC-034 to OC-036 session](CASE_STUDY.md) retained nothing.
 
 ## Verified controller path
 

@@ -100,6 +100,12 @@ In OC-027, OpenClaw called status, restore, then status. The target reopened at 
 
 Across OC-024 to OC-027 there were 20 calls: one denied, and 19 bound receipts matching 19 SSH executions on the one target.
 
+### Inference workbench
+
+A [guarded inference run](CASE_STUDY.md) saw a much faster trial, rejected it as unstable and stayed on the original setting. The [offline workbench generator](WORKBENCH.md) turns a private inspection report into an [interactive page](reports/index.html), a [field report](reports/field-report.md) and [matched pairs](reports/matched-pairs.csv). The included files were generated from that run’s replayed snapshot. Open the page from a local checkout.
+
+[![Inference results chart: paired reductions, rank intervals, goal and retention outcome](reports/results.svg)](reports/field-report.md)
+
 ## Install
 
 There are no packages to install. Use a reviewed checkout of this repository in a disposable environment.
@@ -265,7 +271,7 @@ rm -rf -- "${LAB:?nothing selected}"
 
 ## Notes
 
-- **CPU inference:** [Local CLI and replay](INFERENCE.md) independently checked at `7e73bbf` (54 Python and 3 Node checks). The [six-tool inference lane](NATIVE.md#native-inference-review) and its guarded route await separate verification.
+- **CPU inference:** [Local CLI and replay](INFERENCE.md) independently checked at `7e73bbf` (54 Python and 3 Node checks). The [six-tool inference lane](NATIVE.md#native-inference-review) and its guarded route have later [operator-reported checks and one agent session](CASE_STUDY.md), which retained no change.
 - **What the timings cover:** synthetic workloads measured on the target. They say nothing about whole-device speed or end-to-end agent performance.
 - **What the boundary covers:** one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. Read the [scope and trust limits](BOUNDARY.md#scope-and-trust).
 - **How the native session was wired:** the model-enabled controller ran outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
