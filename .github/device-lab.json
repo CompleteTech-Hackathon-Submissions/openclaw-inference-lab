@@ -1,0 +1,32 @@
+{
+  "description": "Run bounded gzip and SQLite tuning experiments with OpenClaw and keep only verified gains.",
+  "topics": ["completetech", "plugin", "python", "openclaw", "performance-tuning", "gzip", "sqlite", "nvidia-openshell"],
+  "labels": [
+    {"name": "area:controller", "color": "5319e7", "description": "Review how the skill translates goals, selects trials and decides when to stop."},
+    {"name": "area:plugin", "color": "5319e7", "description": "Check discovery, registration and schemas for the six OpenClaw tools."},
+    {"name": "area:bridge", "color": "5319e7", "description": "Trace request parsing and dispatch from the Node handlers to Python."},
+    {"name": "area:measurement", "color": "5319e7", "description": "Recompute paired timings, stability, drift and confirmation thresholds."},
+    {"name": "lane:cpu", "color": "005add", "description": "Compare gzip worker counts against the currently retained control."},
+    {"name": "lane:report", "color": "005add", "description": "Evaluate SQLite index choices, query plans, build cost and page budget."},
+    {"name": "policy:grants", "color": "001f3f", "description": "Check allowed actions, expiry, input binding and operator resource limits."},
+    {"name": "policy:openshell", "color": "001f3f", "description": "Check that denied methods and paths stop at OpenShell before broker dispatch."},
+    {"name": "policy:tls-broker", "color": "001f3f", "description": "Verify CONNECT authority, TLS trust, supervisor peer and request binding."},
+    {"name": "ssh:host-pin", "color": "001f3f", "description": "Verify target key pinning and refusal of an unexpected SSH server key."},
+    {"name": "ssh:forced-command", "color": "001f3f", "description": "Check that the target accepts only the fixed lab command and rejects forwarding."},
+    {"name": "correctness:archive", "color": "5319e7", "description": "Decode every gzip member and compare the complete result with the synthetic input."},
+    {"name": "correctness:counts", "color": "5319e7", "description": "Recount filtered CSV groups independently and compare the ordered report."},
+    {"name": "correctness:receipt", "color": "5319e7", "description": "Check that the receipt binds the run, active profile, input and published output."},
+    {"name": "evidence:offline", "color": "001f3f", "description": "Identify results from disconnected Python or Node suites, not live enforcement."},
+    {"name": "evidence:boundary", "color": "001f3f", "description": "Identify real supervisor and SSH integration results from the model free exercise."},
+    {"name": "evidence:gateway", "color": "001f3f", "description": "Identify direct Gateway tool checks performed without a model turn."},
+    {"name": "evidence:native-turn", "color": "001f3f", "description": "Identify a native session where OpenClaw chose the calls from an operator goal."},
+    {"name": "recovery:rollback", "color": "005add", "description": "Verify a trial or failed confirmation leaves the previous control unchanged."},
+    {"name": "recovery:restart", "color": "005add", "description": "Reopen the journal and reconcile an interrupted change against the saved profile."},
+    {"name": "recovery:job-retry", "color": "005add", "description": "Check uncertain publication and ensure retry does not rewrite a verified output."},
+    {"name": "recovery:restore", "color": "005add", "description": "Verify explicit undo restores the original fingerprint and preserves completed jobs."},
+    {"name": "runtime:linux", "color": "005add", "description": "Check nonroot Linux permissions, file locking and private working directories."},
+    {"name": "runtime:python", "color": "005add", "description": "Isolate Python compatibility issues in SQLite, zlib or the standard library."},
+    {"name": "runtime:node", "color": "005add", "description": "Isolate Node module loading, child process and cancellation behavior."},
+    {"name": "runtime:openclaw", "color": "005add", "description": "Check native Gateway compatibility, tool availability and skill loading."}
+  ]
+}

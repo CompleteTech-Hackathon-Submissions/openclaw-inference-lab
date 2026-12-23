@@ -1,0 +1,49 @@
+name: Bounded workload experiment
+description: Propose a measurable comparison for a supported synthetic workload.
+title: "[Experiment] "
+labels: ["status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request does not authorize execution or retention. Use synthetic fixtures only. Do not include logs, secrets, addresses, hardware identifiers, private inputs or attachments.
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Workload
+      options:
+        - CPU compression with gzip
+        - Recurring SQLite report
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Synthetic reproduction and hypothesis
+      description: Name the fixture or describe how to generate it, the control and one change worth testing. Give at most one sanitized baseline observation if available.
+      placeholder: "Example: Compare the bundled compression sample at one and two workers to test whether parallelism offsets pool setup."
+    validations:
+      required: true
+  - type: input
+    id: goal
+    attributes:
+      label: Minimum latency reduction
+      description: Give an integer percentage from 10 to 95 for the job or warm query only.
+      placeholder: "15%"
+    validations:
+      required: true
+  - type: input
+    id: limits
+    attributes:
+      label: Resource limits
+      description: For gzip, specify a ceiling of 2 to 4 workers. For SQLite, give expected reads and maximum index size in KiB.
+      placeholder: "Example: 2 workers, or 1000 reads and 4096 KiB"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Correctness and rollback checks
+      description: Describe the decoded byte comparison or independent CSV recount. State how to verify the previous control if results are noisy or the goal is missed.
+    validations:
+      required: true

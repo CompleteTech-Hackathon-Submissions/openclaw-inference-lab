@@ -1,0 +1,43 @@
+name: Reproducible failure
+description: Report unexpected behavior using a minimal synthetic reproduction.
+title: "[Failure] "
+labels: ["status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only synthetic fixtures and sanitized summaries. Do not paste logs, secrets, addresses, hardware identifiers, private inputs or attachments.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Where did the failure occur?
+      options:
+        - CPU compression
+        - SQLite report
+        - Shared tools or recovery
+        - OpenShell or SSH boundary
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Project revision and relevant software version
+      description: Give the release or short commit and only the relevant runtime version.
+      placeholder: "Example: 274b886, Python 3.11"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic steps
+      description: Name the fixture, local or guarded mode and shortest ordered steps. Include the policy mode if guarded.
+      placeholder: "Example: With the synthetic tickets in recover mode, request status and then a baseline."
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Expected versus observed result
+      description: Summarize the difference and one safe observation, such as an HTTP code, pair count or whether the original state matched. No raw output.
+    validations:
+      required: true
