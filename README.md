@@ -1,6 +1,42 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**M2 independently verified for local compression and SQLite reports.** See the [signed-release results and reproduction steps](REPRODUCIBILITY.md) and [native setup](NATIVE.md). OpenClaw 2026.12.17 selected actions using six lab tools. The [CI workflow](.github/workflows/tests.yml) covers the offline suites only. The [opt-in OpenShell and pinned SSH exercise](BOUNDARY.md) awaits independent verification; it does not change the local default.
+**Independently accepted: the opt-in OpenShell and pinned SSH route** on [signed release `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6). Local operation remains the default. [Disconnected CI](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51253978641), [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) and the [four native turns](REPRODUCIBILITY.md#native-operator-session) are separate evidence.
+
+## Who decided what
+
+The operator selected the mode between prompts. OpenClaw chose calls from six tools. OpenShell enforced the route; the target checked grants, measured work and decided whether a change qualified. Selected calls from the native session:
+
+```mermaid
+sequenceDiagram
+    participant C as OpenClaw
+    participant P as OpenShell
+    participant B as TLS broker
+    participant T as SSH target
+    Note over C,P: OC-024 · recover
+    C->>P: Report baseline
+    P-->>C: HTTP 403 · stop
+    Note over B,T: No baseline forwarded
+    Note over C,P: OC-026 · tune
+    C->>P: Choose trial 3
+    P->>B: Allow
+    B->>T: Test 3 workers against 2
+    T-->>B: 11/12 wins, rolled back
+    B-->>P: Trial evidence
+    P-->>C: Eligible for confirmation
+    C->>P: Request keep 3
+    P->>B: Allow
+    B->>T: Compare again
+    T->>T: 12/12 wins, gates pass, retain 3
+    Note over C,P: OC-027 · recover
+    C->>P: Request restore
+    P->>B: Allow
+    B->>T: Restore original profile
+    T->>T: Verify 1 worker and original fingerprint
+```
+
+**A faster median alone was insufficient.** In OC-025, the report trial won 12/12 pairs but failed stability. OpenClaw made no keep call and used the original report configuration. Across all four turns, 20 calls produced one denial and 19 bound receipts matching 19 SSH executions on one disposable target.
+
+See [boundary setup and trust limits](BOUNDARY.md), [local native setup](NATIVE.md) and [exact prompts](PROMPTS.md). The timings cover synthetic workloads measured on the target, not whole-device or end-to-end agent performance.
 
 ## M1: local report optimization (independently reviewed)
 

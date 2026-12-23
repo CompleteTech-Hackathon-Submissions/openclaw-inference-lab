@@ -94,3 +94,38 @@ The operator confirmed a host memory interruption killed the service during OC-0
 > Independent tests of your saved files confirmed an authenticated status call through the SSH target, and no local fallback when the descriptor is missing. The initial real supervisor test failed. With no DNS in this loopback-only namespace a private hosts fixture is required. The verifier now mounts 192.0.2.24 device-lab.test in the sandbox hosts file only. This is a reserved documentation address and no external interface exists. The actual upstream CONNECT authority arrived as 192.0.2.24:443 and was refused at lab_boundary/origin.py line 76 because your fixed broker expects device-lab.test:443. The installed supervisor's help supports --upstream-proxy-connect-by-hostname. Correct the integration while preserving exact authority validation, peer checks, TLS and all denial gates. Document the hosts fixture. Never change the real hosts file. The verifier will run the proof and return results.
 >
 > Continue only in OpenClaw with native tools, the existing six contracts and previous constraints. Use short batches and stop for review.
+
+Follow-up: the operator accepted the corrected boundary, then submitted the four prompts below in a separate native session. See the [release evidence and decisions](REPRODUCIBILITY.md#native-operator-session).
+
+## OC-024 · operator → native controller · recover · baseline denied
+
+> Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
+
+## OC-025 · operator → native controller · tune · report trial rolled back
+
+> Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
+
+## OC-026 · operator → native controller · tune · compression
+
+> Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
+
+## OC-027 · operator → native controller · recover · restore
+
+> Restore my original compression setting and prove the change was undone.
+
+## OC-028 · operator → builder · accepted boundary evidence
+
+> OC-028. Document the independently accepted boundary and our four subsequent native operator turns in the same clean project. Work only through your OpenClaw workspace tools. Keep the executable release unchanged. Update the existing records, README status and plan so a reviewer can follow one measured decision, a refused call and an undo. Include a concise, legible GitHub Mermaid sequence showing who decides what and where the denied call stops. The later visual design pass is separate. Stop for review.
+>
+> Signed release 274b886111c175fe65b8785903a11b4a63c6c1d6 in CompleteTech-Hackathon-Submissions/openclaw-device-lab. Actions run 51253978641 passed the disconnected suites. Independent local checks passed 34 Python and 3 Node tests. In a disposable Linux namespace the real pinned supervisor and pinned SSH --test returned zero. It denied baseline and keep with zero origin HTTP, SSH or file deltas, allowed tuning including 12/12 report confirmation pairs, checked the output and restored. Wrong SSH pin, wrong command, direct CONNECT and offline fallback controls passed. An isolated native Gateway tools.invoke test showed the same denied and allowed baseline with status before and after. Neither test called a model.
+>
+> Separate new native operator session. Same six tools, OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max. No alternate model, relay model or canned policy. Synthetic inputs, actual measured local work. Operator toggled recover, tune and recover between completed prompts. OpenClaw chose all actions. The model-enabled local controller was outside the disconnected target namespace. A private verifier-only socat byte forward on loopback through a private Unix socket to the sole supervisor port carried CONNECT and TLS without terminating them, with just the local port changed in a read-only copy of each client descriptor. No model credentials in the target. The forward is external verifier infrastructure, not shipped software. Do not claim a managed cluster, physical remote device, whole-machine tuning or end-to-end agent throughput. Twenty calls, one denied. Nineteen distinct bound receipts on one target and nineteen SSH executions. Disposed after verification.
+>
+> Append each successful or denied prompt separately in PROMPTS.md with its own heading and exact full blockquote text, including repeats, using these exact existing goal texts: OC-024 equals OC-019, OC-025 equals OC-019, OC-026 equals OC-016, OC-027 equals OC-018. Then OC-028 is this entire prompt verbatim. Preserve the earlier interruption and all previous prompts.
+>
+> OC-024 in recover. Status allowed. Valid baseline denied with HTTP 403. Only the status reached SSH. No report state. OpenClaw stopped.
+> OC-025 in tune. Status, baseline, trial cover, status, job. The stability gate rejected a seemingly faster report with 12/12 wins, control median 1543666.5 ns vs adjusted 78026 ns. Zero keep calls. Verified rollback and 120-byte report from control, independently checked against CSV counts and digest.
+> OC-026 in tune. Status, baseline, trial 2, keep 2, status, baseline, trial 3, keep 3, status, job. Trial paired wins 12/12 and 11/12. Fresh confirmations 18340771.5 to 9566551 ns and 9278303.5 to 7117844 ns, each 12/12 wins. Verifier independently recomputed both decisions. Separate job receipt verified 1572864 bytes to 797179 bytes. Never sum percentages.
+> OC-027 back in recover. Status, restore, status. Reopened three workers then verified original, active and verified matched at one. Report also at original.
+>
+> In your response propose one imperative verb-first GitHub About sentence under 120 characters ending in a period, meaningful repository topics and appropriate issue label categories. The operator handles publication separately. No host, credential or GitHub access.

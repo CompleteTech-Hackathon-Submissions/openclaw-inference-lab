@@ -1,10 +1,16 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**OC-022 · combined M3/M4 boundary review.** The operator reports that the signed [evidence checkpoint](REPRODUCIBILITY.md) passed GitHub Actions. OC-023 reports isolated SSH status and no-fallback checks passed, but the initial CONNECT used an IP and was refused. After a host memory interruption, authoring resumed with hostname CONNECT and the sandbox-only hosts fixture. The corrected end-to-end proof awaits independent execution. Scope: one disposable, non-root loopback proof, not deployment, general SSH access or a managed sandbox.
+**OC-028 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-023 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
 
-**Exit gate:** preserve local M2 behavior and six schemas. Require a real hash-checked OpenShell supervisor to allow inspection, deny a valid change without broker HTTP dispatch or target execution, then allow useful synthetic tuning over pinned SSH with a fixed command. Reopen on the same target, verify private output independently, return to recovery-only policy and prove authorized recovery. Check wrong host key, wrong command, proxy outage and malformed route refusals. Separate missing prerequisites, failure, honest no-win and confirmed gain. See [numbered verifier protocol](BOUNDARY.md). Stop for independent review; broader hardware and system tuning are not authorized.
+### Reviewer path
 
-## M2 decision and exit gate
+1. **Refusal:** [OC-024](PROMPTS.md) stopped at OpenShell. Only status reached SSH. The separate integration test also checked zero origin HTTP, SSH and file deltas for denied baseline and keep.
+2. **Decision:** [OC-025 and OC-026](REPRODUCIBILITY.md#native-operator-session) distinguish a rejected unstable report from two independently recomputed compression confirmations. Review each against its own control.
+3. **Undo:** OC-027 reopened three workers on the same target, restored one and matched all three fingerprints. The report was already original. See [sequence](README.md#who-decided-what) and [trust limits](BOUNDARY.md#scope-and-trust).
+
+Stop for review. The broader roadmap below is not a list of verified capabilities. Whole-sandbox confinement, general remote hardware, lease-based recovery and system tuning remain outside this acceptance. Presentation is separate.
+
+## M2 decision and exit gate (historical)
 
 Use native OpenClaw 2026.12.17 and Node 24.24.0. Expose one bounded operation per registered tool call; only OpenClaw chooses the lane, numeric goal, experiments and retention. A read-only grant fixes each input, allowed actions, expiry and ceiling. Store evidence and decisions on private durable storage. Reuse M1 for reports and add lossless multi-member gzip: an actual worker pool, not a resource score. Compare fresh challengers to the current retained control; at most three distinct alternatives and one fresh confirmation per round. Validate the archive and decoded bytes, reopen and use retained settings on a separate job. Recovery must verify the last committed configuration; explicit undo returns to the original.
 
@@ -14,7 +20,7 @@ Use native OpenClaw 2026.12.17 and Node 24.24.0. Expose one bounded operation pe
 
 Start with repeated, selective reports from an operator's CSV, a useful workload on laptops, desktops and servers. The lab imports a private copy, not a production database. A measured full scan and actual predicate counts can justify different indexes. A retained index accelerates subsequent real reports in that copy. SQLite gives us a transactional way to test the dangerous part first: *knowing when not to keep a change*. A fixture is for reproducibility, not the only input or the performance oracle.
 
-## Milestones and exit criteria
+## Original roadmap and exit criteria
 
 1. **Local vertical slice — first review.** Standard-library Python on private, non-root Linux. Accept a report, minimum latency reduction, storage limit and expected read count. Check exact results against an independent import-time computation. Establish a repeated baseline, use plan and selectivity evidence to bound choices, trial with rollback, then require explicit selection and fresh paired confirmation to retain anything. Demonstrate ordinary failure, inconclusive outcome, interruption, crash recovery and undo with before/after evidence. Provide an OpenClaw decision procedure, scoped durable run state, tests, real CLI and verifier instructions. **Stop here** for independent review; no claimed gain without external evidence.
 2. **OpenClaw control and verification.** After review, expose narrowly typed native tools over the same state machine, not unrestricted shell commands. Bind operator authorization, target/workload identity, budgets, expiry and run ID. OpenClaw interprets the goal, records ranked hypotheses and stop/accept reasons, reconciles pending state on restart and owns the evidence ledger. The target independently rejects stale or out-of-budget transitions. Require transcript replay, negative authorization tests, across-session recovery, and a retained result rechecked after reopen on independent inputs. No invented scores or silent retries.

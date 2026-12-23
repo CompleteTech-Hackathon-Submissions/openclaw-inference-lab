@@ -1,6 +1,6 @@
 # M2 · native verification protocol
 
-Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-021 release evidence](REPRODUCIBILITY.md) records the independent recheck after the OC-015 corrections, separately from native controller results.
+Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-021 local evidence](REPRODUCIBILITY.md#earlier-m2-local-release) records the recheck after OC-015. For the separately accepted guarded session, see [OC-024–OC-027](REPRODUCIBILITY.md#native-operator-session) and the [verifier topology](BOUNDARY.md#verified-controller-path). The setup here is for local operation.
 
 ## 1. Run the offline checks
 
