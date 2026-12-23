@@ -1,6 +1,6 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**Review boundary: M2 only.** OC-014 reports that M1 passed for the local report only: Python 3.11.2, SQLite 3.40.1, 18 tests passed, zero skipped; independent 45,427-row crash/reopen/restore exercise, noise rejection, skill discovery and verified signed commit. These are operator observations, not builder execution. M2 has not been independently run. No campaign, host tuning, connection, deployment or publication is authorized.
+**OC-021 · evidence checkpoint.** M1 passed local report review (OC-014). The operator verified the corrected M2 signed release, its 33 offline tests and the separate native exercise on synthetic inputs. See [reproducibility record](REPRODUCIBILITY.md). The new CI workflow awaits review and has not run here. Stop before M3 confinement; no SSH, campaign, deployment or publication.
 
 ## M2 decision and exit gate
 

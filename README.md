@@ -1,6 +1,6 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**M2: [native tool setup, grants, CPU workload, tests and review exercise](NATIVE.md).** Targets OpenClaw 2026.12.17 and Node 24.24.0. M2 is pending independent execution. The runtime package declares six registered actions; the model chooses a hypothesis and calls one action at a time.
+**M2 independently verified for local compression and SQLite reports.** See the [signed-release results and reproduction steps](REPRODUCIBILITY.md) and [native setup](NATIVE.md). OpenClaw 2026.12.17 selected actions using six lab tools. The [CI workflow](.github/workflows/tests.yml) covers the offline suites only. OpenShell confinement and SSH remain unverified.
 
 ## M1: local report optimization (independently reviewed)
 

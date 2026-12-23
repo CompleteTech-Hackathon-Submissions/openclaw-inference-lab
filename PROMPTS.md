@@ -32,7 +32,7 @@ OpenClaw automatically resumed after a 120-second idle timeout. Completed worksp
 
 ### Authored procedure · revision 2
 
-[Native decision skill revision 2](skills/device-lab/SKILL.md) and [authored offline example prompts EX-01–EX-05](NATIVE.md#numbered-example-prompts-authored-not-operator-submissions). These examples are not operator messages. Pending independent review. Preserve this revision before any future replacement. Keep operator IDs exactly as supplied; record retries and failures under their actual origin, not as invented operator messages.
+[Native decision skill revision 2](skills/device-lab/SKILL.md) and [authored examples EX-01–EX-05](NATIVE.md#numbered-example-prompts). The examples became operator submissions OC-016 through OC-020, in order, as confirmed in OC-021. Preserve this revision before any future replacement.
 
 ## OC-015 · operator → builder · M2 correction
 
@@ -43,4 +43,34 @@ OpenClaw automatically resumed after a 120-second idle timeout. Completed worksp
 >
 > Correct these in OpenClaw with tests and update the prompt appendix exactly. Leave the rest of the milestone stable. Clarify that an approved native OpenAI controller can be tested separately from disconnected tests, with only synthetic data and the six tools. No connections, real workloads, network, credentials, or shell access in this authoring turn. Stop for independent review. Keep this correction compact.
 
-Outcome: the initial M2 checks above are operator-reported, not acceptance of the correction. Independent recheck pending; no new skill revision.
+Outcome: correction independently rechecked per OC-021. No new skill revision.
+
+## OC-016 · operator → native controller · EX-01
+
+> Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
+
+## OC-017 · operator → native controller · EX-02
+
+> In a new turn, check which compression setting survived. Use it on my authorized job without tuning it again.
+
+## OC-018 · operator → native controller · EX-03
+
+> Restore my original compression setting and prove the change was undone.
+
+## OC-019 · operator → native controller · EX-04
+
+> Reduce the warm latency of my granted recurring ticket report by at least 20%. Keep only a verified improvement within the storage budget and produce the private report.
+
+## OC-020 · operator → native controller · EX-05
+
+> Undo any retained report index and verify the original report state.
+
+## OC-021 · operator → builder · evidence checkpoint
+
+> OC-021. Before your confinement milestone, publishable evidence needs a review checkpoint. Inside OpenClaw, create a concise reproducibility report, update the numbered prompt appendix and technical status, and add a minimal read-only GitHub Actions test workflow. Use your native progress_card. Keep presentation separate. Do not execute, publish, call another service or change the host.
+>
+> I verified signed release 7eadcb66dab85e9fd893310be6ea83c28d2c6675. All 30 Python and 3 Node tests passed, no skips. The malformed duplicate request and grant left no database. After SIGKILL at output rename the archive was reconciled and retry left it untouched. Your exact five examples in NATIVE.md were submitted unchanged, one at a time after independent checks, as OC-016 through OC-020 respectively. Include each exact example as a numbered operator prompt, plus this request. They used fresh native OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max, the reviewed skill as bootstrap, six lab tools only, a private non-root Linux sandbox, synthetic inputs and real CPU timings. No OpenShell or SSH in this exercise.
+>
+> OC-016 made 10 calls. One to two workers confirmed 19.071 to 10.296 ms, then two to three confirmed 9.921 to 7.596 ms. All four comparisons won 12/12 pairs each. The distinct job decoded byte-exact with GNU gzip. OC-017 used status and job after gateway restart. Three workers persisted, prior output reused without a new timing. OC-018 status, restore, status returned one worker with original fingerprint. OC-019 used six calls and chose cover. Query confirmation 1.422502 to 0.059690 ms, or 0.086083 ms including construction over 1,000 reads. Trial and confirm both 12/12, independent CSV counts matched. OC-020 restored the original index-free state in three calls. Both outputs remained intact. No whole-device claims.
+>
+> CI should run offline Python and Node tests on Linux as non-root, with no secrets, persisting no credentials. Verified current action refs for checkout v6 and setup-node v6 are d23441a48e516b6c34aea4fa41551a30e30af803 and 249970729cb0ef3589644e2896645e5dc5ba9c38. Keep this checkpoint short. Stop for review.

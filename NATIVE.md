@@ -1,8 +1,6 @@
 # M2 · native verification protocol
 
-Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. The installed plugin guide was outside the builder's file boundary; the package uses the operator-supplied manifest/entry/registration requirements. Verify it against the actual loader. No builder execution, speed claim, remote access or deployment is implied.
-
-**OC-015 correction review.** The operator confirmed initial native loading of all six tools and the skill, 25 Python and three Node tests before correction. Re-run the suites and native checks below; those initial results did not cover the two release blockers.
+Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-021 release evidence](REPRODUCIBILITY.md) records the independent recheck after the OC-015 corrections, separately from native controller results.
 
 ## 1. Run the offline checks
 
@@ -59,7 +57,9 @@ In a **new isolated verifier profile**, use this minimal config fragment. Replac
 
 From that profile run `openclaw plugins list`, `openclaw plugins doctor` and `openclaw skills list`. Inspect actual tool availability in a fresh turn. Require the source path, `device-lab` registration and all six names. A discovered skill or a Node harness pass alone is insufficient. If native loading or the tool allowlist fails, save sanitized diagnostics and stop; do not substitute exec or a scripted transcript. The builder cannot supply a model backend or mount paths from this workspace.
 
-### Numbered example prompts (authored, not operator submissions)
+### Numbered example prompts
+
+The operator submitted EX-01 through EX-05 unchanged as [OC-016 through OC-020](PROMPTS.md), respectively. Restart the gateway between the first two prompts without changing the grants or work volume.
 
 Submit **one at a time** to the real fresh verifier agent. These specify goals, not a tool sequence. Record the actual submitted text and any retries separately under the operator's assigned IDs. The disconnected exercise uses no external service. Separately, an operator-approved **native OpenAI controller** may be tested on a fresh isolated verifier profile using only the synthetic fixtures above and exactly the six lab tools. This is a separate controller test, not disconnected evidence. No live inputs, credentials in prompts, extra agent tools or network access for the workload.
 
