@@ -4,6 +4,8 @@ Operator-reported evidence, recorded here without rerunning it. The included [fi
 
 **Source:** [signed commit `4cf070c0c5798ce123812bc642234a65dc086494`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/4cf070c0c5798ce123812bc642234a65dc086494) and [CI run `51269426854`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51269426854). 63 Python and 4 Node checks passed.
 
+**Reading path:** [research overview](index.html), then the two field reports and CSVs: [study 1](reports/field-report.md) ([CSV](reports/matched-pairs.csv)) and [study 2](studies/pooled/field-report.md) ([CSV](studies/pooled/matched-pairs.csv)). The sections below record study 1 first. [Study 2](#second-study--pooled-weights-separate-lab) follows.
+
 ## Setup
 
 OpenClaw 2026.12.17 with OpenAI Astra Max chose nine actions over one disposable CPU Linux target behind a real OpenShell proxy, TLS broker and pinned forced SSH. The operator switched policy between turns. Exact requests: [OC-034 to OC-036](PROMPTS.md#oc-034--operator--native-controller--recover--baseline-denied).
@@ -21,6 +23,25 @@ Of the nine calls, eight were allowed and equalled eight SSH executions. The den
 - **Observed speed was not a retained gain.** 82.15% describes a rejected trial. No candidate was confirmed or kept in this session.
 - The restore was explicit and checked. Because nothing had been retained, it did not undo an installed gain.
 - No physical target, GPU or host changes. One workload on one disposable target says nothing about whole-machine or agent speed.
+
+## Second study · pooled weights, separate lab
+
+Operator-reported evidence, recorded without rerunning it. A second sanitized projection from the post-restore OC-042 snapshot is in [studies/pooled/](studies/pooled/field-report.md), with its [workbench](studies/pooled/index.html).
+
+**Source:** signed commit `dee857bfa3177da50d5ea399fab931db1cca3e8e`, GitHub Actions run `51275667738` green in `CompleteTech-Hackathon-Submissions/openclaw-device-lab`.
+
+Native OpenClaw with Astra Max ran in a new disposable Linux CPU lab over a real OpenShell-enforced proxy, TLS broker and forced SSH. It chose to pool repeated weights over pinning a worker and stopped after that worked. There was no placement trial. Exact requests: [OC-041 and OC-042](PROMPTS.md#oc-041--operator--native-controller--tune--pooled).
+
+| Turn and mode | Calls | Result |
+|---|---|---|
+| OC-041 · tune | status → baseline → trial `pooled` → keep `pooled` → status → job | Trial 44.42% median paired reduction, confirmation 44.69%, 16/16 pairs cleared the goal in each. Confirmation medians 1,635,763 ns dense and 897,996 ns pooled. Pooled job verified once, 128/128 digits. |
+| OC-042 · recover | status → restore → status | Dense restored and verified. Job unchanged, not processed again. |
+
+All nine tool receipts matched nine SSH executions. An independent journal check replayed nine records, found all seven earlier records preserved and the paired CSV unchanged.
+
+The two studies have separate controls. Their samples and medians are never combined, and packed and pooled were not compared head to head.
+
+**Next experiment:** fix the plan, open five new labs and run one pooled trial and one fresh confirmation in each. **Falsifier:** any confirmation with its lower rank value at or below 15%, or any changed score or digit. An unsteady or drifting session counts as inconclusive and is not replaced. Proposed, not run.
 
 ## Regression tests are a different kind of evidence
 

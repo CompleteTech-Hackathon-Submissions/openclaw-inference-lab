@@ -192,6 +192,27 @@ class Stability(unittest.TestCase):
                 self.assertEqual(t.get('text-anchor'), 'end')
                 self.assertGreaterEqual(float(t.get('x')) - 4 * 0.75 * 13, 0)
 
+    def test_standalone_svg_rightmost_caption_stays_inside(self):
+        def captions(svg):
+            root = ET.fromstring(svg)
+            return [t.text for t in root.findall('{http://www.w3.org/2000/svg}text')
+                    if t.get('x') == '852' and t.get('class') == 'm']
+
+        kept = Study()
+        kept.compare()
+        kept.compare('keep')
+        view = study.project(kept.report())
+        long_name = 'a_very_long_profile_name_for_layout'
+        view['state']['incumbent'] = view['comparisons'][-1]['b_name'] = long_name
+        for svg in (render(kept.report())['results.svg'], page.results_svg(view)):
+            caption, = captions(svg)
+            self.assertEqual(caption, 'retained at confirmation')
+            # 18 unit monospace at a generous 0.65em, inside the 1200 unit canvas.
+            self.assertLessEqual(852 + len(caption) * 0.65 * 18, 1200)
+
+        kept.restore()
+        self.assertEqual(captions(render(kept.report())['results.svg']), ['retained gain'])
+
     def test_band_edge_and_percentiles(self):
         values = [80, 120, 79, 121] + [100] * 12
         arm = study.series([dict(wall_ns=v) for v in values],

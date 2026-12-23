@@ -23,6 +23,20 @@
 
 ---
 
+## Start here: the research overview
+
+Open [index.html](index.html) from a local checkout. No server or connection is needed. **The 82% cut was rejected. The 45% cut got the job.**
+
+Reading path for a developer:
+
+1. [Overview](index.html): paired reductions, rank intervals, the 15% goal and each phase.
+2. Study 1, packed rejected: [report](reports/field-report.md), [CSV](reports/matched-pairs.csv), [workbench](reports/index.html).
+3. Study 2, pooled confirmed, kept, then restored: [report](studies/pooled/field-report.md), [CSV](studies/pooled/matched-pairs.csv), [workbench](studies/pooled/index.html).
+4. [Case study](CASE_STUDY.md) for calls, policy and sources, and [OC-041 and OC-042](PROMPTS.md#oc-041--operator--native-controller--tune--pooled) for the exact requests.
+5. Offline checks: `/usr/bin/python3 -B -m unittest tests.test_overview -v` compares the overview with the checked-in CSV and report numbers.
+
+The two studies used separate disposable CPU labs and are never pooled. The classifier is tiny and synthetic. Neither study supports a physical GPU or whole-system claim.
+
 ## About
 
 A CompleteTech LLC lab where OpenClaw tunes a bounded workload, the target measures it, and only a verified improvement is kept.

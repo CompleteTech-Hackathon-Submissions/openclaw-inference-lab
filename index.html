@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>The 82% cut was rejected · OpenClaw Device Lab</title>
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement,choice="system";
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  try{var s=window.localStorage.getItem("ct-theme");if(s==="light"||s==="dark"||s==="system")choice=s;}catch(e){}
+  function apply(){
+    root.setAttribute("data-theme",choice==="system"?(mq&&mq.matches?"dark":"light"):choice);
+    document.querySelectorAll("[data-theme-choice]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-choice")===choice));});
+  }
+  root.className="js";
+  apply();
+  if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
+  document.addEventListener("DOMContentLoaded",function(){
+    apply();
+    document.querySelectorAll("[data-theme-choice]").forEach(function(b){b.addEventListener("click",function(){
+      choice=b.getAttribute("data-theme-choice");
+      try{window.localStorage.setItem("ct-theme",choice);}catch(e){}
+      apply();
+    });});
+  });
+}());
+</script>
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--ink:#0F172A;--muted:#475569;--rule:#CBD5E1;--link:#005ADD;--mark:#005ADD;--a:#001F3F;--gold:#835F00;--goldfill:#A87C00;--band:#00A7FD1f;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0F172A;--card:#001F3F;--ink:#F8FAFC;--muted:#C1CFE3;--rule:#2C4A73;--link:#4FC0FF;--mark:#00A7FD;--a:#F8FAFC;--gold:#FFC300;--goldfill:#FFC300;--band:#00A7FD2e;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0F172A;--card:#001F3F;--ink:#F8FAFC;--muted:#C1CFE3;--rule:#2C4A73;--link:#4FC0FF;--mark:#00A7FD;--a:#F8FAFC;--gold:#FFC300;--goldfill:#FFC300;--band:#00A7FD2e;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(12px,3.5vw,36px)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--goldfill);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:2}
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:12px}
+.brand{margin:0;border-left:4px solid var(--goldfill);padding-left:10px;font-size:.9rem}.brand span{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.82rem;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:6px 11px;min-height:34px;cursor:pointer}
+button[aria-pressed="true"]{background:#005ADD;border-color:#005ADD;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0}
+nav a{font-size:.82rem;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.18;margin:0 0 .6rem}
+h1{font-size:clamp(1.75rem,5.4vw,3.5rem);letter-spacing:-.035em;margin:clamp(20px,4vw,42px) 0 .7rem}
+h1 span{display:block}h1 span+span{color:var(--gold)}
+h2{font-size:clamp(1.25rem,2.6vw,1.7rem);letter-spacing:-.02em;border-top:2px solid var(--ink);padding-top:.8rem}
+h3{font-size:1.05rem}h4{font-size:.9rem}
+section{margin:clamp(34px,5vw,56px) 0}
+.lede{font-size:clamp(1rem,1.7vw,1.15rem);max-width:66ch;margin:0 0 1rem}
+.note,figcaption{font-size:.84rem;color:var(--muted)}
+.mono,.facts,table,svg text,code,.readout{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font-size:.86em;overflow-wrap:anywhere}
+figure{margin:0}
+.chart{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:clamp(12px,2.4vw,26px)}
+.study{margin:0;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:5px}
+.study+.row{margin-top:10px}.row+.study{margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:6px 18px;align-items:center;padding:8px 0}
+.row h3{margin:0;font-size:.95rem}
+.readout{font-size:1.6rem;font-weight:700;display:block;line-height:1.3}
+.row small{display:block;font-size:.76rem;color:var(--muted)}
+.verdict{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;margin-top:3px}
+.verdict.no{color:var(--gold);border-style:dashed}.verdict.ok{color:var(--link)}
+.plot{padding:0 10px;min-width:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--muted);font-size:11px}
+.grid{stroke:var(--rule);stroke-width:1}
+.goal{stroke:var(--goldfill);stroke-width:2;stroke-dasharray:6 4}
+.pt{fill:var(--mark);fill-opacity:.62}
+.ring{fill:none;stroke:var(--goldfill);stroke-width:2}
+.ci{stroke:var(--ink);stroke-width:3}
+.med{fill:var(--mark);stroke:var(--ink);stroke-width:2}
+.hollow .med{fill:var(--card)}.hollow .ci{stroke-dasharray:5 3}
+.facts{grid-column:2;margin:0;padding:0 10px;font-size:.76rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px;list-style:none}
+.facts .bad{color:var(--gold);font-weight:700}
+.axisrow{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:0 18px}.axisrow .plot{grid-column:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;min-width:0}
+.box .plot{padding:10px 8px 4px 44px}
+.in{fill:var(--mark)}.out{fill:var(--goldfill)}.band{fill:var(--band)}
+svg text.flag{fill:var(--gold);font-weight:700}
+.sidea{fill:var(--card);stroke:var(--a);stroke-width:2}.sideb{fill:var(--mark)}.link{stroke:var(--muted);stroke-width:1.5}
+[data-order="AB"] .BA,[data-order="BA"] .AB{opacity:.12}
+.picker{margin:0 0 12px}
+.phase{margin-bottom:28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+caption{text-align:left;padding:8px 10px;font-weight:700}
+th,td{padding:6px 10px;border-top:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}
+.gates{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px}
+.gates li{border-left:4px solid var(--mark);padding:3px 10px;font-size:.83rem}
+.gates li.bad{border-left:8px double var(--goldfill)}
+.turn{margin:12px 0}
+.turn p{margin:0 0 5px;font-size:.82rem;font-weight:600}
+.calls{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px;counter-reset:call}
+.calls li{font:.78rem "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--rule);border-radius:5px;padding:4px 8px;background:var(--bg)}
+.calls li.deny{border:2px dashed var(--goldfill);color:var(--gold);font-weight:700}
+.calls li.change{border-color:var(--mark);border-width:2px}
+.now{border-top:3px solid var(--mark);padding-top:8px;margin-bottom:0;font-size:.9rem}
+.two ul{padding-left:18px}
+:root:not(.js) .controls{display:none}
+@media (max-width:520px){svg text.even{display:none}}
+footer{border-top:3px solid #005ADD;padding:16px 0 32px;font-size:.82rem;color:var(--muted)}footer p{margin:.2rem 0}footer strong{color:var(--ink)}
+@media (max-width:660px){.row,.axisrow{grid-template-columns:minmax(0,1fr)}.facts,.axisrow .plot{grid-column:1}}
+@media print{
+:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--muted:#333;--rule:#bbb;--link:#005ADD;--mark:#005ADD;--a:#001F3F;--gold:#6B4E00;--goldfill:#8A6700;--band:#00A7FD22;color-scheme:light}
+body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,.controls,.skip{display:none!important}
+.phase[hidden]{display:block!important}
+[data-order] .AB,[data-order] .BA{opacity:1!important}
+.tablewrap{overflow:visible}th,td{white-space:normal;padding:2px 4px}
+h1{margin-top:10px;font-size:24px}
+.row,.box,tr,.turn{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the answer</a>
+<header><div class="wrap">
+<div class="bar">
+<p class="brand"><strong>OpenClaw Device Lab</strong> <span>by CompleteTech LLC</span></p>
+<div class="controls" role="group" aria-label="Theme">
+<button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+<button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+</div></div>
+<nav aria-label="Sections"><a href="#answer">Answer</a><a href="#why">Why rejected</a><a href="#inspect">Phases</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a><a href="#next">Next test</a><a href="#evidence">Evidence</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<h1><span>The 82% cut was rejected.</span> <span>The 45% cut got the job.</span></h1>
+<p class="lede">Two separate lab tests. A faster meter reader also had to run steadily and give identical answers. <strong>Packed</strong> was faster but not steady enough. <strong>Pooled</strong> passed a trial and a fresh confirmation, ran one job, and was then switched back on request. Both labs last recorded the original setting, <strong>dense</strong>.</p>
+
+<section id="answer" aria-labelledby="answer-h">
+<h2 id="answer-h">Reduction in batch wall time, pair by pair</h2>
+<p class="note">Each pair times the original (A) and a candidate (B) back to back. Reduction is (A − B) / A, so further right is faster. The two studies are separate labs with separate controls. Their samples are never pooled, and their percentages are not a head-to-head test.</p>
+<figure class="chart">
+<p class="study">Study 1 · packed against dense · one trial</p>
+<div class="row" data-phase="packed-trial">
+<div><h3>Trial · packed</h3><span class="readout">82.15%</span><small>rank interval 79.01 to 83.77%</small><span class="verdict no">✕ REJECTED · rolled back</span></div>
+<div class="plot"><svg height="64" role="img" aria-label="Study 1 packed trial. Median paired reduction 82.15 percent, rank interval 79.01 to 83.77, goal above 15. 16 pairs. Rejected for stability." data-plot="packed-trial">
+<line class="grid" x1="0%" y1="0" x2="0%" y2="64"/><line class="grid" x1="25%" y1="0" x2="25%" y2="64"/><line class="grid" x1="50%" y1="0" x2="50%" y2="64"/><line class="grid" x1="75%" y1="0" x2="75%" y2="64"/><line class="grid" x1="100%" y1="0" x2="100%" y2="64"/>
+<line class="goal" x1="15%" y1="0" x2="15%" y2="64"/><text x="15%" dx="5" y="12">goal &gt;15%</text>
+<g class="AB"><circle class="pt" cx="83.9388%" cy="14" r="3.5"/><circle class="pt" cx="82.3343%" cy="14" r="3.5"/><circle class="pt" cx="82.2627%" cy="14" r="3.5"/><circle class="pt" cx="81.8128%" cy="14" r="3.5"/><circle class="pt" cx="80.9840%" cy="14" r="3.5"/><circle class="pt" cx="81.0960%" cy="14" r="3.5"/><circle class="pt" cx="82.0427%" cy="14" r="3.5"/><circle class="pt" cx="73.1304%" cy="14" r="3.5"/><circle class="ring" cx="73.1304%" cy="14" r="6.5"/></g>
+<g class="BA"><rect class="pt" x="82.9971%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="82.5178%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="84.4578%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="79.0157%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="82.5275%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="83.7631%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="80.8026%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="74.2070%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><circle class="ring" cx="79.0157%" cy="26.5" r="6.5"/><circle class="ring" cx="74.2070%" cy="26.5" r="6.5"/></g>
+<g class="hollow"><line class="ci" x1="79.01%" y1="48" x2="83.77%" y2="48"/><line class="ci" x1="79.01%" y1="41" x2="79.01%" y2="55"/><line class="ci" x1="83.77%" y1="41" x2="83.77%" y2="55"/><circle class="med" cx="82.15%" cy="48" r="4"/></g>
+</svg></div>
+<ul class="facts"><li class="bad">✕ steady: B 13/16, needs 14</li><li>AB 8/8 · BA 8/8 beat goal</li><li>5 of 6 gates</li><li>timed outputs exact</li></ul>
+</div>
+
+<p class="study">Study 2 · pooled against dense · trial, then fresh confirmation</p>
+<div class="row" data-phase="pooled-trial">
+<div><h3>Trial · pooled</h3><span class="readout">44.42%</span><small>rank interval 42.40 to 47.53%</small><span class="verdict ok">○ QUALIFIED · rolled back, not yet kept</span></div>
+<div class="plot"><svg height="64" role="img" aria-label="Study 2 pooled trial. Median paired reduction 44.42 percent, rank interval 42.40 to 47.53, goal above 15. 16 pairs. Qualified, not retained." data-plot="pooled-trial">
+<line class="grid" x1="0%" y1="0" x2="0%" y2="64"/><line class="grid" x1="25%" y1="0" x2="25%" y2="64"/><line class="grid" x1="50%" y1="0" x2="50%" y2="64"/><line class="grid" x1="75%" y1="0" x2="75%" y2="64"/><line class="grid" x1="100%" y1="0" x2="100%" y2="64"/>
+<line class="goal" x1="15%" y1="0" x2="15%" y2="64"/>
+<g class="BA"><rect class="pt" x="42.4041%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="48.4111%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="41.7969%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="45.7966%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="44.2707%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="44.5809%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="45.5803%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="45.2673%" y="23" width="7" height="7" transform="translate(-3.5 0)"/></g>
+<g class="AB"><circle class="pt" cx="39.5649%" cy="14" r="3.5"/><circle class="pt" cx="44.1196%" cy="14" r="3.5"/><circle class="pt" cx="47.5237%" cy="14" r="3.5"/><circle class="pt" cx="49.7801%" cy="14" r="3.5"/><circle class="pt" cx="44.2519%" cy="14" r="3.5"/><circle class="pt" cx="45.1695%" cy="14" r="3.5"/><circle class="pt" cx="42.5423%" cy="14" r="3.5"/><circle class="pt" cx="42.9495%" cy="14" r="3.5"/></g>
+<g class="hollow"><line class="ci" x1="42.40%" y1="48" x2="47.53%" y2="48"/><line class="ci" x1="42.40%" y1="41" x2="42.40%" y2="55"/><line class="ci" x1="47.53%" y1="41" x2="47.53%" y2="55"/><circle class="med" cx="44.42%" cy="48" r="4"/></g>
+</svg></div>
+<ul class="facts"><li>✓ steady: B 16/16, needs 14</li><li>AB 8/8 · BA 8/8 beat goal</li><li>6 of 6 gates</li><li>timed outputs exact</li></ul>
+</div>
+<div class="row" data-phase="pooled-confirmation">
+<div><h3>Fresh confirmation · pooled</h3><span class="readout">44.69%</span><small>rank interval 42.43 to 46.22%</small><span class="verdict ok">● PASSED · kept, then restored</span></div>
+<div class="plot"><svg height="64" role="img" aria-label="Study 2 pooled fresh confirmation. Median paired reduction 44.69 percent, rank interval 42.43 to 46.22, goal above 15. 16 pairs. Passed and kept, later restored." data-plot="pooled-confirmation">
+<line class="grid" x1="0%" y1="0" x2="0%" y2="64"/><line class="grid" x1="25%" y1="0" x2="25%" y2="64"/><line class="grid" x1="50%" y1="0" x2="50%" y2="64"/><line class="grid" x1="75%" y1="0" x2="75%" y2="64"/><line class="grid" x1="100%" y1="0" x2="100%" y2="64"/>
+<line class="goal" x1="15%" y1="0" x2="15%" y2="64"/>
+<g class="AB"><circle class="pt" cx="38.3383%" cy="14" r="3.5"/><circle class="pt" cx="46.6395%" cy="14" r="3.5"/><circle class="pt" cx="46.1310%" cy="14" r="3.5"/><circle class="pt" cx="44.1891%" cy="14" r="3.5"/><circle class="pt" cx="45.2783%" cy="14" r="3.5"/><circle class="pt" cx="44.7083%" cy="14" r="3.5"/><circle class="pt" cx="44.4618%" cy="14" r="3.5"/><circle class="pt" cx="44.6803%" cy="14" r="3.5"/></g>
+<g class="BA"><rect class="pt" x="35.6936%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="46.2124%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="47.0448%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="44.7665%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="44.3467%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="44.7253%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="42.4347%" y="23" width="7" height="7" transform="translate(-3.5 0)"/><rect class="pt" x="43.9223%" y="23" width="7" height="7" transform="translate(-3.5 0)"/></g>
+<g><line class="ci" x1="42.43%" y1="48" x2="46.22%" y2="48"/><line class="ci" x1="42.43%" y1="41" x2="42.43%" y2="55"/><line class="ci" x1="46.22%" y1="41" x2="46.22%" y2="55"/><circle class="med" cx="44.69%" cy="48" r="4"/></g>
+</svg></div>
+<ul class="facts"><li>✓ steady: B 16/16, needs 14</li><li>AB 8/8 · BA 8/8 beat goal</li><li>6 of 6 gates</li><li>timed outputs exact</li><li>median 1,635,763 → 897,996 ns</li></ul>
+</div>
+<div class="axisrow"><div class="plot"><svg height="34" aria-hidden="true"><text x="0%" y="12" text-anchor="middle">0</text><text x="25%" y="12" text-anchor="middle">25</text><text x="50%" y="12" text-anchor="middle">50</text><text x="75%" y="12" text-anchor="middle">75</text><text x="100%" y="12" text-anchor="middle">100%</text><text x="50%" y="30" text-anchor="middle">paired wall-time reduction</text></svg></div></div>
+<figcaption class="legend"><span>● AB pair (original first)</span><span>■ BA pair (candidate first)</span><span>◯ gold ring: candidate time left its steadiness band</span><span>bar: rank interval, big dot: median (hollow = not kept)</span></figcaption>
+</figure>
+<p class="note">Job check, separate from the timing pairs: each study read 32 meters with <strong>128/128 digits correct</strong>. Study 1 used dense (770.228 µs). Study 2 used pooled (346.588 µs). Each is one batch in its own lab, not a speed comparison.</p>
+</section>
+
+<section id="why">
+<h2>Why the bigger number lost</h2>
+<p>A candidate needs <strong>at least 14 of 16 times within ±20% of its own median</strong>. Packed had 13. Pairs 8, 15 and 16 ran slow. The interval and both orders still cleared the goal, but this one gate is enough to refuse it. The cause of the slow runs was not measured.</p>
+<div class="two">
+<figure class="box"><h3>Packed · 13/16 inside</h3><div class="plot" data-strip="packed-trial"></div><figcaption>Study 1 trial. ▲ marks a time above the band, labeled with its pair number.</figcaption></figure>
+<figure class="box"><h3>Pooled · 16/16 inside</h3><div class="plot" data-strip="pooled-confirmation"></div><figcaption>Study 2 confirmation. Same vertical scale, but each study is centered on its own median.</figcaption></figure>
+</div>
+<noscript><p>Charts in this section and the phase inspector need scripts. The same values are in the <a href="reports/field-report.md">study 1 report</a>, <a href="studies/pooled/field-report.md">study 2 report</a> and their CSV files.</p></noscript>
+</section>
+
+<section id="inspect">
+<h2>Inspect each phase</h2>
+<p><strong>Trial</strong> screens a candidate and always rolls back. <strong>Fresh confirmation</strong> measures again and can keep it. <strong>Last recorded state</strong> is what the lab showed after restore. This page does not probe any device.</p>
+<div class="controls picker" role="group" aria-label="Phase">
+<button type="button" data-pick="packed-trial" aria-pressed="false">Study 1 · trial</button>
+<button type="button" data-pick="pooled-trial" aria-pressed="false">Study 2 · trial</button>
+<button type="button" data-pick="pooled-confirmation" aria-pressed="true">Study 2 · confirmation</button>
+</div>
+<div class="controls picker" role="group" aria-label="Execution order">
+<button type="button" data-order-choice="all" aria-pressed="true">Both orders</button>
+<button type="button" data-order-choice="AB" aria-pressed="false">AB only</button>
+<button type="button" data-order-choice="BA" aria-pressed="false">BA only</button>
+</div>
+<div id="phases" data-order="all" aria-live="polite"></div>
+</section>
+
+<section id="decisions">
+<h2>What OpenClaw chose, and what OpenShell denied</h2>
+<p>OpenClaw (Astra Max) chose the tool calls. The operator wrote the goals and switched the policy mode between turns. OpenShell enforced the route through a proxy, TLS broker and forced SSH. The target measured and applied the gates.</p>
+<div class="two">
+<div class="box">
+<h3>Study 1 · 9 calls, 8 allowed, 8 SSH runs</h3>
+<div class="turn"><p>OC-034 · recovery-only policy</p><ol class="calls"><li>status</li><li class="deny">✕ baseline · OpenShell HTTP 403, never reached SSH</li></ol></div>
+<div class="turn"><p>OC-035 · tuning opened</p><ol class="calls"><li>status</li><li>baseline</li><li>trial packed → rejected</li><li>job with dense</li></ol></div>
+<div class="turn"><p>OC-036 · recovery-only policy</p><ol class="calls"><li>status</li><li class="change">restore</li><li>status</li></ol></div>
+<p class="now"><strong>Last recorded: dense.</strong> Nothing had been kept, so restore undid no gain. Seven journal records replayed, job unchanged.</p>
+</div>
+<div class="box">
+<h3>Study 2 · 9 calls, 9 receipts, 9 SSH runs</h3>
+<div class="turn"><p>OC-041 · tune mode</p><ol class="calls"><li>status</li><li>baseline</li><li>trial pooled</li><li class="change">keep pooled (fresh confirmation)</li><li>status</li><li>job with pooled</li></ol></div>
+<div class="turn"><p>OC-042 · recover mode</p><ol class="calls"><li>status</li><li class="change">restore</li><li>status</li></ol></div>
+<p class="now"><strong>Last recorded: dense, verified.</strong> Independent check replayed nine records, all seven earlier ones preserved, paired CSV unchanged.</p>
+</div>
+</div>
+<p>In study 2 the request ruled out packing and asked for one choice at a time: cut repeated computation, or move the worker. OpenClaw chose to <strong>pool repeated weights</strong> over pinning a worker, and stopped searching once it was confirmed. Worker placement was never trialed, so this says nothing about whether pinning would help.</p>
+<p class="note">Pooled adds each group of five adjacent inputs once, then applies 7 weights per digit class instead of 35. Scores and digits must match exactly.</p>
+</section>
+
+<section id="limits">
+<h2>What this does not show</h2>
+<div class="two">
+<ul>
+<li><strong>Two different studies.</strong> Separate disposable labs and controls. Packed and pooled never ran head to head.</li>
+<li><strong>A tiny synthetic workload.</strong> A 35-input, ten-class meter classifier on a Linux CPU.</li>
+<li><strong>No physical GPU, hardware tuning or whole-system claim.</strong> Nor any claim about agent or end-to-end speed.</li>
+<li><strong>Confirmation is not replication.</strong> It repeats inside the same lab and session, not on another machine.</li>
+</ul>
+<ul>
+<li><strong>Timed:</strong> input conversion, inference, argmax, and any pin, readback and restore on the worker thread.</li>
+<li><strong>Not timed:</strong> thread startup, fixture and weight preparation, oracle checks, persistence, warm-up batches, process startup, transport, agent or model time.</li>
+<li><strong>Interval is nominal.</strong> Ranks 3 and 14 of 16 sorted reductions. 65262/65536 coverage assumes independent, continuous pairs. Serial dependence, selection and machine noise can make it optimistic. No multiple-comparison correction.</li>
+<li><strong>Replay checks consistency.</strong> It cannot authenticate a source or detect a removed suffix.</li>
+</ul>
+</div>
+</section>
+
+<section id="next">
+<h2>Next experiment, and what would prove us wrong</h2>
+<div class="box">
+<p><strong>Claim to test:</strong> on this kind of disposable CPU lab, pooled cuts batch time by more than 15% with identical answers, session after session.</p>
+<p><strong>Experiment:</strong> fix the plan first. Open five new labs, each with its own baseline, one pooled trial and one fresh confirmation. No other candidates, no retries, and report all five.</p>
+<p><strong>Falsifier:</strong> the claim fails if any confirmation has its lower rank value at or below 15%, or any score or digit differs. A session that fails steadiness or drift counts against it as inconclusive and is not replaced.</p>
+<p class="note">Proposed, not run. Testing placement or another machine would be a separate study.</p>
+</div>
+</section>
+
+<section id="evidence">
+<h2>Open the evidence</h2>
+<div class="two">
+<div><h3>Study 1 · packed rejected</h3><ul>
+<li><a href="reports/index.html">Interactive report and full tables</a></li>
+<li><a href="reports/field-report.md">Field report</a></li>
+<li><a href="reports/matched-pairs.csv">Matched pairs CSV</a></li>
+<li><a href="reports/results.svg">Results chart</a></li></ul>
+<p class="note">Signed source <code>4cf070c0c5798ce123812bc642234a65dc086494</code>, CI run <code>51269426854</code>, 63 Python and 4 Node checks passed.</p></div>
+<div><h3>Study 2 · pooled kept, then restored</h3><ul>
+<li><a href="studies/pooled/index.html">Interactive report and full tables</a></li>
+<li><a href="studies/pooled/field-report.md">Field report</a></li>
+<li><a href="studies/pooled/matched-pairs.csv">Matched pairs CSV</a></li>
+<li><a href="studies/pooled/results.svg">Results chart</a></li></ul>
+<p class="note">Signed source <code>dee857bfa3177da50d5ea399fab931db1cca3e8e</code>, GitHub Actions <code>51275667738</code> green in CompleteTech-Hackathon-Submissions/openclaw-device-lab. From the post-restore OC-042 snapshot.</p></div>
+</div>
+<p><a href="CASE_STUDY.md">Case study</a> · <a href="PROMPTS.md">Exact prompts</a> · <a href="README.md">README</a></p>
+<div class="box">
+<h3>Separate browser instrument</h3>
+<p><a href="accelerator/index.html">Open the offline WebGL2 meter lab</a> and press Start yourself, or read its <a href="accelerator/README.md">guide</a>. It is not the agent-controlled study above.</p>
+<p class="note">Its first uninstrumented review used a software renderer in headless Chromium: 31.25% paired reduction, rank interval −16.67% to 60.00%, <strong>rejected</strong> (timing floor, stability, lower bound, order). It proves no physical GPU speedup.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab · Private</p><p>Innovation at Every Integration</p><p>Offline page built from the two reviewed projections. No upload, automatic run, remote asset or device probe.</p></div></footer>
+
+<script type="application/json" id="study-data">
+{"goal":15,"phases":[
+{"id":"packed-trial","study":1,"comparison":1,"title":"Study 1 · trial · packed against dense","candidate":"packed","failed":["stable"],
+"after":"Trial only. Rejected and rolled back, so no confirmation ran. Last recorded setting: dense.",
+"order":["AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA"],
+"a":[1804156,1752396,1771675,1843924,1806924,1900234,1712135,1864345,1756095,1851185,1906095,1874795,1817695,1664025,1810255,1645405],
+"b":[289769,297959,312979,322359,320499,295339,311390,391219,333939,323449,360329,304409,326409,319449,486409,424399]},
+{"id":"pooled-trial","study":2,"comparison":1,"title":"Study 2 · trial · pooled against dense","candidate":"pooled","failed":[],
+"after":"Trial only. It qualified and was rolled back. Keeping it needed the fresh confirmation. Last recorded setting: dense.",
+"order":["BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB"],
+"a":[1583734,1661343,1850992,1782442,1804242,1916112,1798642,1771402,1586823,1615993,1618153,1615553,1584273,1642122,1606783,1636543],
+"b":[912166,1004035,954906,996036,1050125,1005505,974925,889596,884326,900886,896766,885816,862156,943525,879436,933656]},
+{"id":"pooled-confirmation","study":2,"comparison":2,"title":"Study 2 · fresh confirmation · pooled against dense","candidate":"pooled","failed":[],
+"after":"Fresh confirmation. Pooled was kept and ran the job. It was later restored, so the last recorded setting is dense.",
+"order":["AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA","AB","BA"],
+"a":[1699863,1665083,1676813,1680083,1665903,1678033,1640783,1630743,1679692,1582343,1602403,1625673,1592463,1593193,1596783,1598863],
+"b":[1048165,1070755,894756,903676,897406,888606,915736,900716,919156,880626,885996,898586,884426,917126,883336,896606]}
+]}
+</script>
+<script>
+(function(){
+"use strict";
+var data=JSON.parse(document.getElementById("study-data").textContent);
+var NS="http://www.w3.org/2000/svg";
+var GATES=[["stable","Both series and the reference are steady (14/16 within ±20%, none under 50 µs)"],["drift","Original’s median within 20% of its reference"],["median_goal","Candidate median more than 15% below the original’s"],["lower_bound","Low rank value above 15%"],["both_orders","At least 7 of 8 wins in each order"],["cpu_budget","Median CPU time no more than 10% higher"]];
+function el(tag,attrs,text){var n=document.createElement(tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;return n;}
+function sv(parent,tag,attrs,text){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
+function median(v){var s=v.slice().sort(function(x,y){return x-y;}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function num(n){return n.toLocaleString("en-US");}
+function within(v){var m=median(v);return v.filter(function(x){return 100*Math.abs(x-m)<=20*m;}).length;}
+function pct(i){return ((i+0.5)/16*100)+"%";}
+
+function strip(host,p){
+  var m=median(p.b),H=170;
+  function y(d){return (60-d)/90*H;}
+  var s=document.createElementNS(NS,"svg");
+  s.setAttribute("height",H+34);s.setAttribute("role","img");
+  s.setAttribute("aria-label",p.candidate+" times relative to their median, in run order. "+within(p.b)+" of 16 within 20 percent.");
+  sv(s,"rect",{"class":"band",x:"0%",y:y(20),width:"100%",height:y(-20)-y(20)});
+  [60,40,20,0,-20].forEach(function(d){sv(s,"line",{"class":"grid",x1:"0%",x2:"100%",y1:y(d),y2:y(d)});sv(s,"text",{x:-6,y:y(d)+4,"text-anchor":"end"},(d>0?"+":d<0?"−":"")+Math.abs(d)+"%");});
+  p.b.forEach(function(v,i){
+    var d=100*(v-m)/m,mark,out=Math.abs(d)>20;
+    if(out){
+      var g=sv(s,"svg",{x:pct(i),y:y(d),width:1,height:1,overflow:"visible"});
+      mark=sv(g,"polygon",{"class":"out",points:d>0?"0,-7 7,5 -7,5":"0,7 7,-5 -7,-5"});
+      sv(s,"text",{"class":"flag",x:pct(i),y:y(d)-11,"text-anchor":"middle"},i+1);
+    }else mark=sv(s,"circle",{"class":"in",cx:pct(i),cy:y(d),r:4});
+    sv(mark,"title",{},"pair "+(i+1)+": "+num(v)+" ns");
+    sv(s,"text",{"class":i%2?"even":"odd",x:pct(i),y:H+14,"text-anchor":"middle"},i+1);
+  });
+  sv(s,"text",{x:"50%",y:H+30,"text-anchor":"middle"},"pair number, median "+num(m)+" ns");
+  host.appendChild(s);
+}
+
+function pairs(p){
+  var H=200;function y(v){return H-v/2e6*H;}
+  var s=document.createElementNS(NS,"svg");
+  s.setAttribute("height",H+34);s.setAttribute("role","img");
+  s.setAttribute("aria-label",p.title+". Wall time of each matched pair, original circle and candidate square.");
+  [0,5e5,1e6,1.5e6,2e6].forEach(function(v){sv(s,"line",{"class":"grid",x1:"0%",x2:"100%",y1:y(v),y2:y(v)});sv(s,"text",{x:-6,y:y(v)+4,"text-anchor":"end"},(v/1e6).toFixed(1));});
+  p.a.forEach(function(a,i){
+    var b=p.b[i],g=sv(s,"g",{"class":p.order[i]});
+    sv(g,"line",{"class":"link",x1:pct(i),x2:pct(i),y1:y(a),y2:y(b)});
+    sv(sv(g,"circle",{"class":"sidea",cx:pct(i),cy:y(a),r:4.5}),"title",{},"pair "+(i+1)+" "+p.order[i]+", A dense "+num(a)+" ns");
+    sv(sv(g,"rect",{"class":"sideb",x:pct(i),y:y(b)-4,width:8,height:8,transform:"translate(-4 0)"}),"title",{},"pair "+(i+1)+" "+p.order[i]+", B "+p.candidate+" "+num(b)+" ns");
+    sv(g,"text",{"class":i%2?"even":"odd",x:pct(i),y:H+14,"text-anchor":"middle"},i+1);
+  });
+  sv(s,"text",{x:"50%",y:H+30,"text-anchor":"middle"},"pair number · wall time per batch (ms)");
+  return s;
+}
+
+function table(caption,head,rows){
+  var wrap=el("div",{"class":"tablewrap",tabindex:"0",role:"region","aria-label":caption}),t=el("table",{}),tr=el("tr",{}),body=el("tbody",{}),thead=el("thead",{});
+  t.appendChild(el("caption",{},caption));
+  head.forEach(function(h){tr.appendChild(el("th",{scope:"col"},h));});
+  thead.appendChild(tr);t.appendChild(thead);
+  rows.forEach(function(r){var row=el("tr",{});r.forEach(function(c){row.appendChild(el("td",{},String(c)));});body.appendChild(row);});
+  t.appendChild(body);wrap.appendChild(t);return wrap;
+}
+
+var host=document.getElementById("phases");
+data.phases.forEach(function(p){
+  var box=el("article",{"class":"phase",id:"phase-"+p.id});
+  box.appendChild(el("h3",{},p.title));
+  box.appendChild(el("p",{},p.after));
+  var fig=el("figure",{"class":"box"}),plot=el("div",{"class":"plot"});
+  plot.appendChild(pairs(p));fig.appendChild(plot);
+  fig.appendChild(el("figcaption",{},"○ A dense, the original. ■ B "+p.candidate+", the candidate. A line joins one matched pair."));
+  box.appendChild(fig);
+  var red=p.a.map(function(a,i){return 100*(a-p.b[i])/a;});
+  box.appendChild(table("Each series",["series","n","median ns","min ns","max ns","within ±20%"],[["A dense",p.a],["B "+p.candidate,p.b]].map(function(x){return [x[0],x[1].length,num(median(x[1])),num(Math.min.apply(null,x[1])),num(Math.max.apply(null,x[1])),within(x[1])+"/16"];})));
+  box.appendChild(table("By execution order",["order","pairs","median A ns","median B ns","median reduction","beat 15%"],["AB","BA"].map(function(o){
+    var ix=p.order.map(function(v,i){return v===o?i:-1;}).filter(function(i){return i>=0;});
+    function at(v){return ix.map(function(i){return v[i];});}
+    return [o,ix.length,num(median(at(p.a))),num(median(at(p.b))),median(at(red)).toFixed(2)+"%",at(red).filter(function(r){return r>data.goal;}).length+"/"+ix.length];
+  })));
+  box.appendChild(el("h4",{},"Acceptance gates, as recorded"));
+  var ul=el("ul",{"class":"gates"});
+  GATES.forEach(function(g){var bad=p.failed.indexOf(g[0])>=0;ul.appendChild(el("li",bad?{"class":"bad"}:{},(bad?"FAIL · ":"PASS · ")+g[1]));});
+  box.appendChild(ul);
+  var d=el("details",{});d.appendChild(el("summary",{},"All 16 pairs"));
+  d.appendChild(table("Raw wall times",["pair","order","A dense ns","B "+p.candidate+" ns","reduction"],p.a.map(function(a,i){return [i+1,p.order[i],num(a),num(p.b[i]),red[i].toFixed(4)+"%"];})));
+  box.appendChild(d);host.appendChild(box);
+});
+document.querySelectorAll("[data-strip]").forEach(function(node){
+  data.phases.forEach(function(p){if(p.id===node.getAttribute("data-strip"))strip(node,p);});
+});
+
+var picks=document.querySelectorAll("[data-pick]"),orders=document.querySelectorAll("[data-order-choice]");
+function press(all,chosen){all.forEach(function(b){b.setAttribute("aria-pressed",String(b===chosen));});}
+function pick(button){
+  data.phases.forEach(function(p){document.getElementById("phase-"+p.id).hidden=p.id!==button.getAttribute("data-pick");});
+  press(picks,button);
+}
+picks.forEach(function(b){b.addEventListener("click",function(){pick(b);});});
+pick(picks[picks.length-1]);
+orders.forEach(function(b){b.addEventListener("click",function(){host.setAttribute("data-order",b.getAttribute("data-order-choice"));press(orders,b);});});
+var opened=[];
+window.addEventListener("beforeprint",function(){opened=Array.prototype.filter.call(document.querySelectorAll("details"),function(d){return !d.open;});opened.forEach(function(d){d.open=true;});});
+window.addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false;});});
+}());
+</script>
+</body>
+</html>

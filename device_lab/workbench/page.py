@@ -364,7 +364,8 @@ def results_svg(view):
         name, arm = view['control'], view['baseline']
         observed = ('none', 'no comparison completed')
     if kept and view['live']['verified']:
-        gain = (f"{kept['observed']:.2f}%", f"retained with {kept['b_name']} at confirmation")
+        # Rightmost column is 348 units. No name here; the title already carries it.
+        gain = (f"{kept['observed']:.2f}%", 'retained at confirmation')
     else:
         gain = ('none' if view['live']['verified'] else 'unverified', 'retained gain')
     band = (f"{arm['within']}/{arm['n']}", f"{name} in ±{arm['pct']}% band, {arm['quorum']} needed")
