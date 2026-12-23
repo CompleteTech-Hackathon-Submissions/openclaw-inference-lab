@@ -6,6 +6,7 @@ from math import ceil, floor
 from pathlib import Path
 import re
 from statistics import median
+import subprocess
 import unittest
 
 
@@ -89,6 +90,48 @@ class Overview(unittest.TestCase):
                 self.assertTrue((ROOT / link).is_file(), link)
         ids = set(re.findall(r'\bid="([^"]+)"', PAGE))
         self.assertTrue({link[1:] for link in links if link.startswith('#')} <= ids)
+
+    def test_payback_numbers_derive_from_confirmation_pairs(self):
+        costs = json.loads(re.search(r'<script type="application/json" id="cost-data">(.*?)</script>',
+                                     PAGE, re.S)[1])
+        self.assertEqual(costs, dict(tune_turn_us=53_193_691, restore_turn_us=16_740_435,
+                                     max_batches=200_000, default_batches=100_000))
+        source = rows(DATA['phases'][-1])
+        differences = sorted(int(r['a_wall_ns']) - int(r['b_wall_ns']) for r in source)
+        saving = median(differences)
+        self.assertEqual(saving, 720_727)
+        tune = costs['tune_turn_us'] * 1000
+        both = tune + costs['restore_turn_us'] * 1000
+        self.assertEqual([ceil(tune / saving), ceil(both / saving)], [73_806, 97_033])
+        self.assertEqual([100_000 * saving - tune, 100_000 * saving - both],
+                         [18_879_009_000, 2_138_574_000])
+        # The spread quoted beside the plot, from the 3rd and 14th sorted differences.
+        self.assertEqual([ceil(cost / differences[i]) for cost in (tune, both) for i in (13, 2)],
+                         [68_513, 78_682, 90_075, 103_443])
+        for text in ('720,727 ns per 320-digit batch', 'projected 18.879009 s net saved',
+                     'break-even batch is 73,806', '97,033', '2.138574',
+                     '69,000–79,000', '90,000–103,000'):
+            self.assertIn(text, PAGE)
+
+    def test_payback_page_code(self):
+        core, = re.findall(r'<script id="cost-core">(.*?)</script>', PAGE, re.S)
+        confirmation = DATA['phases'][-1]
+        source = core + f'''
+const costs = {{tune_turn_us:53193691, restore_turn_us:16740435, max_batches:200000}};
+const s = Payback.saving({confirmation['a']}, {confirmation['b']});
+const cases = [[100000,false],[100000,true],[73805,false],[73806,false],[97032,true],[97033,true],
+               [-5,false],[999999,false]];
+console.log(JSON.stringify([s, cases.map(([n,r]) => Payback.project(s, costs, n, r))]));
+'''
+        result = subprocess.run(['node', '-'], input=source, text=True, capture_output=True,
+                                timeout=45, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        saving, out = json.loads(result.stdout)
+        self.assertEqual(saving, 720_727)
+        self.assertEqual([x['netNs'] for x in out[:2]], [18_879_009_000, 2_138_574_000])
+        self.assertEqual([x['breakEven'] for x in out[:2]], [73_806, 97_033])
+        self.assertEqual([x['netNs'] >= 0 for x in out[2:6]], [False, True, False, True])
+        self.assertEqual([x['batches'] for x in out[6:]], [0, 200_000])
 
     def test_page_is_self_contained(self):
         # The SVG namespace is an identifier, not a request.

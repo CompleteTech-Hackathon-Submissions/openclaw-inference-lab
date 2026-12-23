@@ -43,6 +43,23 @@ The two studies have separate controls. Their samples and medians are never comb
 
 **Next experiment:** fix the plan, open five new labs and run one pooled trial and one fresh confirmation in each. **Falsifier:** any confirmation with its lower rank value at or below 15%, or any changed score or digit. An unsteady or drifting session counts as inconclusive and is not replaced. Proposed, not run.
 
+## When would the search repay itself?
+
+This is a **projection, not a measurement**. No repeated workload was run. The study ended on dense, so nothing is accruing. The [interactive plot](index.html#payback) lets you vary the reuse.
+
+The operator's external verifier measured 53,193,691 µs for the whole OC-041 turn and 16,740,435 µs for the separate OC-042 restore turn, each from pre-dispatch intent to the CLI response. OC-041 includes planning, comparisons, verification, one distinct job and the reply. Provisioning, review and waiting between prompts are excluded. These times do not isolate agent overhead.
+
+The saving is the median of the 16 paired differences, dense minus pooled, in the fresh confirmation. It is 720,727 ns per 320-digit batch.
+
+| Charged | First whole break-even batch | Projected net at 100,000 batches |
+|---|---|---|
+| Tuning turn | 73,806 | 18.879009 s |
+| Tuning and restore turns | 97,033 | 2.138574 s |
+
+Reuse decides the answer. A few batches would not repay the search, while a long-running identical workload could. The margin at 100,000 with restore is small. Using the 3rd of the 16 sorted differences instead of the median puts that case below break-even, at 103,443 batches. The digits above are arithmetic and carry no matching timing precision.
+
+The projection assumes pooled stays in place before undo, savings add linearly and no further agent turn is needed. It says nothing about end-to-end performance. To test it, process the same 150,000 batches in fresh labs in a dense control arm and in an arm that includes tuning, keep and restore. Alternate which goes first, repeat, and time each arm from start to last checked result. The projection fails if the tuned arm's total is not lower or any digit differs. Not run.
+
 ## Regression tests are a different kind of evidence
 
 Isolated boundary tests, without a model, verified both rollback and retention. One SQLite run reached no confirmation and exited 3. A separate run confirmed and exercised undo. Both are preserved: the second does not replace the first. Neither is an agent decision.

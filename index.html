@@ -112,6 +112,14 @@ summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}
 .two ul{padding-left:18px}
 :root:not(.js) .controls{display:none}
 @media (max-width:520px){svg text.even{display:none}}
+.whatif{gap:10px 18px;margin-bottom:10px;font-size:.86rem}
+.whatif label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:34px}
+.whatif input[type=number]{font:inherit;width:8.5em;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:5px 8px}
+.whatif .slide{flex:1 1 100%}.whatif input[type=range]{width:100%;min-width:0;accent-color:#0081ED}
+.whatif input[type=checkbox]{width:18px;height:18px;accent-color:#005ADD}
+#cost-result{font-size:1.05rem;margin:0 0 6px}#cost-result strong{display:block;font-size:1.35rem}#cost-result.debit strong{color:var(--gold)}
+.gain-line{stroke:var(--mark);stroke-width:3}.debit-line{stroke:var(--goldfill);stroke-width:3;stroke-dasharray:6 4}
+.zeroline{stroke:var(--muted);stroke-width:1.5}.cross{fill:var(--card);stroke:var(--ink);stroke-width:2}
 footer{border-top:3px solid #005ADD;padding:16px 0 32px;font-size:.82rem;color:var(--muted)}footer p{margin:.2rem 0}footer strong{color:var(--ink)}
 @media (max-width:660px){.row,.axisrow{grid-template-columns:minmax(0,1fr)}.facts,.axisrow .plot{grid-column:1}}
 @media print{
@@ -136,12 +144,12 @@ h1{margin-top:10px;font-size:24px}
 <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
 <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
 </div></div>
-<nav aria-label="Sections"><a href="#answer">Answer</a><a href="#why">Why rejected</a><a href="#inspect">Phases</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a><a href="#next">Next test</a><a href="#evidence">Evidence</a></nav>
+<nav aria-label="Sections"><a href="#answer">Answer</a><a href="#why">Why rejected</a><a href="#inspect">Phases</a><a href="#decisions">Decisions</a><a href="#payback">Payback</a><a href="#limits">Limits</a><a href="#next">Next test</a><a href="#evidence">Evidence</a></nav>
 </div></header>
 
 <main id="main" class="wrap">
 <h1><span>The 82% cut was rejected.</span> <span>The 45% cut got the job.</span></h1>
-<p class="lede">Two separate lab tests. A faster meter reader also had to run steadily and give identical answers. <strong>Packed</strong> was faster but not steady enough. <strong>Pooled</strong> passed a trial and a fresh confirmation, ran one job, and was then switched back on request. Both labs last recorded the original setting, <strong>dense</strong>.</p>
+<p class="lede">Two separate lab tests tried to cut CPU batch latency for a tiny synthetic digit classifier that reads meters. A faster version also had to run steadily and give identical answers. <strong>Packed</strong> was faster but not steady enough. <strong>Pooled</strong> passed a trial and a fresh confirmation, ran one job, and was then switched back on request. Both labs last recorded the original setting, <strong>dense</strong>.</p>
 
 <section id="answer" aria-labelledby="answer-h">
 <h2 id="answer-h">Reduction in batch wall time, pair by pair</h2>
@@ -233,8 +241,28 @@ h1{margin-top:10px;font-size:24px}
 <p class="now"><strong>Last recorded: dense, verified.</strong> Independent check replayed nine records, all seven earlier ones preserved, paired CSV unchanged.</p>
 </div>
 </div>
-<p>In study 2 the request ruled out packing and asked for one choice at a time: cut repeated computation, or move the worker. OpenClaw chose to <strong>pool repeated weights</strong> over pinning a worker, and stopped searching once it was confirmed. Worker placement was never trialed, so this says nothing about whether pinning would help.</p>
+<p>In study 2 the request ruled out packing and asked OpenClaw to choose between cutting repeated computation and moving the worker, testing one assumption at a time. It chose to <strong>pool repeated weights</strong> over pinning a worker, and stopped searching once it was confirmed. Worker placement was never trialed, so this says nothing about whether pinning would help.</p>
 <p class="note">Pooled adds each group of five adjacent inputs once, then applies 7 weights per digit class instead of 35. Scores and digits must match exactly.</p>
+</section>
+
+<section id="payback">
+<h2>When would the search pay for itself?</h2>
+<p><strong>An estimate, not a measurement.</strong> No repeated workload was run. The test ended on dense, so nothing is accruing now.</p>
+<p>The search cost is paid once and the saving arrives one batch at a time, so only enough reuse repays it. In the fresh confirmation the median of the 16 paired differences, A minus B, was <strong>720,727 ns per 320-digit batch</strong>. The whole tuning turn took about 53 s and the separate restore turn about 17 s.</p>
+<figure class="box">
+<div class="controls whatif" role="group" aria-label="What-if inputs">
+<label for="cost-count">Future identical batches <input id="cost-count" type="number" min="0" max="200000" step="1" value="100000" inputmode="numeric"></label>
+<label for="cost-restore"><input id="cost-restore" type="checkbox"> Also charge the final restore</label>
+<label class="slide"><input id="cost-range" type="range" min="0" max="200000" step="1000" value="100000" aria-label="Future identical batches, slider"></label>
+</div>
+<p id="cost-result" aria-live="polite"><strong id="cost-net">▲ Benefit, projected 18.879009 s net saved</strong><span id="cost-detail">At 100,000 batches, tuning cost only. First whole break-even batch is 73,806.</span></p>
+<div class="plot" id="cost-plot"></div>
+<figcaption>Projected net wall time saved in seconds. Dashed gold line and ▼ are debit. Solid blue line and ▲ are benefit. ◇ marks the zero crossing. Printed values use the inputs shown in the text above the plot.</figcaption>
+</figure>
+<p class="note">Assumes pooled stays in place for every future batch before undo, savings add linearly and no further agent turn is needed. The digits shown are arithmetic, not timing precision. Using the 3rd and 14th of the 16 sorted differences instead of the median moves break-even to about 69,000–79,000 batches, or 90,000–103,000 with restore. That spread is from one session and is not a forecast interval.</p>
+<p class="note">Each turn is charged whole, from pre-dispatch intent to the CLI response. The tuning turn includes planning, comparisons, verification, one distinct job and the reply. Provisioning, review and waiting between prompts are excluded. The times do not isolate agent overhead.</p>
+<p><strong>How to test it.</strong> In fresh labs, process the same 150,000 batches in two arms and time each from start to last checked result. The control stays dense. The other arm includes tuning, keep and restore. Alternate which arm goes first and repeat. The projection fails if the tuned arm's total is not lower, or if any digit differs.</p>
+<noscript><p>The plot and inputs need scripts. The text above shows the default case. With restore charged, break-even is 97,033 batches and the projection at 100,000 is 2.138574 s.</p></noscript>
 </section>
 
 <section id="limits">
@@ -291,6 +319,24 @@ h1{margin-top:10px;font-size:24px}
 </main>
 <footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab · Private</p><p>Innovation at Every Integration</p><p>Offline page built from the two reviewed projections. No upload, automatic run, remote asset or device probe.</p></div></footer>
 
+<script type="application/json" id="cost-data">
+{"tune_turn_us":53193691,"restore_turn_us":16740435,"max_batches":200000,"default_batches":100000}
+</script>
+<script id="cost-core">
+var Payback=(function(){
+"use strict";
+function saving(a,b){
+  var d=a.map(function(v,i){return v-b[i];}).sort(function(x,y){return x-y;}),m=d.length>>1;
+  return d.length%2?d[m]:(d[m-1]+d[m])/2;
+}
+function project(perBatchNs,costs,batches,restore){
+  var n=Math.min(costs.max_batches,Math.max(0,Math.round(batches)||0));
+  var debitNs=(costs.tune_turn_us+(restore?costs.restore_turn_us:0))*1000;
+  return {batches:n,netNs:n*perBatchNs-debitNs,breakEven:Math.ceil(debitNs/perBatchNs),debitNs:debitNs};
+}
+return {saving:saving,project:project};
+}());
+</script>
 <script type="application/json" id="study-data">
 {"goal":15,"phases":[
 {"id":"packed-trial","study":1,"comparison":1,"title":"Study 1 · trial · packed against dense","candidate":"packed","failed":["stable"],
@@ -408,6 +454,48 @@ function pick(button){
 picks.forEach(function(b){b.addEventListener("click",function(){pick(b);});});
 pick(picks[picks.length-1]);
 orders.forEach(function(b){b.addEventListener("click",function(){host.setAttribute("data-order",b.getAttribute("data-order-choice"));press(orders,b);});});
+var costs=JSON.parse(document.getElementById("cost-data").textContent);
+var confirmed=data.phases.filter(function(p){return p.id==="pooled-confirmation";})[0];
+var perBatch=Payback.saving(confirmed.a,confirmed.b);
+var count=document.getElementById("cost-count"),range=document.getElementById("cost-range"),restore=document.getElementById("cost-restore");
+var batches=costs.default_batches;
+
+function costPlot(r){
+  var H=230,max=costs.max_batches,host=document.getElementById("cost-plot");
+  function x(n){return (n/max*100)+"%";}
+  function y(s){return (100-s)/175*H;}
+  var s=document.createElementNS(NS,"svg");
+  s.setAttribute("height",H+34);s.setAttribute("role","img");
+  s.setAttribute("aria-label","Projected net seconds saved against future batches. Crosses zero at "+num(r.breakEven)+" batches.");
+  [-50,0,50,100].forEach(function(v){sv(s,"line",{"class":v?"grid":"zeroline",x1:"0%",x2:"100%",y1:y(v),y2:y(v)});sv(s,"text",{x:-6,y:y(v)+4,"text-anchor":"end"},(v<0?"−":"")+Math.abs(v)+" s");});
+  [0,50000,100000,150000,200000].forEach(function(n){sv(s,"text",{x:x(n),y:H+14,"text-anchor":"middle"},n/1000+(n?"k":""));});
+  sv(s,"text",{x:"50%",y:H+30,"text-anchor":"middle"},"future 320-digit batches");
+  var cross=r.debitNs/perBatch;
+  sv(s,"line",{"class":"debit-line",x1:x(0),y1:y(-r.debitNs/1e9),x2:x(cross),y2:y(0)});
+  sv(s,"line",{"class":"gain-line",x1:x(cross),y1:y(0),x2:x(max),y2:y((max*perBatch-r.debitNs)/1e9)});
+  sv(s,"text",{x:"2%",y:y(0)-30},"▲ benefit");
+  sv(s,"text",{x:"98%",y:y(0)+30,"text-anchor":"end"},"▼ debit");
+  var z=sv(s,"svg",{x:x(cross),y:y(0),width:1,height:1,overflow:"visible"});
+  sv(z,"polygon",{"class":"cross",points:"0,-7 7,0 0,7 -7,0"});
+  sv(s,"text",{x:x(cross),dx:-8,y:y(0)-9,"text-anchor":"end"},num(r.breakEven));
+  var g=sv(s,"svg",{x:x(r.batches),y:y(r.netNs/1e9),width:1,height:1,overflow:"visible"});
+  sv(g,"polygon",r.netNs<0?{"class":"out",points:"0,8 8,-6 -8,-6"}:{"class":"in",points:"0,-8 8,6 -8,6"});
+  host.textContent="";host.appendChild(s);
+}
+function showCost(){
+  var r=Payback.project(perBatch,costs,batches,restore.checked),debit=r.netNs<0;
+  document.getElementById("cost-result").className=debit?"debit":"";
+  document.getElementById("cost-net").textContent=(debit?"▼ Debit, projected ":"▲ Benefit, projected ")+(Math.abs(r.netNs)/1e9).toFixed(6)+(debit?" s still unrepaid":" s net saved");
+  document.getElementById("cost-detail").textContent="At "+num(r.batches)+" batches, "+(restore.checked?"tuning and restore costs":"tuning cost only")+". First whole break-even batch is "+num(r.breakEven)+".";
+  range.value=r.batches;range.setAttribute("aria-valuetext",num(r.batches)+" batches");
+  costPlot(r);
+}
+count.addEventListener("input",function(){if(count.value!==""){batches=Payback.project(perBatch,costs,Number(count.value),false).batches;showCost();}});
+count.addEventListener("change",function(){count.value=batches;});
+range.addEventListener("input",function(){batches=Number(range.value);count.value=batches;showCost();});
+restore.addEventListener("change",showCost);
+count.value=batches;restore.checked=false;showCost();
+
 var opened=[];
 window.addEventListener("beforeprint",function(){opened=Array.prototype.filter.call(document.querySelectorAll("details"),function(d){return !d.open;});opened.forEach(function(d){d.open=true;});});
 window.addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false;});});
