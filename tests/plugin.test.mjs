@@ -30,10 +30,13 @@ test('package, manifest and registered contracts agree', () => {
   assert.deepEqual([...tools.keys()].sort(), [...manifest.contracts.tools].sort());
   for (const tool of tools.values()) {
     assert.equal(tool.parameters.additionalProperties, false);
-    assert.deepEqual(tool.parameters.properties.lane.enum, ['cpu', 'report', 'inference']);
+    const systems = ['device_lab_trial', 'device_lab_status'].includes(tool.name);
+    assert.deepEqual(tool.parameters.properties.lane.enum,
+      ['cpu', 'report', 'inference', ...(systems ? ['systems'] : [])]);
     if (tool.parameters.properties.choice) {
       assert.deepEqual(tool.parameters.properties.choice.enum,
-        ['2', '3', '4', 'narrow', 'cover', 'pooled', 'packed', 'dense_pin', 'packed_pin']);
+        ['2', '3', '4', 'narrow', 'cover', 'pooled', 'packed', 'dense_pin', 'packed_pin',
+          ...(tool.name === 'device_lab_trial' ? ['cuda_compare', 'guest_compare'] : [])]);
     }
   }
 });
@@ -52,6 +55,29 @@ test('rejects arbitrary command/path, extra action, unbounded count and malforme
   for (const extra of [{seed:32}, {run}, {min_pct:81}, {allow_pin:true}]) {
     assert.match((await invoke('baseline', {lane:'inference', min_pct:10, ...extra})).error, /Invalid/);
   }
+});
+
+test('systems: guarded status and trial only, matching the installed skill', async t => {
+  sandbox(t); // both local roots configured, no boundary
+  const lane = 'systems', run = '1'.repeat(16), choice = 'cuda_compare';
+  const skill = readFileSync(new URL('../skills/device-lab/SKILL.md', import.meta.url), 'utf8');
+  const branch = skill.split('## Guarded systems only')[1].split('\n## ')[0];
+  assert.deepEqual([...new Set(branch.match(/device_lab_\w+/g))].sort(), ['device_lab_status', 'device_lab_trial']);
+  for (const word of ['lane: systems', 'cuda_compare', 'guest_compare', 'boundary.bound=true', 'Never retry']) {
+    assert.ok(branch.includes(word));
+  }
+  assert.match((await invoke('status', {lane})).error, /guarded route/);
+  for (const offered of [choice, 'guest_compare']) {
+    assert.match((await invoke('trial', {lane, run, choice:offered})).error, /guarded route/);
+  }
+  for (const [action, args] of [['keep', {run, choice}], ['restore', {run}], ['job', {run}],
+      ['baseline', {min_pct:15}], ['status', {run}], ['trial', {run, choice:'packed'}],
+      ['trial', {run, choice, device:0}], ['trial', {run, choice, lane:{toString:0}}],
+      ['trial', {run, choice, lane:'inference'}]]) {
+    assert.match((await invoke(action, {lane, ...args})).error, /Invalid/);
+  }
+  process.env.DEVICE_LAB_BOUNDARY = join(process.env.DEVICE_LAB_WORK, 'absent');
+  assert.match((await invoke('status', {lane})).error, /Guarded route unavailable/);
 });
 
 function sandbox(t) {

@@ -6,12 +6,12 @@ import sqlite3
 import sys
 import time
 
-from . import Refused, compression, cpu, encode, engine, grants, jobs, require, store, workload
+from . import Refused, compression, cpu, encode, engine, grants, jobs, require, store, systems, workload
 
 FIELDS = {"status": set(), "baseline": {"min_pct"}, "trial": {"run", "choice"},
           "keep": {"run", "choice"}, "restore": {"run"}, "job": {"run"}}
 CHOICES = {"cpu": ("2", "3", "4"), "report": ("narrow", "cover"),
-           "inference": ("pooled", "packed", "dense_pin", "packed_pin")}
+           "inference": ("pooled", "packed", "dense_pin", "packed_pin"), "systems": systems.CHOICES}
 
 
 def validate(request):
@@ -19,6 +19,7 @@ def validate(request):
     action, lane = request.get("action"), request.get("lane")
     require(type(action) is str and action in FIELDS and type(lane) is str and lane in CHOICES,
             "unknown action or lane")
+    require(lane != "systems" or action in ("status", "trial"), "invalid systems action")
     keys = {"action", "lane"} | FIELDS[action]
     if action == "baseline" and lane != "inference" and "run" in request:
         keys.add("run")
@@ -72,6 +73,8 @@ def job(db, path, roots, grant, state, spec, data, run):
 def dispatch(request):
     action, lane = validate(request)
     inputs, work = grants.roots()
+    if lane == "systems":
+        return systems.dispatch(inputs, work, request)
     grant, binding, data = grants.load(inputs, lane)
     grants.authorize(grant, action)
     if action == "baseline":

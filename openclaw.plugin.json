@@ -2,7 +2,7 @@
   "id": "device-lab",
   "name": "Device Lab",
   "version": "0.2.0",
-  "description": "Six operator-granted tools for gzip, CSV reports and synthetic CPU inference, locally or via the guarded route.",
+  "description": "Six tools for granted gzip, CSV and CPU inference studies, plus guarded-only systems comparisons.",
   "skills": ["./skills"],
   "contracts": {
     "tools": [

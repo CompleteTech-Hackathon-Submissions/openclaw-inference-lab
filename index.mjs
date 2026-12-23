@@ -10,11 +10,14 @@ const profiles = {
 const lane = { type: 'string', enum: Object.keys(profiles), description: 'Parallel gzip, grouped CSV report or synthetic meter inference.' };
 const run = { type: 'string', pattern: '^[0-9a-f]{16}$', description: 'Current run from status, never a grant ID.' };
 const choice = { type: 'string', enum: Object.values(profiles).flat(), description: 'One offered worker count, report index or inference profile. For keep use a passing choice only.' };
+const systems = ['cuda_compare', 'guest_compare'];
+const studyLane = { ...lane, enum: [...lane.enum, 'systems'], description: 'CPU, report, inference or an explicitly granted, guarded systems comparison.' };
+const trialChoice = { ...choice, enum: [...choice.enum, ...systems], description: 'One offered choice for this lane. Systems consumes its sole trial, including on interruption.' };
 const min_pct = { type: 'integer', minimum: 10, maximum: 95, description: 'Required latency reduction, frozen for the grant. Inference: 10–80.' };
 const actions = {
-  status: ['Inspect grant, capabilities, offers, proofs and decisions. Reconcile an interrupted experiment first.', {lane}],
+  status: ['Inspect offers, proofs and decisions. Systems is guarded and read-only; never reconciles or starts work.', {lane: studyLane}],
   baseline: ['Establish a baseline once. Only after a successful CPU keep, supply its run to start the next control round.', {lane, min_pct, run}],
-  trial: ['Measure exactly one offered choice against the current control. Always roll back; inspect evidence before deciding.', {lane, run, choice}],
+  trial: ['Measure one offered choice and check restoration. Systems: one guarded comparison only, no retry or keep.', {lane: studyLane, run, choice: trialChoice}],
   keep: ['Only with operator permission and a passing trial: confirm afresh. Persist only on a second measured pass.', {lane, run, choice}],
   restore: ['Undo retained tuning, verify the original profile or report schema. Does not erase evidence or completed outputs.', {lane, run}],
   job: ['Use the active profile for the granted gzip input, report or separate meter readings. Return a receipt, not private output. One inference job per grant.', {lane, run}],
@@ -26,10 +29,13 @@ function response(value) {
 
 function valid(action, args, properties, required) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
-  if (!required.every(k => Object.hasOwn(args, k))) return false;
+  if (!required.every(k => Object.hasOwn(args, k)) || !properties.lane.enum.includes(args.lane)) return false;
   if (action === 'baseline' && args.lane === 'inference' &&
       (Object.hasOwn(args, 'run') || !Number.isInteger(args.min_pct) || args.min_pct > 80)) return false;
-  if (Object.hasOwn(args, 'choice') && (!lane.enum.includes(args.lane) || !profiles[args.lane].includes(args.choice))) return false;
+  if (Object.hasOwn(args, 'choice')) {
+    const allowed = args.lane === 'systems' ? systems : profiles[args.lane];
+    if (!allowed.includes(args.choice)) return false;
+  }
   return Object.entries(args).every(([k, v]) => {
     if (!Object.hasOwn(properties, k)) return false;
     const s = properties[k];
@@ -42,6 +48,9 @@ function valid(action, args, properties, required) {
 function invoke(action, args, signal) {
   // Presence selects the guarded route, even when empty or broken. Never retry locally.
   const guarded = Object.hasOwn(process.env, 'DEVICE_LAB_BOUNDARY');
+  if (args.lane === 'systems' && (!guarded || !process.env.DEVICE_LAB_BOUNDARY)) {
+    return response({error: 'Systems requires the guarded route. No local fallback.'});
+  }
   const bridge = guarded ? guardedBridge : localBridge;
   const env = guarded ? { DEVICE_LAB_BOUNDARY: process.env.DEVICE_LAB_BOUNDARY } :
     { DEVICE_LAB_GRANTS: process.env.DEVICE_LAB_GRANTS ?? '',
@@ -70,7 +79,7 @@ function invoke(action, args, signal) {
 export default {
   id: 'device-lab',
   name: 'Device Lab',
-  description: 'Granted experiments for CPU compression, CSV reports and synthetic meter inference.',
+  description: 'Granted CPU compression, CSV reports, meter inference and guarded one-shot systems comparisons.',
   register(api) {
     for (const [action, [description, properties]] of Object.entries(actions)) {
       const required = Object.keys(properties).filter(k => !(action === 'baseline' && k === 'run'));

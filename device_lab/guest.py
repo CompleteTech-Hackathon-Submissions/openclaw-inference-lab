@@ -373,11 +373,23 @@ def _attempt(state, pins, boots, images, pinned, step):
     return record
 
 
+def snapshot(home: Path):
+    """Read pinned history only. Unlike act('status'), never probe or reconcile."""
+    with (_directory(home, 0o700) as root,
+          _directory('state', 0o700, root) as state,
+          _directory('grant', 0o500, root) as grant):
+        fcntl.flock(state, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        _need(os.listdir(state) == ['boots.json'], 'uncertain_journal')
+        pins = _pins(grant)
+        return {'pins': pins, 'boots': _history(state, pins)}
+
+
 class GuestLab:
     """Operator constructs this in a dedicated single-threaded process, outside agent input."""
 
-    def __init__(self, home: Path):
+    def __init__(self, home: Path, *, expected_baseline=None):
         self._home = home.absolute()
+        self._expected_baseline = expected_baseline
 
     def act(self, action: Action) -> Report:
         _need(type(action) is str and action in get_args(Action), 'invalid_action')
@@ -397,6 +409,13 @@ class GuestLab:
             if preparing:
                 _need(not os.listdir(state), 'not_empty')
             boots = [] if preparing else _history(state, pins)
+            if self._expected_baseline is not None:
+                # A guarded trial cannot turn into automatic recovery, even on a race.
+                _need(action == 'trial' and os.listdir(state) == ['boots.json']
+                      and len(boots) == 1 and boots[0]['step'] == 'baseline'
+                      and boots[0]['kernel'] == 'control' and boots[0]['result'] == 'verified'
+                      and _encode({'pins': pins, 'boots': boots}) == _encode(self._expected_baseline),
+                      'baseline_changed')
             last = boots[-1] if boots else None
             unfinished = last and (last['result'] == 'pending' or last['step'] in ALTERNATE)
             images = _images(grant, pins, unfinished or action == 'recover')

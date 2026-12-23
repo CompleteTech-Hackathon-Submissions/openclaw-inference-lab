@@ -1,6 +1,8 @@
 # OC-045 · disposable Linux guests
 
-Optional backend, **not registered** with OpenClaw. No keep action. The operator runs the [controller](../device_lab/guest.py) in an isolated, offline, non-root, single-threaded Linux process. Never run [init.c](init.c)'s binary on the controller, even as a test. The only intended execution is as PID 1 inside the VM.
+Optional backend. No keep action. The operator runs the [controller](../device_lab/guest.py) in an isolated, offline, non-root, single-threaded Linux process. Never run [init.c](init.c)'s binary on the controller, even as a test. The only intended execution is as PID 1 inside the VM.
+
+**Guarded `guest_compare` instead of the standalone exercise:** follow [systems setup](../SYSTEMS.md). Use a new private `DEVICE_LAB_WORK/systems/guest` (0700) as `LAB` instead of `mktemp -d`. Prepare and verify one control `baseline` only. Stop there. The guarded trial consumes the candidate and fresh inverse. Systems status only reads evidence; unlike the CLI status below, it never probes QEMU or reconciles. Leave any recovery to the operator.
 
 ## Offline checks
 
@@ -79,6 +81,6 @@ Every boot debits one of ten slots before launch, even if rejected or interrupte
 
 - Every intent has a different SHA-256 commitment to a fresh 128-bit challenge. The init gets the challenge in RAM, not from a shell. Only one complete serial frame matching that challenge and `uname` release, with clean VM exit, can verify. The controller checks the SHA-256 of the actual boot bytes against the pinned slot. Compare `observed_release` to that slot. No raw serial, boot ID or command output is persisted.
 - Look for guest-only `vm.swappiness` **60 → 10 → 60**, read back at all three points. No swap or tuning benefit is assumed. After restoration, one discarded warmup and seven measured 4 MiB transfers each perform 1,024 sequential 4 KiB pipe write/read pairs. `pipe.samples` is elapsed `CLOCK_MONOTONIC_RAW` time in ns per full transfer. Setup, verification and boot are excluded. All bytes must match on every pass. Recompute the final CRC-32 with `zlib.crc32`: byte `j` is `(17*j + 31*(j//4096) + j//1048576) % 256`. CRC is a correctness check, not authentication.
-- For later integration, the operator constructs `device_lab.guest.GuestLab(private_root)` once in a dedicated process. Expose **only** `act(action: Action) -> Report`, a single exact string from the five actions above. Reject extra fields and duplicate keys before constructing calls. No CLI, paths, grant, state, launch functions or other knobs for the agent. Treat refusals and I/O exceptions as stops; the CLI emits fixed errors without system text.
+- The standalone controller accepts `GuestLab(private_root).act(action)` in a dedicated process. The systems adapter binds the verified baseline under the guest lock and calls only `act('trial')`. No guest CLI, paths, grant, state or launch parameters for the agent. Refusals and I/O exceptions are stops.
 
 This is local evidence under trusted source, kernel, init, QEMU, firmware and private storage, not attestation or protection against a malicious same-user writer. The journal checksum detects accidents, not a hostile rewrite. The external harness owns isolation. The inverse proves a fresh original **guest** ran the checks, not that a physical machine was restored. No host setting is changed. These samples do not establish a speed win; further independent, balanced boots would be needed for comparison.

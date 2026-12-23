@@ -1,6 +1,6 @@
 # Meter inference · optional native CUDA lane
 
-Operator only. No native tool registration, toolkit, extra packages, downloads or persistent selection. From a trusted checkout, these commands need no GPU. Inspection describes the plan, **not** hardware availability. The tests use synthetic timings and Python driver replies, not PTX execution.
+The standalone CLI below is operator-only. For a separate signed, guarded trial use [systems setup](SYSTEMS.md) and `cuda_compare` through the existing status and trial tools, not both routes. No toolkit, extra packages, downloads or persistent selection. From a trusted checkout, these checks need no GPU. Inspection describes the plan, **not** hardware availability. The tests use synthetic timings and Python driver replies, not PTX execution.
 
 ```sh
 python3 -B -m device_lab.cuda --inspect

@@ -2,6 +2,8 @@
 
 Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-021 local evidence](REPRODUCIBILITY.md#earlier-m2-local-release) records the recheck after OC-015. For the separately accepted guarded session, see [OC-024–OC-027](REPRODUCIBILITY.md#native-operator-session) and the [verifier topology](BOUNDARY.md#verified-controller-path). The setup here is for local operation.
 
+The opt-in [guarded systems comparison](SYSTEMS.md) uses only status and trial. It is separate from this local exercise; do not add physical grants or device access to rehearsal.
+
 ## 1. Run the offline checks
 
 Use an isolated disposable non-root account, reviewed checkout as current directory, private scratch, local locking filesystem and no egress. Start local tests with `DEVICE_LAB_BOUNDARY` unset. The tests must have permission to fork and signal their own children. At least two available CPUs help exercise the parallel branch but do not guarantee a win. Use 3–4 for successive challengers. Do not change affinity or host settings to manufacture results.
