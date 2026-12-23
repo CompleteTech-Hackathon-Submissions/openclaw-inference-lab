@@ -1,0 +1,50 @@
+# OC-022/023 · disposable OpenShell → SSH proof
+
+**Awaiting independent execution.** Before the hostname correction the operator verified SSH status and missing-descriptor refusal, but the supervisor sent an IP CONNECT authority and the broker correctly refused it. That was not an end-to-end pass. The corrected launcher requests hostname CONNECT; the broker still accepts **only** `device-lab.test:443`.
+
+## Operator steps
+
+1. **Prepare only the disposable verifier sandbox.** Use a private non-root Linux network namespace with just `lo` up, no external interface, no DNS, no agent credentials, no host accounts and no real data. The verifier must supply an isolated, read-only sandbox hosts file with the usual loopback entries and exactly one mapping for this test name:
+
+   ```text
+   192.0.2.24 device-lab.test
+   ```
+
+   **Never edit the real hosts file.** The documentation address is a resolution fixture, not a destination. `--upstream-proxy-connect-by-hostname` keeps the reserved hostname in CONNECT. The upstream is a fixed TLS terminator on `127.0.0.1`; it never dials that address or relays arbitrary traffic. Do not add an IP alias to the broker or disable TLS checks to handle a failure.
+
+2. **Check dependencies.** Start in the read-only reviewed checkout with private writable scratch via the existing temporary directory settings, Linux procfs exposing the verifier's child socket FDs, SQLite locking and directory fsync. Use `/usr/bin/python3` 3.11, Node 24, OpenSSL, and read-only AsyncSSH 2.25.0 at `/opt/deps/ssh/lib/python3.11/site-packages`. The two read-only files in `/opt/deps/openshell` are checked on every launch:
+
+   | File | Required SHA-256 |
+   |---|---|
+   | `openshell-supervisor` 0.1.13 | `833944b7c15cb54944f75fd3c5cc3cbbd8e50470cbd5ae4102ec635fb5c3f6d7` |
+   | `sandbox-policy.rego` | `5b56c2c5108e6bf7d96f9e91ef2973a17e35c440643f074946e560647d4124ef` |
+
+3. **Check local compatibility first.** In a clean test process with `DEVICE_LAB_BOUNDARY` unset, run the following. These suites do **not** prove live policy enforcement.
+
+   ```sh
+   /usr/bin/python3 -B -m unittest discover -s tests -v
+   node --test tests/plugin.test.mjs
+   ```
+
+4. **Run the real disconnected integration test** in the isolated environment above. It needs no Gateway, model, Docker, package downloads or privileged setup commands. The launcher provisions temporary synthetic fixtures, throwaway TLS and SSH keys, a separate SSH server process and the real pinned supervisor. The verifier drives the same six registered Node handlers one call at a time, not an alternate implementation.
+
+   ```sh
+   /usr/bin/python3 -I -B tools/boundary_lab.py --test
+   ```
+
+   - **0:** all required checks including real retention and recovery passed. **77:** missing/unsuitable prerequisite, not a pass. **3:** no confirmed improvement; the original control must survive, but no installed-index undo was proven. **1** or any other nonzero result: failure or interruption. Do not count a skip or a noisy run as success. Preserve failed attempts.
+   - Before arming each policy, allowed probes must reach the unarmed TLS origin (428), while a forbidden method must get **403 with zero origin HTTP requests**. No probe can dispatch SSH. Wrong host pin, wrong SSH command and a direct non-supervisor CONNECT are separate negative controls.
+   - Recovery mode denies a valid baseline. Tuning mode permits the same body, measures a `cover` trial against the control on the target, and checks rollback. A passing trial permits testing **the same keep** under recovery (denied) and tuning (fresh confirmation). Each denied call must leave broker HTTP and forwarding counts, target SSH audit and target work files unchanged. A TLS handshake or upstream CONNECT alone is not HTTP dispatch.
+   - Independently recount the synthetic CSV and verify the published report digest. After switching back to recovery, deny a fresh CPU baseline, allow undo, verify the original fingerprint, query plan and intact report. Failed routes are checked with valid decoy local grants, including a stopped proxy, bad descriptor and missing descriptor. Temporary volumes are removed on normal exit. Return sanitized probe/status lines, decisions, comparison samples, refusals and exit codes, not keys or private paths.
+
+5. **Optional actual OpenClaw turn, separate from the regression.** In another clean disposable exercise run `/usr/bin/python3 -I -B tools/boundary_lab.py --serve`. It starts in `recover`. Only the operator may enter `counts`, `tune`, `recover` or `stop` on this launcher's stdin. Wait for `READY` after each switch; finish one request before switching. The target and grants persist through policy changes; the proxy, session and trust descriptor rotate.
+
+   Use the isolated [native profile and reviewed bootstrap](NATIVE.md#3-native-discovery-and-fresh-turn) with the same six tools and an already available offline controller. **Do not run the local fixture setup or set local work/grant variables on this controller.** Set only `DEVICE_LAB_BOUNDARY` for the plugin route to the absolute `route.json` path printed by the launcher. It must be visible to the plugin at the same private path. Never expose the launcher stdin, scratch, shell or filesystem to the model. No controller connectivity is required for step 4.
+
+   Check status and a denied tuning request in `recover`; inspect `counts`. Authorize `tune` on the operator console, then use the [OC-019 report goal](PROMPTS.md). Let OpenClaw choose from measured offers. After a confirmed keep, switch to `recover`, then use OC-020 and inspect the final status. If nothing passed, record that result. Preserve the operator's actual prompts and retries separately. `stop` ends this disposable target. To use the original local workflow, start a **separate** local profile without `DEVICE_LAB_BOUNDARY` as in [NATIVE.md](NATIVE.md).
+
+## Scope and trust
+
+- Guarded path: registered handler → fixed isolated Python client → loopback OpenShell network proxy → TLS broker → pinned AsyncSSH forced command `device-lab-v1` → unchanged target bridge and grants. A present but unusable descriptor fails closed. No redirects or local retry. Only the proxy's temporary CA is trusted by the client; the proxy additionally trusts the temporary origin CA. The target host pin travels over a private startup pipe, not SSH first use. No system SSH daemon, user passwords, external listeners or generic command runner.
+- [Policy generator](device_lab/boundary.py): `recover` allows POST `/v1/status` and `/v1/restore`; `tune` adds PUT for `/v1/baseline`, `/v1/trial`, `/v1/keep`, `/v1/job`. Recovery can reconcile unfinished work and undo changes; it is not a read-only mode. The broker checks the supervisor process's TCP socket, session, nonce and exact method/path/body agreement. Its secondary rejection is **not** accepted as a proxy denial. Target grant or correctness refusals are downstream and distinct from proxy denials.
+- This tests one enforced route, **not** a managed OpenShell cluster, machine-wide egress filter, separate physical host or protection from the operator. Controller, proxy, broker and target share a disposable kernel and UID. The operator, reviewed source, procfs and mounts are trusted. Arbitrary same-UID code could tamper with files, access process material, call the local bridge or bypass the tool interface. The six-tool allowlist, isolated namespace and absence of agent filesystem/shell access are essential. Do not provide both production access modes. Changing policy does not cancel an already admitted operation. On uncertain transport failure, use guarded status on the same live target before any retry. No automatic remote lease, SSH deployment or broader system tuning is claimed.

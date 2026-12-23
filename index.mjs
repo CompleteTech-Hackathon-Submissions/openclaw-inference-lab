@@ -1,7 +1,8 @@
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const bridge = fileURLToPath(new URL('./native_bridge.py', import.meta.url));
+const localBridge = fileURLToPath(new URL('./native_bridge.py', import.meta.url));
+const guardedBridge = fileURLToPath(new URL('./boundary_bridge.py', import.meta.url));
 const lane = { type: 'string', enum: ['cpu', 'report'], description: 'Parallel gzip or grouped CSV report.' };
 const run = { type: 'string', pattern: '^[0-9a-f]{16}$', description: 'Current run from status, never a grant ID.' };
 const choice = { type: 'string', enum: ['2', '3', '4', 'narrow', 'cover'], description: 'One measured offer: CPU worker count as string or report index name.' };
@@ -32,9 +33,13 @@ function valid(args, properties, required) {
 }
 
 function invoke(action, args, signal) {
-  const env = { DEVICE_LAB_GRANTS: process.env.DEVICE_LAB_GRANTS ?? '',
-                DEVICE_LAB_WORK: process.env.DEVICE_LAB_WORK ?? '' };
-  if (!env.DEVICE_LAB_GRANTS || !env.DEVICE_LAB_WORK) {
+  // Presence selects the guarded route, even when empty or broken. Never retry locally.
+  const guarded = Object.hasOwn(process.env, 'DEVICE_LAB_BOUNDARY');
+  const bridge = guarded ? guardedBridge : localBridge;
+  const env = guarded ? { DEVICE_LAB_BOUNDARY: process.env.DEVICE_LAB_BOUNDARY } :
+    { DEVICE_LAB_GRANTS: process.env.DEVICE_LAB_GRANTS ?? '',
+      DEVICE_LAB_WORK: process.env.DEVICE_LAB_WORK ?? '' };
+  if (!guarded && (!env.DEVICE_LAB_GRANTS || !env.DEVICE_LAB_WORK)) {
     return response({error: 'Operator roots are not configured.'});
   }
   return new Promise(resolve => {

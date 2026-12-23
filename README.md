@@ -1,6 +1,6 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**M2 independently verified for local compression and SQLite reports.** See the [signed-release results and reproduction steps](REPRODUCIBILITY.md) and [native setup](NATIVE.md). OpenClaw 2026.12.17 selected actions using six lab tools. The [CI workflow](.github/workflows/tests.yml) covers the offline suites only. OpenShell confinement and SSH remain unverified.
+**M2 independently verified for local compression and SQLite reports.** See the [signed-release results and reproduction steps](REPRODUCIBILITY.md) and [native setup](NATIVE.md). OpenClaw 2026.12.17 selected actions using six lab tools. The [CI workflow](.github/workflows/tests.yml) covers the offline suites only. The [opt-in OpenShell and pinned SSH exercise](BOUNDARY.md) awaits independent verification; it does not change the local default.
 
 ## M1: local report optimization (independently reviewed)
 

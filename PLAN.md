@@ -1,6 +1,8 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**OC-021 · evidence checkpoint.** M1 passed local report review (OC-014). The operator verified the corrected M2 signed release, its 33 offline tests and the separate native exercise on synthetic inputs. See [reproducibility record](REPRODUCIBILITY.md). The new CI workflow awaits review and has not run here. Stop before M3 confinement; no SSH, campaign, deployment or publication.
+**OC-022 · combined M3/M4 boundary review.** The operator reports that the signed [evidence checkpoint](REPRODUCIBILITY.md) passed GitHub Actions. OC-023 reports isolated SSH status and no-fallback checks passed, but the initial CONNECT used an IP and was refused. After a host memory interruption, authoring resumed with hostname CONNECT and the sandbox-only hosts fixture. The corrected end-to-end proof awaits independent execution. Scope: one disposable, non-root loopback proof, not deployment, general SSH access or a managed sandbox.
+
+**Exit gate:** preserve local M2 behavior and six schemas. Require a real hash-checked OpenShell supervisor to allow inspection, deny a valid change without broker HTTP dispatch or target execution, then allow useful synthetic tuning over pinned SSH with a fixed command. Reopen on the same target, verify private output independently, return to recovery-only policy and prove authorized recovery. Check wrong host key, wrong command, proxy outage and malformed route refusals. Separate missing prerequisites, failure, honest no-win and confirmed gain. See [numbered verifier protocol](BOUNDARY.md). Stop for independent review; broader hardware and system tuning are not authorized.
 
 ## M2 decision and exit gate
 
