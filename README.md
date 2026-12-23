@@ -265,6 +265,7 @@ rm -rf -- "${LAB:?nothing selected}"
 
 ## Notes
 
+- **Local inference review:** [Run and replay the CPU experiment](INFERENCE.md). This separate operator CLI is pending independent checks and is not part of the six native tools or guarded route.
 - **What the timings cover:** synthetic workloads measured on the target. They say nothing about whole-device speed or end-to-end agent performance.
 - **What the boundary covers:** one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. Read the [scope and trust limits](BOUNDARY.md#scope-and-trust).
 - **How the native session was wired:** the model-enabled controller ran outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
