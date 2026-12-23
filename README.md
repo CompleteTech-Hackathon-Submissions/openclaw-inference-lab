@@ -1,8 +1,12 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**M1: local report optimization. Independent execution pending.** The operator supplies a recurring count-by-group report, minimum latency reduction, expected reads and maximum index size. The lab imports a CSV into its own SQLite database. Only a verified index can survive in that working copy. Future `report` invocations use the retained index naturally. The source CSV and host configuration are not modified. This is not a claim about overall machine performance.
+**M2: [native tool setup, grants, CPU workload, tests and review exercise](NATIVE.md).** Targets OpenClaw 2026.12.17 and Node 24.24.0. M2 is pending independent execution. The runtime package declares six registered actions; the model chooses a hypothesis and calls one action at a time.
 
-See [PLAN.md](PLAN.md) for review criteria and future lanes, [P002](skills/device-lab/SKILL.md) for the OpenClaw decision procedure and [PROMPTS.md](PROMPTS.md) for the public-safe prompt ledger. The skill is a reviewable procedure over a local CLI, not a registered native plugin. No daemon, network, external service, system tuner or campaign is needed.
+## M1: local report optimization (independently reviewed)
+
+The operator supplies a recurring count-by-group report, minimum latency reduction, expected reads and maximum index size. The lab imports a CSV into its own SQLite database. Only a verified index can survive in that working copy. Future `report` invocations use the retained index naturally. The source CSV and host configuration are not modified. This is not a claim about overall machine performance.
+
+See [PLAN.md](PLAN.md) for review criteria and future lanes, [current skill](skills/device-lab/SKILL.md) for the OpenClaw decision procedure and [PROMPTS.md](PROMPTS.md) for the public-safe prompt ledger. The following standalone CLI exercise is for the operator and uses a separate, disposable M1 lab. Do not give the agent CLI access or use this CLI on native grant volumes. No network, external service, system tuner or campaign is needed.
 
 ## Independent checks
 

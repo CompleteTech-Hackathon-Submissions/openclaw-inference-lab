@@ -1,0 +1,10 @@
+{
+  "name": "device-lab",
+  "version": "0.2.0",
+  "description": "CompleteTech LLC local workload tools for OpenClaw",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "engines": { "node": ">=24.24.0" },
+  "openclaw": { "extensions": ["./index.mjs"] }
+}

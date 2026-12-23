@@ -1,6 +1,12 @@
 # OpenClaw Device Lab · CompleteTech LLC
 
-**Review boundary: M1 only.** Independent execution and acceptance are pending. No campaign, host tuning, connection, deployment or publication is authorized. A milestone is not passed by writing its code.
+**Review boundary: M2 only.** OC-014 reports that M1 passed for the local report only: Python 3.11.2, SQLite 3.40.1, 18 tests passed, zero skipped; independent 45,427-row crash/reopen/restore exercise, noise rejection, skill discovery and verified signed commit. These are operator observations, not builder execution. M2 has not been independently run. No campaign, host tuning, connection, deployment or publication is authorized.
+
+## M2 decision and exit gate
+
+Use native OpenClaw 2026.12.17 and Node 24.24.0. Expose one bounded operation per registered tool call; only OpenClaw chooses the lane, numeric goal, experiments and retention. A read-only grant fixes each input, allowed actions, expiry and ceiling. Store evidence and decisions on private durable storage. Reuse M1 for reports and add lossless multi-member gzip: an actual worker pool, not a resource score. Compare fresh challengers to the current retained control; at most three distinct alternatives and one fresh confirmation per round. Validate the archive and decoded bytes, reopen and use retained settings on a separate job. Recovery must verify the last committed configuration; explicit undo returns to the original.
+
+**Independent verifier:** follow `NATIVE.md`. Capture version, native loader diagnostics, six actual tool names, sanitized fresh-turn tool sequence and explanations, grant denials, tests including failures, raw paired timings, current/previous worker counts, independently decoded job result and status after kill, reopen and restore. Distinguish simulated verdict tests from unmodified live evidence. A real no-win is valid; a speed claim requires two winning comparisons and a verified retained job. Report missing tools or absent confinement separately. Stop before OpenShell and SSH.
 
 ## Why start here?
 

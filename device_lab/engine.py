@@ -2,6 +2,7 @@
 
 import secrets
 import sqlite3
+import time
 
 from . import measure, require, store, workload
 
@@ -108,6 +109,8 @@ def change(db, path, spec, state, action, run, choice):
             state["confirmation"] = {"choice": name, **result}
         state.update(active=after, pending=None)
         store.record(db, state, {**intent, "outcome": "committed", "after": after})
+        if action == "keep" and "until" in spec:
+            require(time.time() < spec["until"], "grant expired before retention")
         db.commit()
         return state
     except BaseException as exc:

@@ -118,7 +118,12 @@ def fingerprint(db, spec):
     require(db.execute("PRAGMA integrity_check(1)").fetchone() == ("ok",), "integrity check failed")
     rows = db.execute("SELECT rowid, * FROM facts NOT INDEXED ORDER BY rowid")
     require(rows_digest(rows) == spec["rows_sha256"], "workload rows changed")
+    report(db, spec)
+    return schema_proof(db, spec)
+
+
+def schema_proof(db, spec):
+    """Check the active configuration without doing another full query or table scan."""
     schema = db.execute("SELECT type, name, sql FROM sqlite_schema "
                         "WHERE tbl_name='facts' ORDER BY type, name").fetchall()
-    report(db, spec)
     return digest({"spec": spec, "schema": schema})

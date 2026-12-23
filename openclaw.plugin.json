@@ -1,0 +1,14 @@
+{
+  "id": "device-lab",
+  "name": "Device Lab",
+  "version": "0.2.0",
+  "description": "Operator-granted CPU and report experiments on private local working copies.",
+  "skills": ["./skills"],
+  "contracts": {
+    "tools": [
+      "device_lab_status", "device_lab_baseline", "device_lab_trial",
+      "device_lab_keep", "device_lab_restore", "device_lab_job"
+    ]
+  },
+  "configSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+}
