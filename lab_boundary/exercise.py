@@ -1,4 +1,4 @@
-"""One synthetic regression using the registered tools, real supervisor and real SSH."""
+"""Synthetic regressions using the registered tools, real supervisor and real SSH."""
 
 from collections import Counter
 import csv
@@ -20,6 +20,56 @@ def check_output(target, receipt):
     require(receipt['outcome'] == 'published' and receipt['output_verified']
             and receipt['input_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
             and receipt['output_sha256'] == hashlib.sha256(raw).hexdigest(), 'wrong job binding')
+
+
+async def inference_exercise(supervisor, tools):
+    # Verifier-only branch coverage. --serve never calls this or selects a profile.
+    status = {'lane': 'inference', 'action': 'status'}
+    baseline = {'lane': 'inference', 'action': 'baseline', 'min_pct': 10}
+    initial = await tools.allowed(status)
+    require(not initial['initialized'] and 'dense' in initial['capabilities']['profiles'],
+            'missing inference capabilities')
+    await tools.denied(baseline)
+    await supervisor.switch('tune')
+    base = await tools.allowed(baseline)
+    require(base['at_control'] and base['verified'], 'unverified inference baseline')
+    current = {'lane': 'inference', 'run': base['run']}
+    job = {**current, 'action': 'job'}
+    bad = '0' * 16 if base['run'] != '0' * 16 else '1' * 16
+    await tools.inference_refused({**job, 'run': bad})
+    expected = base['control']
+    if base['offers']:
+        attempt = {**current, 'choice': base['offers'][0]}
+        keep = {**attempt, 'action': 'keep'}
+        await tools.inference_refused(keep)
+        trial = await tools.allowed({**attempt, 'action': 'trial'})
+        require(trial['event']['outcome'] == 'rolled_back' and trial['at_control']
+                and trial['comparisons'][-1]['passed'] == bool(trial['eligible']),
+                'unproven inference trial')
+        if trial['eligible']:
+            await supervisor.switch('recover')
+            await tools.denied(keep)
+            await supervisor.switch('tune')
+            confirmation = await tools.allowed(keep)
+            result = confirmation['comparisons'][-1]
+            require(result['action'] == 'keep' and result['passed'] == all(result['checks'].values()),
+                    'missing fresh inference decision')
+            if result['passed']:
+                expected = attempt['choice']
+    reopened = await tools.allowed(status)
+    require(reopened['incumbent'] == expected and reopened['verified'], 'wrong inference incumbent')
+    receipt = (await tools.allowed(job))['last_job']
+    require(receipt['output_verified'] and receipt['profile'] == expected and receipt['wall_ns'] > 0
+            and receipt['meters'] == 32 and receipt['digits'] == receipt['correct'] == 128,
+            'bad inference receipt')
+    await tools.inference_refused(job)
+    await supervisor.switch('recover')
+    await tools.allowed({**current, 'action': 'restore'})
+    final = await tools.allowed(status)
+    require(final['at_control'] and final['restored'] and final['verified'] and final['last_job'] == receipt
+            and final['incumbent'] == base['control'], 'missing inference recovery proof')
+    print('Inference job verified; recovery restored' if expected != base['control'] else
+          'Inference job verified on control; no inference retention demonstrated', flush=True)
 
 
 async def exercise(supervisor, decoy):
@@ -78,6 +128,7 @@ async def exercise(supervisor, decoy):
             and final['current_plan'] == state['baseline']['plan'] and final['pending'] is None
             and final['last_job']['job_id'] == job['job_id'], 'final recovery proof mismatch')
     check_output(tools.target, final['last_job'])
+    await inference_exercise(supervisor, tools)
     await tools.outage()
     if not confirmed:
         print('INCONCLUSIVE: no confirmed change; no retained-index undo exercised')

@@ -36,6 +36,25 @@ class BoundaryContracts(unittest.TestCase):
         with self.assertRaises(Refused):
             check_route('PUT', '/v1/baseline', {**change, 'host': 'other.test'})
 
+    def test_inference_actions_share_exact_policy_paths_and_lane_validation(self):
+        for action, method in METHODS.items():
+            request = dict(lane='inference', action=action)
+            if action == 'baseline':
+                request['min_pct'] = 10
+            elif action != 'status':
+                request['run'] = 'a' * 16
+            if action in ('trial', 'keep'):
+                request['choice'] = 'pooled'
+            check_route(method, '/v1/' + action, request)
+            with self.assertRaises(Refused):
+                check_route('PUT' if method == 'POST' else 'POST', '/v1/' + action, request)
+            if method == 'PUT':
+                with self.assertRaises(Refused):
+                    check_route('POST', '/v1/status', request)
+        for lane, choice in [('cpu', 'packed'), ('report', 'pooled'), ('inference', 'cover')]:
+            with self.assertRaises(Refused):
+                check_route('PUT', '/v1/trial', dict(lane=lane, action='trial', choice=choice, run='a' * 16))
+
 
 class ConnectChecks(unittest.IsolatedAsyncioTestCase):
     async def test_numeric_authority_never_reaches_peer_or_tls(self):

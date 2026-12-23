@@ -10,7 +10,8 @@ from . import Refused, compression, cpu, encode, engine, grants, jobs, require, 
 
 FIELDS = {"status": set(), "baseline": {"min_pct"}, "trial": {"run", "choice"},
           "keep": {"run", "choice"}, "restore": {"run"}, "job": {"run"}}
-CHOICES = {"cpu": ("2", "3", "4"), "report": ("narrow", "cover")}
+CHOICES = {"cpu": ("2", "3", "4"), "report": ("narrow", "cover"),
+           "inference": ("pooled", "packed", "dense_pin", "packed_pin")}
 
 
 def validate(request):
@@ -19,16 +20,18 @@ def validate(request):
     require(type(action) is str and action in FIELDS and type(lane) is str and lane in CHOICES,
             "unknown action or lane")
     keys = {"action", "lane"} | FIELDS[action]
-    if action == "baseline" and "run" in request:
+    if action == "baseline" and lane != "inference" and "run" in request:
         keys.add("run")
     require(set(request) == keys, "unexpected or missing field")
     if "run" in keys:
         require(type(request["run"]) is str and re.fullmatch(r"[0-9a-f]{16}", request["run"]),
                 "invalid run id")
     if "choice" in keys:
-        require(request["choice"] in CHOICES[lane], "invalid choice for this lane")
+        require(type(request["choice"]) is str and request["choice"] in CHOICES[lane],
+                "invalid choice for this lane")
     if action == "baseline":
-        require(grants.integer(request["min_pct"], 10, 95), "invalid minimum reduction")
+        require(grants.integer(request["min_pct"], 10, 80 if lane == "inference" else 95),
+                "invalid minimum reduction")
     return action, lane
 
 
@@ -71,10 +74,13 @@ def dispatch(request):
     inputs, work = grants.roots()
     grant, binding, data = grants.load(inputs, lane)
     grants.authorize(grant, action)
-    summary = {k: v for k, v in grant.items() if k not in ("where", "group")}
-    summary["expired"] = time.time() >= grant["until"]
     if action == "baseline":
         require(request["min_pct"] >= grant["min_pct"], "below grant minimum")
+    if lane == "inference":
+        from .inference.native import dispatch as inference
+        return inference(inputs, work, grant, binding, request)
+    summary = {k: v for k, v in grant.items() if k not in ("where", "group")}
+    summary["expired"] = time.time() >= grant["until"]
     run, choice = request.get("run"), request.get("choice")
     lab = grants.directory(work / lane)
     new = not any(lab.iterdir())
@@ -121,7 +127,7 @@ def main():
         return 0
     except Refused as exc:
         message = str(exc)
-    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, RecursionError):
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, RuntimeError, OverflowError):
         message = "operator input, storage or grant unavailable; check status"
     # Never forward raw filenames, payloads, tracebacks or subprocess diagnostics.
     print(encode({"error": message}))

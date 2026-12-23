@@ -12,8 +12,10 @@ from .compression import MAX_INPUT, sha
 from .workload import MAX_BYTES
 
 LANES = {"cpu": ("sample.bin", MAX_INPUT), "report": ("report.csv", MAX_BYTES)}
-COMMON = {"id", "lane", "until", "min_pct", "allow_keep", "allow_job", "sample_sha256"}
-FIELDS = {"cpu": {"max_workers"}, "report": {"where", "group", "reads", "budget_kib"}}
+COMMON = {"id", "lane", "until", "min_pct", "allow_keep", "allow_job"}
+FIELDS = {"cpu": {"sample_sha256", "max_workers"},
+          "report": {"sample_sha256", "where", "group", "reads", "budget_kib"},
+          "inference": {"model_sha256", "seed", "max_trials", "allow_pin"}}
 
 
 def directory(path):
@@ -63,7 +65,7 @@ def strict_json(raw):
 
 
 def load(root, lane):
-    require(lane in LANES, "invalid lane")
+    require(lane in FIELDS, "invalid lane")
     g = strict_json(read_fixed(root / (lane + ".json"), 8192))
     require(isinstance(g, dict) and set(g) == COMMON | FIELDS[lane] and g["lane"] == lane,
             "invalid grant shape")
@@ -71,6 +73,12 @@ def load(root, lane):
             and integer(g["until"], 1, int(time.time()) + 86400)
             and integer(g["min_pct"], 10, 95)
             and all(type(g[k]) is bool for k in ("allow_keep", "allow_job")), "invalid grant")
+    if lane == "inference":
+        from .inference.model import MODEL
+        require(g["model_sha256"] == digest(MODEL) and g["min_pct"] <= 80
+                and integer(g["seed"], 0, 2**32 - 1) and integer(g["max_trials"], 1, 4)
+                and type(g["allow_pin"]) is bool, "invalid inference grant or model")
+        return g, digest(g), None  # both inputs and the fitted layer are package fixtures
     if lane == "cpu":
         require(integer(g["max_workers"], 2, 4), "invalid worker bound")
     else:

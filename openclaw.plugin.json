@@ -2,7 +2,7 @@
   "id": "device-lab",
   "name": "Device Lab",
   "version": "0.2.0",
-  "description": "Operator-granted CPU and report experiments on private local working copies.",
+  "description": "Six operator-granted tools for gzip, CSV reports and synthetic CPU inference, locally or via the guarded route.",
   "skills": ["./skills"],
   "contracts": {
     "tools": [

@@ -3,26 +3,33 @@ import { fileURLToPath } from 'node:url';
 
 const localBridge = fileURLToPath(new URL('./native_bridge.py', import.meta.url));
 const guardedBridge = fileURLToPath(new URL('./boundary_bridge.py', import.meta.url));
-const lane = { type: 'string', enum: ['cpu', 'report'], description: 'Parallel gzip or grouped CSV report.' };
+const profiles = {
+  cpu: ['2', '3', '4'], report: ['narrow', 'cover'],
+  inference: ['pooled', 'packed', 'dense_pin', 'packed_pin'],
+};
+const lane = { type: 'string', enum: Object.keys(profiles), description: 'Parallel gzip, grouped CSV report or synthetic meter inference.' };
 const run = { type: 'string', pattern: '^[0-9a-f]{16}$', description: 'Current run from status, never a grant ID.' };
-const choice = { type: 'string', enum: ['2', '3', '4', 'narrow', 'cover'], description: 'One measured offer: CPU worker count as string or report index name.' };
-const min_pct = { type: 'integer', minimum: 10, maximum: 95, description: 'Required latency reduction, frozen for the grant.' };
+const choice = { type: 'string', enum: Object.values(profiles).flat(), description: 'One offered worker count, report index or inference profile. For keep use a passing choice only.' };
+const min_pct = { type: 'integer', minimum: 10, maximum: 95, description: 'Required latency reduction, frozen for the grant. Inference: 10–80.' };
 const actions = {
-  status: ['Inspect operator grant, measured offers, proofs and decisions. Reconcile a pending interrupted experiment first.', {lane}],
+  status: ['Inspect grant, capabilities, offers, proofs and decisions. Reconcile an interrupted experiment first.', {lane}],
   baseline: ['Establish a baseline once. Only after a successful CPU keep, supply its run to start the next control round.', {lane, min_pct, run}],
   trial: ['Measure exactly one offered choice against the current control. Always roll back; inspect evidence before deciding.', {lane, run, choice}],
   keep: ['Only with operator permission and a passing trial: confirm afresh. Persist only on a second measured pass.', {lane, run, choice}],
   restore: ['Undo retained tuning, verify the original profile or report schema. Does not erase evidence or completed outputs.', {lane, run}],
-  job: ['Run the granted separate gzip input or report with the current profile. Replace only its fixed private output; return a receipt.', {lane, run}],
+  job: ['Use the active profile for the granted gzip input, report or separate meter readings. Return a receipt, not private output. One inference job per grant.', {lane, run}],
 };
 
 function response(value) {
   return { content: [{type: 'text', text: JSON.stringify(value)}], details: value };
 }
 
-function valid(args, properties, required) {
+function valid(action, args, properties, required) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
   if (!required.every(k => Object.hasOwn(args, k))) return false;
+  if (action === 'baseline' && args.lane === 'inference' &&
+      (Object.hasOwn(args, 'run') || !Number.isInteger(args.min_pct) || args.min_pct > 80)) return false;
+  if (Object.hasOwn(args, 'choice') && (!lane.enum.includes(args.lane) || !profiles[args.lane].includes(args.choice))) return false;
   return Object.entries(args).every(([k, v]) => {
     if (!Object.hasOwn(properties, k)) return false;
     const s = properties[k];
@@ -63,7 +70,7 @@ function invoke(action, args, signal) {
 export default {
   id: 'device-lab',
   name: 'Device Lab',
-  description: 'Bounded local performance experiments for CPU compression and CSV reports.',
+  description: 'Granted experiments for CPU compression, CSV reports and synthetic meter inference.',
   register(api) {
     for (const [action, [description, properties]] of Object.entries(actions)) {
       const required = Object.keys(properties).filter(k => !(action === 'baseline' && k === 'run'));
@@ -73,7 +80,7 @@ export default {
         description,
         parameters: {type: 'object', properties, required, additionalProperties: false},
         async execute(_toolCallId, params, signal) {
-          if (!valid(params, properties, required)) return response({error: 'Invalid Device Lab arguments.'});
+          if (!valid(action, params, properties, required)) return response({error: 'Invalid Device Lab arguments.'});
           return invoke(action, params, signal);
         },
       });

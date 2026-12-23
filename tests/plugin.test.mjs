@@ -30,7 +30,11 @@ test('package, manifest and registered contracts agree', () => {
   assert.deepEqual([...tools.keys()].sort(), [...manifest.contracts.tools].sort());
   for (const tool of tools.values()) {
     assert.equal(tool.parameters.additionalProperties, false);
-    assert.deepEqual(tool.parameters.properties.lane.enum, ['cpu', 'report']);
+    assert.deepEqual(tool.parameters.properties.lane.enum, ['cpu', 'report', 'inference']);
+    if (tool.parameters.properties.choice) {
+      assert.deepEqual(tool.parameters.properties.choice.enum,
+        ['2', '3', '4', 'narrow', 'cover', 'pooled', 'packed', 'dense_pin', 'packed_pin']);
+    }
   }
 });
 
@@ -40,12 +44,21 @@ test('rejects arbitrary command/path, extra action, unbounded count and malforme
   }
   assert.match((await invoke('trial', {lane:'cpu', run:'a'.repeat(16), choice:'99'})).error, /Invalid/);
   assert.match((await invoke('restore', {lane:'report', run:'not-a-run'})).error, /Invalid/);
+  const run = 'a'.repeat(16);
+  for (const [lane, choice] of [['inference','cover'], ['inference','2'], ['inference','dense'],
+                                ['cpu','packed'], ['report','packed_pin']]) {
+    assert.match((await invoke('trial', {lane, run, choice})).error, /Invalid/);
+  }
+  for (const extra of [{seed:32}, {run}, {min_pct:81}, {allow_pin:true}]) {
+    assert.match((await invoke('baseline', {lane:'inference', min_pct:10, ...extra})).error, /Invalid/);
+  }
 });
 
-test('real isolated Python bridge: grant, baseline, measured CPU branch, job, reopened status', async t => {
+function sandbox(t) {
   assert.notEqual(process.getuid(), 0, 'use a private non-root Linux sandbox');
+  assert.equal(process.env.DEVICE_LAB_BOUNDARY, undefined, 'local tests require an unset boundary');
   const dir = mkdtempSync(join(tmpdir(), 'lab-test-'));
-  const saved = {};
+  const saved = {DEVICE_LAB_BOUNDARY: undefined};
   t.after(() => {
     for (const [key, value] of Object.entries(saved)) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
@@ -57,9 +70,14 @@ test('real isolated Python bridge: grant, baseline, measured CPU branch, job, re
     process.env[key] = join(dir, key);
     mkdirSync(process.env[key], {mode:0o700});
   }
-  assert.ok((await invoke('status', {lane:'cpu'})).error, 'missing grant must refuse');
   const setup = fileURLToPath(new URL('../tools/prepare_offline.py', import.meta.url));
-  execFileSync('/usr/bin/python3', ['-I', '-B', '-S', setup]);
+  return () => execFileSync('/usr/bin/python3', ['-I', '-B', '-S', setup]);
+}
+
+test('real isolated Python bridge: grant, baseline, measured CPU branch, job, reopened status', async t => {
+  const prepare = sandbox(t);
+  assert.ok((await invoke('status', {lane:'cpu'})).error, 'missing grant must refuse');
+  prepare();
   const lane = 'cpu';
   assert.equal((await invoke('status', {lane})).initialized, false);
   const initial = await invoke('baseline', {lane, min_pct:10});
@@ -94,4 +112,61 @@ test('real isolated Python bridge: grant, baseline, measured CPU branch, job, re
   const report = await invoke('baseline', {lane:'report', min_pct:20});
   assert.equal(report.baseline.samples_ns.length, 12);
   assert.equal((await invoke('job', {lane:'report', run:report.run})).answer_sha256, report.answer_sha256);
+});
+
+test('inference: no fallback, real target decisions, checked job, private replay and undo', async t => {
+  const prepare = sandbox(t);
+  const lane = 'inference';
+  assert.ok((await invoke('status', {lane})).error);
+  prepare();
+  process.env.DEVICE_LAB_BOUNDARY = join(process.env.DEVICE_LAB_WORK, 'missing.json');
+  assert.ok((await invoke('baseline', {lane, min_pct:10})).error);
+  delete process.env.DEVICE_LAB_BOUNDARY;
+  const call = async (action, args = {}) => {
+    const result = await invoke(action, {lane, ...args});
+    assert.equal(result.error, undefined);
+    const text = JSON.stringify(result);
+    assert.ok(Buffer.byteLength(text) < 8192);
+    assert.doesNotMatch(text, /sha256|"id"|"records"|"readings"|"until"|"seed"/);
+    return result;
+  };
+  const first = await call('status');
+  assert.equal(first.initialized, false, 'broken guarded route must not initialize local study');
+  assert.ok(first.capabilities.profiles.includes('packed'));
+  const base = await call('baseline', {min_pct:10});
+  const run = base.run;
+  assert.equal(base.at_control, true);
+  assert.ok((await invoke('baseline', {lane, min_pct:10})).error);
+  let expected = base.control;
+  if (base.offers.includes('packed')) {
+    const attempt = {run, choice:'packed'};
+    assert.ok((await invoke('keep', {lane, ...attempt})).error);
+    const trial = await call('trial', attempt);
+    assert.equal(trial.at_control, true);
+    assert.equal(trial.event.outcome, 'rolled_back');
+    assert.equal(trial.comparisons.at(-1).passed, trial.eligible.includes(attempt.choice));
+    if (trial.eligible.includes(attempt.choice)) {
+      const confirmed = await call('keep', attempt);
+      const decision = confirmed.comparisons.at(-1);
+      assert.equal(decision.action, 'keep');
+      assert.equal(decision.passed, Object.values(decision.checks).every(Boolean));
+      if (decision.passed) expected = attempt.choice;
+    }
+  }
+  assert.equal((await call('status')).incumbent, expected);
+  const job = (await call('job', {run})).last_job;
+  assert.equal(job.profile, expected);
+  assert.equal(job.correct, 128);
+  assert.ok(job.output_verified && job.wall_ns > 0);
+  assert.ok((await invoke('job', {lane, run})).error);
+  assert.equal((await call('restore', {run})).at_control, true);
+  const final = await call('status');
+  assert.ok(final.restored && final.verified && final.at_control);
+  assert.deepEqual(final.last_job, job);
+  const py = ['-B', '-m', 'device_lab.inference'];
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const input = execFileSync('/usr/bin/python3', [...py, '--lab', join(process.env.DEVICE_LAB_WORK, lane), 'inspect'], {cwd:root});
+  const replay = JSON.parse(execFileSync('/usr/bin/python3', [...py, 'replay'], {cwd:root, input}));
+  assert.equal(replay.run, run);
+  assert.equal(replay.state.original, replay.state.verified);
 });

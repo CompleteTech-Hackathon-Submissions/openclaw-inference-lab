@@ -73,8 +73,13 @@ class Tools:
         forwarded = self.origin.forwards
         result = await self.invoke(request)
         receipt = result.get('boundary', {})
-        require('error' not in result and receipt.get('target') == self.target.identity
-                and receipt.get('mode') == self.origin.mode, 'missing target proof: ' + request['action'])
+        if request['lane'] == 'inference':
+            require(receipt == {'mode': self.origin.mode, 'bound': True}
+                    and len(encode(result)) < 8192, 'invalid inference receipt or size')
+        else:
+            require(receipt.get('target') == self.target.identity, 'wrong target receipt')
+        require('error' not in result and receipt.get('mode') == self.origin.mode,
+                'missing target proof: ' + request['action'])
         require(self.origin.http[-1] == route(request) and self.origin.forwards == forwarded + 1,
                 'unexpected HTTP dispatch count')
         require(self.target.audit()[before:] == ['connection', 'execute ' + request['lane'] + ' ' + request['action']],
@@ -93,6 +98,16 @@ class Tools:
         require(self.counters() == before, 'denial reached broker HTTP or target')
         print('DENY', request['action'], 'HTTP 403; HTTP/SSH deltas 0; target files unchanged', flush=True)
 
+    async def inference_refused(self, request):
+        http, forwarded, audit, files = self.counters()
+        result = await self.invoke(request)
+        require('error' in result and result.get('boundary') == {'bound': True, 'mode': 'tune'}
+                and 'http_status' not in result, 'expected a bound target refusal, not proxy denial')
+        require(self.origin.http[http:] == [route(request)] and self.origin.forwards == forwarded + 1
+                and self.target.audit()[len(audit):] == ['connection', 'execute inference ' + request['action']]
+                and snapshot(self.target.directory / 'work') == files, 'target refusal changed study')
+        print('REFUSE at target: inference', request['action'], 'files unchanged', flush=True)
+
     async def outage(self):
         old = self.supervisor.descriptor.with_name('stale.json')
         old.write_bytes(self.supervisor.descriptor.read_bytes())
@@ -101,7 +116,8 @@ class Tools:
         await self.supervisor.stop()
         before = self.counters()
         for name in (old, bad, self.supervisor.descriptor):
-            reply = await self.invoke({'lane': 'cpu', 'action': 'baseline', 'min_pct': 10}, name)
-            require('error' in reply and 'boundary' not in reply, 'unavailable route did not fail closed')
+            for lane in ('cpu', 'inference'):
+                reply = await self.invoke({'lane': lane, 'action': 'baseline', 'min_pct': 10}, name)
+                require('error' in reply and 'boundary' not in reply, 'unavailable route did not fail closed')
         require(before == self.counters(), 'outage reached target')
         print('Stopped proxy, invalid and missing descriptors: no fallback', flush=True)

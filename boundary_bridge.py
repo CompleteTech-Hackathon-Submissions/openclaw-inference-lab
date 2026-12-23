@@ -38,6 +38,9 @@ def invoke(request):
         require(reply["nonce"] == nonce and reply["target"] == config["target"]
                 and reply["session"] == config["session"] and type(reply["result"]) is dict,
                 "unbound guarded reply")
+        if request["lane"] == "inference":
+            # Verify the same three bindings, but don't expose transport identities to the agent.
+            return {**reply["result"], "boundary": {"mode": config["mode"], "bound": True}}
         return {**reply["result"], "boundary": {"mode": config["mode"], "target": reply["target"],
                                                   "request_id": nonce}}
     finally:

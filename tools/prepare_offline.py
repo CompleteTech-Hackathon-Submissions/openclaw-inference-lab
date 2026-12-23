@@ -10,7 +10,9 @@ import sys
 import time
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
+from device_lab import digest
 from device_lab.grants import roots
+from device_lab.inference.model import MODEL
 
 
 def fixture(seed, blocks):
@@ -35,7 +37,7 @@ def prepare():
     inputs, work = roots()
     if any(inputs.iterdir()) or any(work.iterdir()):
         raise SystemExit("requires two new empty private directories")
-    for name in ("cpu", "report", "out"):
+    for name in ("cpu", "report", "inference", "out"):
         (work / name).mkdir(mode=0o700)
 
     def put(name, data):
@@ -58,6 +60,12 @@ def prepare():
                  "allow_keep": True, "allow_job": True,
                  "sample_sha256": hashlib.sha256(data).hexdigest(), **fields}
         put(lane + ".json", json.dumps(grant, sort_keys=True).encode())
+
+    # Operator-only approval for this built-in synthetic model and its two fixed inputs.
+    inference = dict(id=secrets.token_hex(8), lane="inference", until=until, min_pct=10,
+                     model_sha256=digest(MODEL), seed=32, max_trials=2,
+                     allow_keep=True, allow_job=True, allow_pin=True)
+    put("inference.json", json.dumps(inference, sort_keys=True).encode())
 
 
 if __name__ == "__main__":

@@ -11,18 +11,30 @@ def binding(mask):
     return digest(sorted(mask) if mask else None)
 
 
+def local_seal(head, private):
+    # Keep OC-032 standalone seals compatible. Neither private binding enters public replay.
+    parts = [head, private['mask_binding']]
+    if 'grant_binding' in private:
+        parts.append(private['grant_binding'])
+    return digest(parts)
+
+
 def load(db):
     require(db.execute('PRAGMA quick_check(1)').fetchone() == ('ok',), 'database check failed')
     definition = store.definition(db)
-    fields(definition, 'spec', 'mask_binding')
+    if 'grant_binding' in definition:
+        fields(definition, 'spec', 'mask_binding', 'grant_binding')
+    else:
+        fields(definition, 'spec', 'mask_binding')
+    spec = definition.pop('spec')
     records = []
     for row in store.history(db):
         saved = row['state']
         fields(saved, 'head', 'event', 'local')
-        require(saved['local'] == digest([saved['head'], definition['mask_binding']]),
+        require(saved['local'] == local_seal(saved['head'], definition),
                 'private binding mismatch')
         records.append(dict(seq=row['seq'], head=saved['head'], event=saved['event']))
-    return ledger.build(definition['spec'], records), definition['mask_binding']
+    return ledger.build(spec, records), definition
 
 
 def extend(view, event):
@@ -32,14 +44,14 @@ def extend(view, event):
 
 def save(db, view, bound):
     row = view['records'][-1]
-    store.record(db, dict(head=row['head'], local=digest([row['head'], bound])), row['event'])
+    store.record(db, dict(head=row['head'], local=local_seal(row['head'], bound)), row['event'])
 
 
 def live(view, same, proof):
     return dict(view, live=dict(same_envelope=same, verified=proof))
 
 
-def baseline(path, request, snapshot):
+def baseline(path, request, snapshot, admission=None):
     env, mask = snapshot
     spec = dict(schema=ledger.SCHEMA, run=os.urandom(8).hex(), seed=request['seed'],
                 min_pct=request['min_pct'], model=model.MODEL, rule=policy.RULE, envelope=env)
@@ -47,12 +59,17 @@ def baseline(path, request, snapshot):
     proof = measure.verify(model.CONTROL, mask)
     require(envelope.capture() == snapshot, 'execution envelope changed')
     view = extend(dict(spec=spec, records=[]), dict(action='baseline', verified=proof, **raw))
-    bound = binding(mask)
+    bound = dict(mask_binding=binding(mask))
+    if admission:
+        bound['grant_binding'] = admission.binding
+        admission.guard()
     store.reserve(path)
     with store.connect(path, new=True) as db:
         db.execute('BEGIN IMMEDIATE')
-        store.create_tables(db, dict(spec=spec, mask_binding=bound))
+        store.create_tables(db, dict(spec=spec, **bound))
         save(db, view, bound)
+        if admission:
+            admission.guard()
         db.commit()
         return live(load(db)[0], True, proof)
 
@@ -81,27 +98,36 @@ def failure(exc):
     return 'failure'
 
 
-def reconcile(db, view, bound, mask, same, reason):
+def reconcile(db, view, bound, mask, same, reason, admission=None):
     proof = recheck(view, mask, same)
     if view['state']['pending']:
         view = extend(view, dict(status=reason, verified=proof, raw=None))
+        if admission:
+            admission.guard(recovery=True)
         save(db, view, bound)
     return live(view, same, proof)
 
 
-def operate(db, request, snapshot):
+def operate(db, request, snapshot, admission=None):
     view, bound = load(db)
     spec, state = view['spec'], view['state']
     env, mask = snapshot
-    same = env == spec['envelope'] and binding(mask) == bound
+    same = env == spec['envelope'] and binding(mask) == bound['mask_binding']
     action = request['action']
+    if admission:
+        require(bound.get('grant_binding') == admission.binding, 'grant changed or unbound study')
+        admission.check(view, request)
+    elif 'grant_binding' in bound:
+        require(action == 'inspect' and not state['pending'], 'use granted tools for changes or recovery')
     if action == 'inspect':
-        return reconcile(db, view, bound, mask, same, 'recovered')
+        return reconcile(db, view, bound, mask, same, 'recovered', admission)
     require(not state['pending'], 'unfinished intent; inspect first')
     pending = extend(view, request)  # validate and consume in memory before any mutation
     if action != 'restore':
         require(same, 'execution envelope changed')
         require(recheck(view, mask, same), 'incumbent verification failed')
+    if admission:
+        admission.guard()
     save(db, pending, bound)  # durable intent, no open write transaction during measurements
     try:
         raw = None if action == 'restore' else measure.collect(
@@ -112,6 +138,8 @@ def operate(db, request, snapshot):
             require(envelope.capture() == snapshot, 'execution envelope changed')
         terminal = extend(pending, dict(status='complete', verified=proof, raw=raw))
         # One autocommitted row is both the decision and the only change of profile.
+        if admission:
+            admission.guard()
         save(db, terminal, bound)
         return live(load(db)[0], same, proof)
     except BaseException as exc:
@@ -120,8 +148,8 @@ def operate(db, request, snapshot):
         durable, bound = load(db)
         if durable['state']['pending']:
             current, mask = envelope.capture()
-            same = current == spec['envelope'] and binding(mask) == bound
-            reconcile(db, durable, bound, mask, same, failure(exc))
+            same = current == spec['envelope'] and binding(mask) == bound['mask_binding']
+            reconcile(db, durable, bound, mask, same, failure(exc), admission)
         raise
 
 
