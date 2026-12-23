@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Meter inference lab · OpenClaw Device Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f2f6fb;--paper:#fff;--ink:#0c203d;--sub:#485f78;--line:#d3dfec;--soft:#edf4fc;--blue:#005add;--teal:#00695d;--gold:#926000;--band:#0088ff18;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#081325;--paper:#101f36;--ink:#f1f6ff;--sub:#b0c3dc;--line:#2e4563;--soft:#192d49;--blue:#55c5ff;--teal:#63e2ce;--gold:#ffcc53;--band:#00a7fd29}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.52 Poppins,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wrap{max-width:1184px;margin:auto;padding:0 clamp(12px,3.5vw,40px)}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.row,.actions,.choices,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+header .wrap{padding-block:13px}
+.brand{border-left:4px solid #00a7fd;padding-left:12px;font-weight:750;letter-spacing:-.025em;font-size:1.06rem}
+.brand small{font-weight:500;letter-spacing:0;padding-left:7px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}
+h1{font-size:clamp(1.8rem,4.2vw,2.65rem)}
+h2{font-size:1.25rem}h3{font-size:1rem}
+small,.sub,figcaption,footer{color:var(--sub);font-size:.835rem}
+button,input,summary{font:inherit;cursor:pointer}
+button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;font-size:.87rem;line-height:1.25;font-weight:650;padding:11px 15px;min-height:42px}
+button:hover:not(:disabled){border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+:focus-visible{outline:3px solid #e89800;outline-offset:3px}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+.choices{gap:3px;background:var(--soft);border-radius:10px;padding:4px}
+.choices button{background:transparent;border-color:transparent;padding:7px 12px;font-size:.8rem;min-height:33px;border-radius:7px}
+.choices [aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 4px #001f3f20;color:var(--blue);border-color:var(--line)}
+.intro{margin:clamp(20px,3vw,34px) 0 20px;align-items:end}
+.intro p{color:var(--sub);margin-top:6px;max-width:69ch}
+.tag,.eyebrow,dt,.num,table,.key,.readout,svg text{font-family:var(--mono)}
+.tag,.eyebrow,dt{font-size:.72rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.tag{padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--blue);background:var(--paper)}
+.eyebrow,dt{color:var(--sub)}
+.instrument{--ink:#f8fbff;--sub:#bfd6ed;--blue:#66ccff;--gold:#ffcc53;--line:#345273;--paper:#0c2747;background:radial-gradient(ellipse at 95% 0%,#103e68,transparent 65%),#041e3c;color:var(--ink);border-radius:18px;box-shadow:0 10px 26px #011d3e14;overflow:hidden}
+.deck{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch;gap:20px;padding:clamp(16px,2.6vw,30px)}
+.console{display:flex;flex-direction:column;justify-content:center;align-items:start}
+.console .eyebrow{display:flex;align-items:center;gap:8px;color:var(--blue)}
+.console .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #57cfff17}
+.console[data-tone="warn"] .eyebrow{color:var(--gold)}
+.console h2{font-size:clamp(1.45rem,3.1vw,2rem);margin:11px 0 8px}
+#reason{color:#d3e5f6;max-width:56ch;font-size:.94rem}
+.actions{margin:20px 0 10px}
+.actions button{background:transparent;color:#fff;border-color:#6482a3}
+#start{background:#56c8ff;border-color:#56c8ff;color:#001f3f}
+#stop:not(:disabled){color:var(--gold);border-color:var(--gold)}
+#sensor{border:1px solid #426383;background:linear-gradient(#041a3399,#041a3399),radial-gradient(#5b7fa545 .9px,transparent 1px) 0 0/14px 14px;border-radius:12px;padding:14px 16px;align-self:center}
+#sensor .eyebrow{color:#9cdcff}#sensor .num{color:var(--gold);font-size:.79rem}
+#scope{width:100%;display:block;max-height:142px;margin:auto}
+#scope text{fill:#c4d7ed;font-size:11px}#scope .lit{fill:#47c5ff}#scope .off{fill:#284663}#scope .peak{fill:#ffcc53}
+#sensor input{width:100%;margin:8px 0 0;height:20px;accent-color:#56c8ff}
+#sampleNote{font-size:.77rem;color:#c7daed}
+.transport{border-top:1px solid var(--line);padding:14px clamp(16px,2.6vw,30px) 17px;background:#00142d65}
+.transport .row{gap:4px 10px;font-size:.84rem}
+#counts{font: .78rem var(--mono);color:#c3dcf5}
+progress{display:block;width:100%;height:6px;border:none;border-radius:9px;background:#29496c;margin-top:10px;accent-color:#3dbffe;overflow:hidden}
+progress::-webkit-progress-bar{background:#29496c}progress::-webkit-progress-value{background:#3dbffe}progress::-moz-progress-bar{background:#3dbffe}
+.cards,.analysis{display:grid;gap:14px;margin-top:16px}
+.cards{grid-template-columns:repeat(4,1fr)}
+.cards div,.panel,.disclosure{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.cards div{padding:16px 18px}
+.cards dd{font-weight:720;font-size:clamp(1.05rem,2vw,1.32rem);margin:5px 0 2px;letter-spacing:-.025em}
+.cards small{display:block;line-height:1.4}
+.caution{margin:10px 2px 0}
+.analysis{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);align-items:start;margin-top:24px}
+.panel{padding:clamp(14px,2vw,22px)}
+#observation{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:14px 0 2px}
+#median{font:700 1.7rem/1.25 var(--mono);letter-spacing:-.05em}
+#interval{font-size:.83rem;color:var(--sub)}
+#plot{width:100%;display:block;margin:8px 0 0}
+#plot text{fill:var(--sub);font-size:11px}#plot .axis{stroke:var(--line)}#plot .goal{stroke:var(--gold);stroke-dasharray:6 4;stroke-width:1.6}
+#plot .center{stroke:var(--blue);stroke-dasharray:2 3;stroke-width:1.7}
+#plot .band{fill:var(--band)}#plot .ab{fill:var(--blue)}#plot .ba{fill:var(--gold)}
+#plot .zero{stroke:var(--sub)}
+.key{gap:5px 16px;font-size:.75rem;color:var(--sub);margin:4px 0 6px}
+.key b{font-size:1rem}.ab{color:var(--blue)}.ba{color:var(--gold)}
+#checks{list-style:none;margin:14px 0;padding:0;font-size:.86rem}
+#checks li{border-top:1px solid var(--line);padding:9px 0;display:flex;align-items:start;gap:12px;justify-content:space-between}
+#checks strong{font:700 .75rem/1.7 var(--mono);color:var(--sub)}
+#checks .ok{color:var(--teal)}#checks .miss{color:var(--gold)}
+#gateTitle{margin:7px 0 2px;font-weight:650}
+summary{font-size:.9rem;font-weight:650;color:var(--blue);padding:11px 0}
+.raw{margin-top:12px;border-top:1px solid var(--line)}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.78rem;text-align:right;white-space:nowrap}
+caption{text-align:left;white-space:normal;margin:7px 0;font: .81rem/1.45 system-ui;color:var(--sub)}
+th,td{border-bottom:1px solid var(--line);padding:7px 5px}th:first-child,td:first-child{text-align:left}th{color:var(--sub)}
+tbody tr:hover{background:var(--soft)}
+#baseline{margin:12px 0 4px;font-size:.78rem}
+#export{margin-top:16px;padding:16px 20px;gap:12px}
+#export p{max-width:73ch;margin-top:4px}#download{color:var(--blue)}
+.disclosure{padding:2px 20px;margin:16px 0}
+.disclosure summary{padding:14px 0}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;padding:4px 0 18px;font-size:.88rem;color:var(--sub)}
+.method h3{margin-bottom:6px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;margin-top:24px}
+@media(max-width:900px){.analysis{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.deck{grid-template-columns:1.1fr 1fr}.brand small{display:block;padding:0}}
+@media(max-width:690px){.deck,.method{grid-template-columns:1fr}.deck{gap:16px}.intro{gap:10px}.tag{order:-1}#sensor{width:100%}#scope{max-height:126px}.actions{margin:16px 0 10px;gap:7px}.actions button{padding:11px 12px}.cards,.analysis{gap:10px}.cards div{padding:12px}.analysis{margin-top:16px}.brand small{display:inline;padding-left:5px}th,td{padding:7px 3px}#export{padding:15px}}
+@media(max-width:390px){.brand small{display:block;padding:0}.choices button{padding:7px 10px}.cards small{font-size:.76rem}dt,.eyebrow{font-size:.67rem}.actions button{font-size:.79rem;padding:10px}.actions #start{flex-basis:100%}.actions{width:100%}.actions button:not(#start){flex:1}#sensor{padding:12px}table{font-size:.72rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand">OpenClaw Device Lab <small>CompleteTech LLC</small></div>
+  <div class="choices" role="group" aria-label="Theme">
+    <button data-theme-choice="light" aria-pressed="false">Light</button>
+    <button data-theme-choice="dark" aria-pressed="false">Dark</button>
+    <button data-theme-choice="system" aria-pressed="true">System</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1>Meter inference lab</h1><p>Can pooling five cells at a time cut batch latency by more than 15% without changing a single score?</p></div>
+    <span class="tag">Offline · WebGL2</span>
+  </div>
+  <noscript>This local instrument needs JavaScript. No comparison has run.</noscript>
+  <section class="instrument" aria-label="Run console">
+    <div class="deck">
+      <div class="console" id="console">
+        <div role="status" aria-atomic="true">
+          <p class="eyebrow" id="state">Idle · no adapter check yet</p>
+          <h2 id="decision">Ready to compare</h2>
+          <p id="reason">A scores all 35 cells directly. B sums each segment first. Only a fresh confirmation can send B to the separate job.</p>
+        </div>
+        <div class="actions"><button id="start">Start comparison</button><button id="stop" disabled>Stop</button><button id="reset" disabled>Reset</button></div>
+        <small>Stay on this tab. 20 s budget · no network or saved profile.</small>
+      </div>
+      <figure id="sensor">
+        <div class="row"><label for="digit" class="eyebrow">Job digit inspector</label><span class="num" id="decoded">Waiting</span></div>
+        <svg id="scope" viewBox="0 0 340 146" role="img" aria-label="Seven-segment cell map and ten class scores"></svg>
+        <input id="digit" aria-describedby="sampleNote" type="range" min="1" max="128" value="1" disabled>
+        <figcaption id="sampleNote">35 photosites → 10 logits. Inspect a digit after the job.</figcaption>
+      </figure>
+    </div>
+    <div class="transport">
+      <div class="row"><strong id="phase">Reference → trial → optional confirmation → job → restore</strong><span id="counts">No batches yet</span></div>
+      <progress id="progress" value="0" max="1" aria-label="Current phase progress"></progress>
+    </div>
+  </section>
+  <dl class="cards">
+    <div><dt>Adapter</dt><dd id="adapter">Not checked</dd><small>Renderer hint only</small></div>
+    <div><dt>Used for job</dt><dd id="selection">—</dd><small id="selectionNote">No decision yet</small></div>
+    <div><dt>Held-out job</dt><dd id="score">—</dd><small id="jobNote">128 synthetic digits</small></div>
+    <div><dt>Current state</dt><dd id="current">A · Dense</dd><small id="restoreNote">Initial control</small></div>
+  </dl>
+  <p class="sub caution">Browser measurements only. WebGL2 can run in software. This is neither physical GPU evidence nor a result for the native CPU lane.</p>
+  <div class="analysis">
+    <section class="panel" aria-labelledby="plotTitle">
+      <div class="row"><h2 id="plotTitle">Matched pairs</h2><div class="choices" role="group" aria-label="Comparison phase">
+        <button id="trial" aria-pressed="true">Trial</button><button id="confirmation" disabled aria-pressed="false">Confirmation</button>
+      </div></div>
+      <div id="observation"><span id="median">—</span><span id="interval">Median paired reduction · waiting for 16 pairs</span></div>
+      <figure>
+        <svg id="plot" role="img" aria-label="Paired wall time reduction by pair number" height="228"></svg>
+        <div class="key"><span class="ab"><b>●</b> AB</span><span class="ba"><b>■</b> BA</span><span class="ba">╌ 15% goal</span><span class="ab">··· median</span><span>Shading: ranks 3–14</span></div>
+        <figcaption>Each point compares the same 320 digits. Above zero, B took less wall time. This plot shows observations, not the decision.</figcaption>
+      </figure>
+      <details class="raw"><summary>Raw timings · <span id="pairCount">0</span> pairs</summary>
+        <div class="tablebox" tabindex="0" role="region" aria-label="Per-pair timings">
+          <table><caption id="rawTitle">Trial · A dense / B pooled · µs per batch</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Order</th><th scope="col">A µs</th><th scope="col">B µs</th><th scope="col">Δ %</th><th scope="col">&gt;15%</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div><p class="sub" id="baseline">Reference and warm-up timings appear here.</p>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="checksTitle">
+      <h2 id="checksTitle">Decision checks</h2><p id="gateTitle">Trial · not started</p>
+      <table><caption>Wall time in µs · median absolute deviation (MAD) · samples within ±20% of each median</caption>
+        <thead><tr><th scope="col">Series</th><th scope="col">Median</th><th scope="col">MAD</th><th scope="col">In band</th></tr></thead><tbody id="series"></tbody>
+      </table>
+      <ul id="checks"></ul><p id="tail" class="sub">All gates must pass twice. An uncertain result sends the job to A.</p>
+    </section>
+  </div>
+  <section class="panel row" id="export"><div><h2>Review a run</h2><p class="sub" id="exportNote">Only completed runs can be saved. The local JSON contains timings and checks, not device identifiers or readings. Treat it as untrusted data.</p></div><button id="download" disabled>Download JSON</button></section>
+  <details class="disclosure"><summary>How the experiment works</summary>
+    <div class="method">
+      <div><h3>Same task, different arithmetic</h3>Two integer fragment shaders score noisy seven-segment displays. A multiplies every cell by its weight. B reuses seven sums. An independent CPU oracle counts agreements and checks all ten logits, the first maximum and the known digit on every draw.</div>
+      <div><h3>What the clock sees</h3>One warmed batch includes program selection, input upload, drawing, synchronization and reading the scores and digits back. Compilation, weight setup, fixture generation, verification and page updates are outside the sample. This is not isolated shader time.</div>
+      <div><h3>Why pair the runs?</h3>Alternating AB and BA balances who runs first. Each reduction is 100 × (A − B) / A. The interval uses sorted reductions 3 and 14 of 16. Its nominal coverage of 99.58% assumes independent continuous pairs. Timer rounding, serial noise and selection limit that interpretation.</div>
+      <div><h3>One local decision</h3>The browser warms each arm, measures the trial and only remeasures a qualifying B in reverse order. One held-out job follows. A final dense check precedes cleanup. Stop is cooperative between batches. Reset clears the view. No native tools, device settings or saved profiles are involved.</div>
+    </div>
+  </details>
+  <footer class="row"><strong>CompleteTech LLC · OpenClaw Device Lab</strong><span>Innovation at Every Integration</span></footer>
+</main>
+<script id="meter-core">
+'use strict';
+const Meter = (() => {
+  const FONT = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f];
+  const TUNE = 320, JOB = 128, WIDTH = 35, COLS = 32;
+  const rule = Object.freeze({
+    pairs: 16, warmups_per_arm: 1, goal_pct: 15, strict: true,
+    floor_us: 1000, band_pct: 20, inliers: 14, drift_pct: 20,
+    wins_per_order: 7, interval_ranks: Object.freeze([3, 14]),
+    coverage: Object.freeze([65262, 65536]), limit_ms: 20000, max_draws: 87
+  });
+  class Fault extends Error {}
+  function requireThat(ok, code) { if (!ok) throw new Fault(code); }
+
+  // The subset of Python Random used in model.fixture: positive single-word seed,
+  // MT19937, high-bit rejection sampling and small samples without replacement.
+  function generator(seed) {
+    const words = new Uint32Array(624);
+    const mixed = x => x ^ (x >>> 30);
+    words[0] = 19650218;
+    for (let i = 1; i < 624; i++) words[i] = Math.imul(mixed(words[i-1]), 1812433253) + i;
+    let k = 1;
+    for (const pass of [0, 1]) {
+      for (let j = 0; j < 624 - pass; j++) {
+        const x = Math.imul(mixed(words[k-1]), pass ? 1566083941 : 1664525);
+        words[k] = (words[k] ^ x) + (pass ? -k : seed);
+        if (++k === 624) { words[0] = words[623]; k = 1; }
+      }
+    }
+    words[0] = 0x80000000;
+    k = 624;
+    function next() {
+      if (k === 624) {
+        for (let i = 0; i < 624; i++) {
+          const y = (words[i] & 0x80000000) | (words[(i+1)%624] & 0x7fffffff);
+          words[i] = words[(i+397)%624] ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0);
+        }
+        k = 0;
+      }
+      let x = words[k++];
+      x ^= x >>> 11;
+      x ^= (x << 7) & 0x9d2c5680;
+      x ^= (x << 15) & 0xefc60000;
+      return (x ^ (x >>> 18)) >>> 0;
+    }
+    function below(n) {
+      for (let attempt = 0; attempt < 64; attempt++) {
+        const x = next() >>> Math.clz32(n);
+        if (x < n) return x;
+      }
+      throw new Fault('fixture');
+    }
+    function sample(n, count) {
+      const pool = Array.from({length:n}, (_, i) => i);
+      return Array.from({length:count}, (_, i) => {
+        const j = below(n-i), value = pool[j];
+        pool[j] = pool[n-i-1];
+        return value;
+      });
+    }
+    return {below, sample};
+  }
+
+  // Calibrate five frames per class, with a different faulty cell in every
+  // segment of each frame. Each texture row ends in the affine bias.
+  function fit() {
+    const layer = new Int8Array(36 * 10);
+    FONT.forEach((mask, d) => {
+      let bias = WIDTH;
+      for (let i = 0; i < WIDTH; i++) {
+        const ideal = (mask >> Math.floor(i/5)) & 1;
+        let lit = 0;
+        for (let f = 0; f < 5; f++) lit += ideal ^ Number(i%5 === f);
+        const w = Number(lit >= 3);
+        layer[36*d+i] = 4*w - 2;
+        bias -= 2*w;
+      }
+      layer[36*d+35] = bias;
+    });
+    return layer;
+  }
+  // Independent of the fitted coefficients, shader code and readback layout.
+  function oracle(row) {
+    return FONT.map(mask => {
+      let score = 0;
+      for (let i = 0; i < WIDTH; i++) score += row[i] === ((mask >> Math.floor(i/5)) & 1) ? 1 : -1;
+      return score;
+    });
+  }
+  function fixture(seed) {
+    const held = seed === 3202, n = held ? JOB : TUNE, rng = generator(seed);
+    const labels = Uint8Array.from({length:n}, () => rng.below(10));
+    const cells = new Uint8Array(n * WIDTH), scores = new Int8Array(n * 10);
+    labels.forEach((digit, r) => {
+      const row = cells.subarray(WIDTH*r, WIDTH*(r+1));
+      for (let i = 0; i < WIDTH; i++) row[i] = (FONT[digit] >> Math.floor(i/5)) & 1;
+      for (const s of held ? [0,1,2,3,4,5,6] : rng.sample(7, 3)) {
+        for (const j of rng.sample(5, held ? 2 : 1)) row[5*s+j] ^= 1;
+      }
+      const expected = oracle(row);
+      requireThat(expected.indexOf(Math.max(...expected)) === digit, 'fixture');
+      scores.set(expected, 10*r);
+    });
+    return {seed, n, cells, labels, scores};
+  }
+
+  // Three RGBA planes, not interleaved rows. The final lane changes on every
+  // draw, so even an old, otherwise correct framebuffer fails closed.
+  function lane(n, row, channel) { return 4*(Math.floor(channel/4)*n + row) + channel%4; }
+  function verify(batch, values, stamp) {
+    const {n, labels, scores} = batch;
+    let correct = 0;
+    for (let r = 0; r < n; r++) {
+      for (let d = 0; d < 10; d++) {
+        requireThat(values[lane(n,r,d)] === scores[10*r+d], 'mismatch');
+      }
+      requireThat(values[lane(n,r,10)] === labels[r], 'mismatch');
+      requireThat(values[lane(n,r,11)] === 512*stamp+r, 'mismatch');
+      correct++;
+    }
+    return correct;
+  }
+
+  function orderAt(phase, i) {
+    requireThat(phase === 'trial' || phase === 'confirmation', 'protocol');
+    return (i + Number(phase === 'confirmation')) % 2 ? 'BA' : 'AB';
+  }
+  function validTime(x) { return Number.isSafeInteger(x) && x > 0 && x <= rule.limit_ms*1000; }
+  function median(xs) {
+    const s = [...xs].sort((a,b) => a-b), half = s.length / 2;
+    return (s[half-1] + s[half]) / 2; // all series here have even length
+  }
+  function summary(xs) {
+    requireThat(Array.isArray(xs) && xs.length === rule.pairs && [...xs].every(validTime), 'protocol');
+    const median_us = median(xs), distances = xs.map(x => Math.abs(x - median_us));
+    return {median_us, mad_us:median(distances), min_us:Math.min(...xs),
+      in_band:distances.filter(x => x*100 <= rule.band_pct*median_us).length};
+  }
+  const reduction = p => 100 * (p.A_us - p.B_us) / p.A_us;
+  const beats = p => 100*p.B_us < (100-rule.goal_pct)*p.A_us;
+  function assess(reference, phase, pairs) {
+    const ref = summary(reference);
+    requireThat(Array.isArray(pairs) && pairs.length === rule.pairs, 'protocol');
+    const wins = {AB:0, BA:0};
+    for (let i = 0; i < pairs.length; i++) {
+      const p = pairs[i];
+      requireThat(p && p.order === orderAt(phase,i) && validTime(p.A_us) && validTime(p.B_us), 'protocol');
+      if (beats(p)) wins[p.order]++;
+    }
+    const A = summary(pairs.map(p => p.A_us)), B = summary(pairs.map(p => p.B_us));
+    // Sort ascending by reduction. Products stay below 2^53 at the time cap.
+    // Compare unrounded integer cross-products even at the goal boundary.
+    const ranked = [...pairs].sort((x,y) => y.B_us*x.A_us - x.B_us*y.A_us);
+    const [low,high] = rule.interval_ranks.map(r => ranked[r-1]);
+    let tail = 0, choose = 1;
+    for (let i = 0; i <= rule.pairs; i++) {
+      if (i >= wins.AB + wins.BA) tail += choose;
+      choose = choose * (rule.pairs-i)/(i+1);
+    }
+    const checks = {
+      floor:[ref,A,B].every(s => s.min_us >= rule.floor_us),
+      stable:[ref,A,B].every(s => s.in_band >= rule.inliers),
+      control:100*Math.abs(A.median_us - ref.median_us) <= rule.drift_pct*ref.median_us,
+      median:100*B.median_us < (100-rule.goal_pct)*A.median_us,
+      lower:beats(low), orders:Math.min(wins.AB,wins.BA) >= rule.wins_per_order
+    };
+    return {A, B, wins, paired_median_pct:median(ranked.map(reduction)),
+      interval_pct:[reduction(low),reduction(high)], sign_tail:[tail,2**rule.pairs],
+      checks, passed:Object.values(checks).every(Boolean)};
+  }
+
+  // One fragment per digit. Three signed integer attachments carry the ten
+  // logits, the shader's own first-maximum digit and the row/draw marker.
+  const vertex = `#version 300 es
+    const vec2 corners[3] = vec2[3](vec2(-1.,-1.), vec2(3.,-1.), vec2(-1.,3.));
+    void main() { gl_Position = vec4(corners[gl_VertexID], 0., 1.); }`;
+  function fragment(arm) {
+    requireThat(arm === 'A' || arm === 'B', 'protocol');
+    const pool = arm === 'A' ? '' : `
+      int sums[7];
+      for (int s = 0; s < 7; ++s) {
+        int n = 0;
+        for (int j = 0; j < 5; ++j) n += int(texelFetch(cells, ivec2(5*s+j, row), 0).r);
+        sums[s] = n;
+      }`;
+    const dot = arm === 'A' ? `
+        for (int i = 0; i < 35; ++i) {
+          int x = int(texelFetch(cells, ivec2(i, row), 0).r);
+          z += x * texelFetch(layer, ivec2(i, c), 0).r;
+        }` : `
+        for (int s = 0; s < 7; ++s) {
+          z += sums[s] * texelFetch(layer, ivec2(5*s, c), 0).r;
+        }`;
+    return `#version 300 es
+    precision highp float;
+    precision highp int;
+    uniform highp usampler2D cells;
+    uniform highp isampler2D layer;
+    uniform int stamp;
+    layout(location=0) out ivec4 firstFour;
+    layout(location=1) out ivec4 nextFour;
+    layout(location=2) out ivec4 result;
+    void main() {
+      int row = int(gl_FragCoord.y) * ${COLS} + int(gl_FragCoord.x);
+      ${pool}
+      int scores[10];
+      int digit = 0;
+      for (int c = 0; c < 10; ++c) {
+        int z = texelFetch(layer, ivec2(35, c), 0).r;
+        ${dot}
+        scores[c] = z;
+        if (z > scores[digit]) digit = c;
+      }
+      firstFour = ivec4(scores[0], scores[1], scores[2], scores[3]);
+      nextFour = ivec4(scores[4], scores[5], scores[6], scores[7]);
+      result = ivec4(scores[8], scores[9], digit, 512*stamp+row);
+    }`;
+  }
+
+  function rendererHint(gl) {
+    // Reduce immediately. Never log, persist or return the renderer string.
+    try {
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      if (/swiftshader|llvmpipe|softpipe|lavapipe|swrast|software|basic render|\bwarp\b/i.test(
+          gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return 'likely_software';
+    } catch { /* Privacy controls can deny the hint. */ }
+    return 'unverified';
+  }
+
+  function openGL(canvas) {
+    canvas.width = canvas.height = 1;
+    const gl = canvas.getContext('webgl2', {alpha:false, antialias:false, depth:false, stencil:false});
+    requireThat(gl, 'unavailable');
+    let lost = false;
+    const onLoss = () => { lost = true; };
+    canvas.addEventListener('webglcontextlost', onLoss);
+    const release = [], programs = {}, attachments = [];
+    function check() {
+      requireThat(!lost && !gl.isContextLost(), 'lost');
+      const error = gl.getError();
+      requireThat(error !== gl.CONTEXT_LOST_WEBGL, 'lost');
+      requireThat(error === gl.NO_ERROR, 'graphics');
+    }
+    function own(value, method) {
+      requireThat(value, 'graphics');
+      release.push(() => gl[method](value));
+      return value;
+    }
+    function shader(kind, source) {
+      const obj = own(gl.createShader(kind), 'deleteShader');
+      gl.shaderSource(obj, source);
+      gl.compileShader(obj);
+      requireThat(gl.getShaderParameter(obj, gl.COMPILE_STATUS), 'shader');
+      return obj;
+    }
+    function texture(format, w, h) {
+      const tex = own(gl.createTexture(), 'deleteTexture');
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, format, w, h);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      return tex;
+    }
+    function prepare() {
+      const hint = rendererHint(gl);
+      const vs = shader(gl.VERTEX_SHADER, vertex);
+      for (const arm of ['A','B']) {
+        const program = own(gl.createProgram(), 'deleteProgram');
+        gl.attachShader(program, vs);
+        gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment(arm)));
+        gl.linkProgram(program);
+        requireThat(gl.getProgramParameter(program, gl.LINK_STATUS), 'shader');
+        gl.useProgram(program);
+        function location(name) {
+          const loc = gl.getUniformLocation(program, name);
+          requireThat(loc !== null, 'shader');
+          return loc;
+        }
+        gl.uniform1i(location('cells'), 0);
+        gl.uniform1i(location('layer'), 1);
+        programs[arm] = {program, stamp:location('stamp')};
+      }
+      gl.disable(gl.DITHER);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      const fb = own(gl.createFramebuffer(), 'deleteFramebuffer');
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      for (let i = 0; i < 3; i++) {
+        const target = gl.COLOR_ATTACHMENT0 + i;
+        const tex = texture(gl.RGBA32I, COLS, TUNE/COLS);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, target, gl.TEXTURE_2D, tex, 0);
+        attachments.push(target);
+      }
+      gl.drawBuffers(attachments);
+      requireThat(gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE, 'framebuffer');
+      gl.activeTexture(gl.TEXTURE1);
+      texture(gl.R8I, 36, 10);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 36, 10, gl.RED_INTEGER, gl.BYTE, fit());
+      gl.activeTexture(gl.TEXTURE0);
+      texture(gl.R8UI, WIDTH, TUNE);
+      check();
+      return hint;
+    }
+    function draw(arm, batch, serial, out) {
+      const height = batch.n / COLS, chosen = programs[arm];
+      gl.useProgram(chosen.program);
+      gl.uniform1i(chosen.stamp, serial);
+      gl.viewport(0, 0, COLS, height);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, WIDTH, batch.n, gl.RED_INTEGER, gl.UNSIGNED_BYTE, batch.cells);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.finish();
+      for (let i = 0; i < 3; i++) {
+        gl.readBuffer(attachments[i]);
+        gl.readPixels(0, 0, COLS, height, gl.RGBA_INTEGER, gl.INT, out, i*4*batch.n);
+      }
+    }
+    function close() {
+      try {
+        gl.useProgram(null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        for (const free of release.reverse()) free();
+        check();
+      } finally { canvas.removeEventListener('webglcontextlost', onLoss); }
+    }
+    return {prepare, draw, check, close};
+  }
+
+  // No persistent incumbent. Commit a result only after the job, a real dense
+  // recheck and successful teardown. Failures have no downloadable partial win.
+  async function run({open, now, pause, cancelled, progress}) {
+    const started = now();
+    let last = started, device, adapter = 'unchecked', batches = 0, digits = 0;
+    const buffer = new Int32Array(12*TUNE);
+    const baseline = {seed:3201, samples_us:[]};
+    const phases = {trial:null, confirmation:null};
+    function guard() {
+      const stop = cancelled();
+      requireThat(!stop, stop === 'hidden' ? 'hidden' : 'stopped');
+      const time = now();
+      requireThat(Number.isFinite(time) && time >= last, 'clock');
+      requireThat(time - started < rule.limit_ms, 'timeout');
+      last = time;
+      if (device) device.check();
+    }
+    async function yieldFor(stage, detail, done, total) {
+      guard();
+      progress({stage, detail, done, total, adapter, batches, digits,
+        elapsed_ms:Math.round(last-started), baseline, phases});
+      await pause();
+      guard();
+    }
+    async function take(arm, batch, stage, detail, done, total) {
+      await yieldFor(stage, detail, done, total);
+      const serial = batches + 1;
+      requireThat(serial <= rule.max_draws, 'protocol');
+      buffer.fill(-2147483648, 0, 12*batch.n);
+      const begin = now();
+      device.draw(arm, batch, serial, buffer);
+      const end = now();
+      const us = Math.round(1000*(end-begin));
+      requireThat(begin >= last && end >= begin && Number.isFinite(end), 'clock');
+      last = end;
+      guard();
+      requireThat(validTime(us), 'clock');
+      const correct = verify(batch, buffer, serial);
+      digits += correct;
+      batches++;
+      return {arm, us, correct};
+    }
+    async function compare(phase, batch) {
+      const warmup = {order:orderAt(phase,0)}, pairs = [];
+      const record = phases[phase] = {seed:batch.seed, warmup, pairs};
+      const total = 2 + 2*rule.pairs;
+      let done = 0;
+      for (const arm of warmup.order) {
+        warmup[arm+'_us'] = (await take(arm, batch, phase, `Warm-up · ${arm}`, done++, total)).us;
+      }
+      for (let i = 0; i < rule.pairs; i++) {
+        const p = {order:orderAt(phase,i)};
+        for (const arm of p.order) {
+          const label = `Pair ${i+1}/${rule.pairs} · ${p.order} · ${arm}`;
+          p[arm+'_us'] = (await take(arm, batch, phase, label, done++, total)).us;
+        }
+        pairs.push(p);
+      }
+      record.stats = assess(baseline.samples_us, phase, pairs);
+      return record.stats.passed;
+    }
+    let job, restore, view;
+    try {
+      await yieldFor('setup', 'Opening a private drawing surface', 0, 1);
+      device = open();
+      adapter = device.prepare() === 'likely_software' ? 'likely_software' : 'unverified';
+      guard();
+      const tune = fixture(3201);
+      baseline.warmup_us = (await take('A', tune, 'reference', 'Warm-up · A', 0, 17)).us;
+      for (let i = 0; i < rule.pairs; i++) {
+        const sample = await take('A', tune, 'reference', `Dense ${i+1}/${rule.pairs}`, i+1, 17);
+        baseline.samples_us.push(sample.us);
+      }
+      baseline.stats = summary(baseline.samples_us);
+      const qualified = await compare('trial', tune);
+      const confirmed = qualified && await compare('confirmation', fixture(3203));
+      const selected = confirmed ? 'B' : 'A';
+      const held = fixture(3202);
+      job = {seed:held.seed, digits:held.n,
+        ...await take(selected, held, 'job', `Scoring ${held.n} digits · ${selected}`, 0, 1)};
+      // Keep the actual verified readback for the local inspector, outside JSON.
+      view = {cells:held.cells, values:buffer.slice(0,12*JOB)};
+      restore = {seed:tune.seed, ...await take('A', tune, 'restore', 'Rechecking dense', 0, 2)};
+      await yieldFor('restore', 'Releasing the drawing surface', 1, 2);
+    } finally {
+      if (device) { device.close(); device = null; }
+    }
+    guard();
+    requireThat(batches === (phases.confirmation ? 87 : 53), 'protocol');
+    const report = {
+      schema:'device-lab.webgl2.v1', scope:'local_browser_only', adapter,
+      physical_gpu_evidence:false, native_cpu_evidence:false,
+      model:'meter-bipolar-35x10-v1', fixtures:'python-random-v1', tuning_digits:TUNE,
+      arms:{A:'dense', B:'pooled'}, rule, timing:'wall_us_upload_draw_finish_readback',
+      baseline, trial:phases.trial, confirmation:phases.confirmation,
+      decision:job.arm === 'B' ? 'confirmed_for_job' : 'control_for_job', job, restore,
+      quality:{batches, digits_checked:digits, logits_checked:10*digits, exact:true},
+      initial:'A', final:'A', retained:false, elapsed_ms:Math.round(last-started)
+    };
+    return {report, view};
+  }
+  return Object.freeze({rule, fit, oracle, fixture, lane, verify, orderAt, summary,
+    reduction, beats, assess, rendererHint, openGL, run, Fault});
+})();
+</script>
+<script id="meter-ui">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const put = (id, value) => { $(id).textContent = value; };
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  const themes = document.querySelectorAll('[data-theme-choice]');
+  let theme = 'system';
+  try {
+    const saved = window.localStorage.getItem('ct-theme');
+    if (['dark','light','system'].includes(saved)) theme = saved;
+  } catch { /* Theme remains usable without storage. */ }
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme === 'system' ? (dark && dark.matches ? 'dark' : 'light') : theme;
+    themes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === theme)));
+  }
+  themes.forEach(b => b.addEventListener('click', () => {
+    theme = b.dataset.themeChoice;
+    try { window.localStorage.setItem('ct-theme', theme); } catch { /* This tab only. */ }
+    applyTheme();
+  }));
+  if (dark && dark.addEventListener) dark.addEventListener('change', applyTheme);
+  applyTheme();
+
+  const {rule, lane, reduction, beats} = Meter;
+  const names = {setup:'Setup', reference:'Reference', trial:'Trial', confirmation:'Confirmation', job:'Job', restore:'Restore'};
+  const adapters = {unchecked:'Not checked', likely_software:'Likely software', unverified:'Unverified'};
+  const errors = {
+    unavailable:'WebGL2 is unavailable. No substitute benchmark was run.',
+    lost:'The WebGL context was lost. The run was discarded.',
+    shader:'The browser could not compile or link both integer programs.',
+    framebuffer:'Signed integer readback is unavailable on this surface.',
+    graphics:'A WebGL operation failed. No timings were accepted.',
+    mismatch:'A logit, digit or draw marker disagreed with the expected output.',
+    clock:'The timer produced an invalid or zero duration. These samples cannot be compared.',
+    timeout:'The 20 second budget expired. A browser call cannot be interrupted mid-draw.',
+    stopped:'Stopped at a batch boundary. No result was kept.',
+    hidden:'This tab left the foreground. The comparison was cancelled.',
+    fixture:'The synthetic input failed its self-check.',
+    protocol:'The measurements did not satisfy the run contract.',
+    failed:'The local comparison could not finish. No result was kept.'
+  };
+  let token = null, live = null, finished = null, selected = 'trial', chartKey = '';
+  const initial = new Map(['state','decision','reason','phase','counts','adapter','selection','selectionNote',
+    'score','jobNote','current','restoreNote','exportNote'].map(id => [id,$(id).textContent]));
+  function status(state, decision, detail, warn = false) {
+    $('console').dataset.tone = warn ? 'warn' : 'normal';
+    put('state',state); put('decision',decision); put('reason',detail);
+  }
+  function progress(done, total) {
+    $('progress').max = total;
+    $('progress').value = done;
+  }
+  function countText(batches, digits, ms) {
+    return `${batches} batches · ${10*digits} logits checked · ${(ms/1000).toFixed(2)} s`;
+  }
+  function svg(parent, tag, attributes, text) {
+    const node = document.createElementNS(parent.namespaceURI, tag);
+    for (const [key,value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function inspectDigit() {
+    const root = $('scope'), r = Number($('digit').value)-1, view = finished?.view;
+    const score = c => view.values[lane(128,r,c)];
+    root.replaceChildren();
+    // Five distinct cells on each of a..g, in model order.
+    const segments = [[24,7,11,0],[80,17,0,9],[80,73,0,9],[24,119,11,0],
+      [14,73,0,9],[14,17,0,9],[24,63,11,0]];
+    segments.forEach(([x,y,dx,dy], s) => {
+      for (let i = 0; i < 5; i++) {
+        svg(root,'rect',{x:x+i*dx,y:y+i*dy,width:8,height:7,rx:1.6,
+          class:view && view.cells[35*r+5*s+i] ? 'lit' : 'off'});
+      }
+    });
+    const label = (x,y,text) => svg(root,'text',{x,y,'text-anchor':'middle'},text);
+    label(51,143,'35 cells');
+    label(228,143,'Class logits');
+    for (const [y,value] of [[14,'+35'],[66,'0'],[118,'−35']]) {
+      svg(root,'line',{x1:135,x2:329,y1:y,y2:y,stroke:y === 66 ? '#97bbd7' : '#345273'});
+      label(115,y+3,value);
+    }
+    for (let d = 0; d < 10; d++) {
+      const x = 144+19.5*d;
+      label(x,131,d);
+      if (!view) continue;
+      const height = 52*score(d)/35;
+      const bar = svg(root,'rect',{x:x-6,y:66-Math.max(0,height),width:12,height:Math.abs(height),
+        rx:2,class:d === score(10) ? 'peak' : 'lit'});
+      svg(bar,'title',{},`Class ${d}: ${score(d)}`);
+    }
+    put('decoded', view ? `${r+1}/128 → ${score(10)}` : 'Waiting');
+    put('sampleNote', view ? `Digit ${score(10)} · top logit ${score(score(10))} · all scores exact. Slide to inspect.` :
+      '35 photosites → 10 logits. Inspect a digit after the job.');
+    root.setAttribute('aria-label', view ? `Digit ${score(10)}. Scores for classes 0 through 9: ${Array.from({length:10},(_,d) => score(d)).join(', ')}` :
+      'Empty seven-segment cell map and class score axis');
+  }
+  $('digit').addEventListener('input', inspectDigit);
+
+  const pct = value => value.toFixed(2)+'%';
+  function plot(pairs, stats) {
+    const root = $('plot'), w = Math.max(238, Math.floor(root.getBoundingClientRect().width));
+    root.setAttribute('viewBox', `0 0 ${w} 228`);
+    root.replaceChildren();
+    const points = pairs.map(reduction);
+    const minimum = Math.min(-5,...points), maximum = Math.max(22,...points);
+    const rough = (maximum-minimum)/5, unit = 10**Math.floor(Math.log10(rough));
+    const step = [1,2,5,10].map(x => x*unit).find(x => x >= rough);
+    const lo = step*Math.floor(minimum/step), hi = step*Math.ceil(maximum/step);
+    const left = lo <= -10000 ? 66 : 44, right = w-9, top = 24, bottom = 186;
+    const x = i => left+(right-left)*(i+.5)/rule.pairs;
+    const y = value => bottom-(bottom-top)*(value-lo)/(hi-lo);
+    const line = (value, cls) => svg(root,'line',{x1:left,x2:right,y1:y(value),y2:y(value),class:cls});
+    const label = (x,y,value,anchor='middle') => svg(root,'text',{x,y,'text-anchor':anchor},value);
+    label(0,12,'Wall time reduction (%)','start');
+    if (stats) {
+      const [a,b] = stats.interval_pct;
+      svg(root,'rect',{x:left,y:y(b),width:right-left,height:y(a)-y(b),class:'band'});
+    }
+    for (let value = lo; value <= hi; value += step) {
+      line(value, value === 0 ? 'zero':'axis');
+      const tick = value <= -100000 ? value.toExponential(1) : value;
+      label(left-6,y(value)+4,tick,'end');
+    }
+    line(rule.goal_pct,'goal');
+    if (stats) line(stats.paired_median_pct,'center');
+    for (let i = 0; i < rule.pairs; i++) {
+      if (w >= 340 || !i || (i+1)%4 === 0) label(x(i),203,i+1);
+    }
+    label((left+right)/2,223,'Pair number');
+    if (!pairs.length) label((left+right)/2,109,'No pairs yet');
+    pairs.forEach((p,i) => {
+      const cy = y(points[i]), cx = x(i);
+      const mark = p.order === 'AB' ? svg(root,'circle',{cx,cy,r:4.2,class:'ab'}) :
+        svg(root,'rect',{x:cx-4,y:cy-4,width:8,height:8,class:'ba'});
+      svg(mark,'title',{},`Pair ${i+1} · ${p.order} · A ${p.A_us} µs · B ${p.B_us} µs · ${pct(points[i])}`);
+    });
+    root.setAttribute('aria-label',`${names[selected]} · ${pairs.length} matched pairs. Wall time reduction in percent. Exact samples in raw timings.`);
+  }
+
+  function row(id, data) {
+    const tr = document.createElement('tr');
+    data.forEach((value,i) => {
+      const cell = document.createElement(i ? 'td':'th');
+      if (!i) cell.scope = 'row';
+      cell.textContent = value;
+      tr.append(cell);
+    });
+    $(id).append(tr);
+  }
+  function gates(stats, reference) {
+    const rows = [reference,stats?.A,stats?.B];
+    const series = ['Ref','A','B'];
+    $('series').replaceChildren();
+    rows.forEach((s,i) => row('series',[series[i], s?.median_us ?? '—',s?.mad_us ?? '—',s ? `${s.in_band}/16` : '—']));
+    const minimum = stats ? Math.min(...rows.map(s => s.min_us)) : null;
+    const checks = {
+      floor:`Each sample ≥ 1,000 µs${stats ? ` · shortest ${minimum} µs` : ''}`,
+      stable:'At least 14/16 in band for each series',
+      control:'A median within ±20% of reference',
+      median:'B median more than 15% below A',
+      lower:'Lower interval endpoint above 15%',
+      orders:'At least 7/8 above goal in each order' + (stats ? ` · AB ${stats.wins.AB}/8, BA ${stats.wins.BA}/8` : '')
+    };
+    $('checks').replaceChildren();
+    for (const [key,label] of Object.entries(checks)) {
+      const li = document.createElement('li'), result = document.createElement('strong');
+      const ok = stats?.checks[key];
+      result.className = stats ? (ok ? 'ok':'miss') : '';
+      result.textContent = stats ? (ok ? 'PASS':'MISS') : '—';
+      li.append(label,result);
+      $('checks').append(li);
+    }
+    put('tail', stats ? `One-sided sign tail ${stats.sign_tail.join('/')}. Ties count against B. Serial noise and selection limit interpretation.` :
+      'All gates must pass twice. An uncertain result sends the job to A.');
+  }
+  function render(force = false) {
+    const phases = finished?.report ?? live?.phases;
+    const ref = finished?.report.baseline ?? live?.baseline;
+    const record = phases?.[selected], pairs = record?.pairs ?? [], stats = record?.stats;
+    const key = [selected,ref?.samples_us.length,!!record,pairs.length,!!stats,!!finished,!!phases?.confirmation].join('/');
+    if (!force && key === chartKey) return;
+    chartKey = key;
+    $('confirmation').disabled = !phases?.confirmation;
+    for (const name of ['trial','confirmation']) $(name).setAttribute('aria-pressed',String(name === selected));
+    const title = names[selected];
+    const gateState = !record ? 'not started' : !stats ? 'collecting pairs' : !finished ? 'awaiting job and restore' :
+      !stats.passed ? 'did not qualify' : selected === 'trial' ? 'qualified for confirmation' : 'confirmed for job';
+    put('gateTitle',`${title} · ${gateState}`);
+    put('median',stats ? pct(stats.paired_median_pct) : '—');
+    put('interval',stats ? `Median paired reduction · rank interval ${stats.interval_pct.map(pct).join(' to ')}` :
+      `Median paired reduction · ${pairs.length}/16 pairs`);
+    plot(pairs,stats);
+    gates(stats,ref?.stats);
+    put('pairCount',pairs.length);
+    put('rawTitle',`${title} · A dense / B pooled · µs per batch`);
+    $('rows').replaceChildren();
+    pairs.forEach((p,i) => row('rows',[i+1,p.order,p.A_us,p.B_us,reduction(p).toFixed(2),beats(p) ? 'yes':'no']));
+    const warm = record?.warmup;
+    put('baseline',ref?.stats ? `Reference A (µs): ${ref.samples_us.join(', ')}. Warm-up A ${ref.warmup_us} µs.` +
+      (warm?.A_us && warm?.B_us ? ` ${title} warm-up ${warm.order}: A ${warm.A_us}, B ${warm.B_us} µs.` : '') :
+      'Reference and warm-up timings appear here.');
+  }
+  for (const name of ['trial','confirmation']) $(name).addEventListener('click', () => { selected = name; render(true); });
+  window.addEventListener('resize', () => render(true));
+
+  function rejection(stats, reference) {
+    const missed = [];
+    if (!stats.checks.floor) missed.push('a sample was below 1,000 µs');
+    if (!stats.checks.stable) {
+      for (const [name,s] of [['reference',reference],['A',stats.A],['B',stats.B]]) {
+        if (s.in_band < rule.inliers) missed.push(`${name} had ${s.in_band}/16 in band and needed 14`);
+      }
+    }
+    if (!stats.checks.control) missed.push('A drifted over 20%');
+    if (!stats.checks.median) missed.push('the medians missed the goal');
+    if (!stats.checks.lower) missed.push('the interval did not clear 15%');
+    if (!stats.checks.orders) missed.push(`goal hits were AB ${stats.wins.AB}/8 and BA ${stats.wins.BA}/8`);
+    return missed.slice(0,2).join(' and ') + (missed.length > 2 ? '. See all missed checks below.' : '.');
+  }
+  function reset() {
+    live = finished = null;
+    selected = 'trial';
+    for (const [id,text] of initial) put(id,text);
+    $('console').dataset.tone = 'normal';
+    $('digit').value = 1;
+    $('digit').disabled = $('download').disabled = $('reset').disabled = $('stop').disabled = true;
+    $('start').disabled = false;
+    progress(0,1);
+    inspectDigit(); render(true);
+  }
+  function update(event) {
+    if (event.stage === 'confirmation' && live?.stage !== event.stage) selected = 'confirmation';
+    live = event;
+    put('phase',`${names[event.stage]} · ${event.detail}`);
+    put('counts',countText(event.batches,event.digits,event.elapsed_ms));
+    put('adapter',adapters[event.adapter]);
+    progress(event.done,event.total);
+    render();
+  }
+  function complete(result) {
+    finished = result;
+    live = null;
+    const r = result.report, pooled = r.job.arm === 'B';
+    selected = r.confirmation ? 'confirmation' : 'trial';
+    status('Complete · dense restored',pooled ? 'Pooled verified for one job' : 'Dense handled the job',
+      pooled ? 'Both comparisons cleared every gate. The held-out job matched exactly. No faster setting was kept.' :
+        `${names[selected]} rejected B because ${rejection(r[selected].stats,r.baseline.stats)}`, !pooled);
+    put('phase','Done · every logit and digit matched');
+    put('counts',countText(r.quality.batches,r.quality.digits_checked,r.elapsed_ms));
+    progress(1,1);
+    put('adapter',adapters[r.adapter]);
+    put('selection',pooled ? 'B · Pooled' : 'A · Dense');
+    put('selectionNote',pooled ? 'Confirmed once' : 'Control · no verified gain');
+    put('score',`${r.job.correct}/${r.job.digits} correct`);
+    put('jobNote',`${r.job.us} µs · 1,280 logits exact`);
+    put('current','A · Dense');
+    put('restoreNote',`${r.restore.correct} digits rechecked · released`);
+    $('digit').disabled = false;
+    inspectDigit(); render(true);
+    $('download').disabled = false;
+  }
+  function discard(error) {
+    const code = error instanceof Meter.Fault && Object.hasOwn(errors,error.message) ? error.message : 'failed';
+    const previous = live;
+    reset();
+    status('No decision · no gain',code === 'stopped' ? 'Comparison stopped' : 'Run incomplete',errors[code],true);
+    put('phase','Discarded · no export');
+    put('counts',`${previous?.batches ?? 0} batches previously checked`);
+    put('adapter',code === 'unavailable' ? 'Unavailable' : previous?.adapter !== 'unchecked' && previous ? adapters[previous.adapter] : 'Not reported');
+    put('restoreNote','No selection retained');
+  }
+  async function start() {
+    if (token) return;
+    reset();
+    const current = token = {cancel:''};
+    $('start').disabled = true;
+    $('stop').disabled = false;
+    status('Running · local only','Checking every batch','A timing counts only after the shader returns all ten scores and the right digit for every input.');
+    put('current','Testing'); put('restoreNote','Temporary programs only');
+    try {
+      const result = await Meter.run({
+        open:() => Meter.openGL(document.createElement('canvas')),
+        now:() => performance.now(), pause:() => new Promise(resolve => setTimeout(resolve,12)),
+        cancelled:() => current.cancel || (document.hidden ? 'hidden' : ''), progress:update
+      });
+      complete(result);
+    } catch (error) { discard(error); }
+    finally {
+      token = null;
+      $('stop').disabled = true;
+      $('start').disabled = $('reset').disabled = false;
+    }
+  }
+  function cancel(code) {
+    if (!token || token.cancel) return;
+    token.cancel = code;
+    $('stop').disabled = true;
+    put('phase','Stopping at the next boundary…');
+  }
+  $('start').addEventListener('click',start);
+  $('stop').addEventListener('click',() => cancel('stopped'));
+  document.addEventListener('visibilitychange',() => { if (document.hidden) cancel('hidden'); });
+  window.addEventListener('pagehide',() => cancel('hidden'));
+  $('reset').addEventListener('click',() => { if (!token) reset(); });
+  $('download').addEventListener('click',() => {
+    if (token || !finished) return;
+    let url;
+    try {
+      const file = new Blob([JSON.stringify(finished.report)],{type:'application/json'});
+      if (file.size > 16384) throw new Error();
+      url = URL.createObjectURL(file);
+      const a = document.createElement('a');
+      a.download = 'meter-webgl2-v1.json'; a.href = url;
+      document.body.append(a);
+      try { a.click(); } finally { a.remove(); }
+    } catch { put('exportNote','The browser could not prepare the local download.'); }
+    finally { if (url) setTimeout(() => URL.revokeObjectURL(url),1000); }
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

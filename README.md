@@ -106,6 +106,10 @@ A [guarded inference run](CASE_STUDY.md) saw a much faster trial, rejected it as
 
 [![Inference results chart: paired reductions, rank intervals, goal and retention outcome](reports/results.svg)](reports/field-report.md)
 
+### Offline browser companion
+
+Open the [meter inference lab](accelerator/index.html) locally and press **Start comparison** to measure two WebGL2 integer shaders. The browser checks every score and digit, chooses a kernel for one synthetic job and returns to dense. [Guide and JSON review rules](accelerator/README.md). This is separate from the six-tool OpenClaw loop. WebGL2 can run in software, and these measurements are not physical GPU or native CPU evidence.
+
 ## Install
 
 There are no packages to install. Use a reviewed checkout of this repository in a disposable environment.
@@ -115,7 +119,7 @@ There are no packages to install. Use a reviewed checkout of this repository in 
 - Linux, running as a non-root user
 - `/usr/bin/python3` 3.11+ with SQLite 3.33+, zlib and threads
 - A local filesystem that supports SQLite locks, fsync and directory `flock`
-- Node 24.24.0 for the plugin test
+- Node 24.24.0 for the plugin and browser companion tests
 
 **Native workflow**, in addition
 
