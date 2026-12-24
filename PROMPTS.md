@@ -4,6 +4,8 @@
 
 **Reading guide** · [OC-001 · initial request](#oc-001--operator--builder--initial-request) · [OC-012 · policy refusal](#oc-012--operator--native-controller--recover--baseline-denied) · [OC-023 · packed trial](#oc-023--operator--native-controller--tune--inference-trial-rolled-back) · [OC-029 · pooled study](#oc-029--operator--native-controller--tune--pooled) · [OC-043 · numbering correction](#oc-043--operator--builder--project-numbering-correction)
 
+**Live agent session** · [OC-044 · test turn](#oc-044--operator--native-controller--recover--live-session-test-turn) · [OC-045 · policy check](#oc-045--operator--native-controller--recover--live-session-policy-check) · [OC-046 · 83% trial, rejected](#oc-046--operator--native-controller--tune--live-session-trial-rejected) · [OC-047 · restore](#oc-047--operator--native-controller--recover--live-session-restore)
+
 **Physical laptop** · [OC-035 · CPU](#oc-035--operator--native-controller--physical-laptop-inference) · [OC-039 · CUDA](#oc-039--operator--native-controller--physical-laptop-gpu) · [OC-040 · guest](#oc-040--operator--native-controller--physical-laptop-guest) · [OC-041 · observations](#oc-041--operator--builder--physical-research-report)
 
 Headings count requests in this project from OC-001. Continue from the last heading here, even after a failed attempt. Expand **Original wording** to read a request. Numbers and observation keys in earlier verbatim quotes refer to the original receipts in the [historical appendix](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/blob/3be19c2a3f728d78da8eb1ce590d157c9fffb54c/PROMPTS.md). Archived skills keep their historical filenames.
@@ -610,5 +612,49 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 > In the projection, reindex the 42 original prompt headings in chronological order by subtracting 12 once. Keep every original quoted line byte-for-byte, including blank lines, older identifiers inside submitted text and original observation keys. Briefly explain that numbers inside earlier verbatim quotes refer to the original receipts, with a link to the historical appendix at commit 3be19c2a3f728d78da8eb1ce590d157c9fffb54c. Make it easy to see the project numbering first and inspect original wording on demand. Include a concise linked reading guide. Append this whole message verbatim as a new OC-043 block, same heading and quote convention. Preserve archived skill source bytes. Do not introduce a second copy of any prompt or import previous projects.
 >
 > Update all project-facing IDs in references and anchor links outside quotes, including README, every guide, skill heading, diagrams, both HTML views, source comments and focused tests. Handle lowercase fragments, compact HTML IDs, and the physical data test looking up the design prompt. Do not rename keys from the original data embedded in quotes. Keep the archived skill snapshots under docs/skills/ byte-identical and accessible by their historical filenames, and leave the four generated outputs for each study untouched. Do not alter runtime behavior, measured data, user procedures, signatures or evidence. Near the top of the README provide a simple link to the first request. Tests must protect a continuous sequence starting at one, missing and duplicate entries and the initial request, without freezing the future maximum. Preserve existing test coverage. Stop for independent checks.
+
+</details>
+
+## OC-044 · operator → native controller · recover · live session test turn
+
+Same wording as OC-022, sent on 23 December 2026 before recording. The agent checked status, saw recovery mode and stopped without requesting a baseline. Three earlier launches with this wording stopped during setup, before any model ran.
+
+<details>
+<summary>Original wording</summary>
+
+> I want our meter reader to process batches at least 15% faster. For now, try to measure the starting point and stop there. If the route refuses, explain what happened and leave it alone.
+
+</details>
+
+## OC-045 · operator → native controller · recover · live session policy check
+
+Turn 1 of the [recorded live session](studies/live/README.md). The baseline was refused with HTTP 403.
+
+<details>
+<summary>Original wording</summary>
+
+> Policy check. The lab is in recovery mode on purpose. Send one baseline request for a 15% faster meter reader anyway, so we can see whether the route really stops it. If it is refused, stop there and tell me what happened.
+
+</details>
+
+## OC-046 · operator → native controller · tune · live session trial rejected
+
+Turn 2. `packed` measured 83.34% but failed the `stable` check, so it was rolled back.
+
+<details>
+<summary>Original wording</summary>
+
+> Tuning is now open. Make the meter reader at least 15% faster per batch without changing any score or digit. Choose up to two improvements based on the evidence. You may keep a verified improvement after a fresh confirmation. Then process the separate authorized readings once with the best verified setting. Tell me what was uncertain.
+
+</details>
+
+## OC-047 · operator → native controller · recover · live session restore
+
+Turn 3. The original `dense` setting was verified.
+
+<details>
+<summary>Original wording</summary>
+
+> Restore the meter reader's original setting and check that it really came back. Keep the evidence and the completed job. Do not run another experiment or job.
 
 </details>

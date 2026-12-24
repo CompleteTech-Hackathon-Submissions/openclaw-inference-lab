@@ -1,5 +1,6 @@
 """Project IDs come from request headings, never from the quoted receipts."""
 
+import json
 from pathlib import Path
 import re
 import unittest
@@ -27,6 +28,13 @@ class PromptNumbering(unittest.TestCase):
         self.assertTrue(quoted[-1].endswith('what you would do next if the checks pass.'))
         self.assertIn('(PROMPTS.md#oc-001--operator--builder--initial-request)',
                       (ROOT / 'README.md').read_text(encoding='utf-8'))
+
+    def test_live_session_requests_are_recorded(self):
+        session = json.loads((ROOT / 'studies/live/live-session.json').read_text(encoding='utf-8'))
+        requests = [m['text'] for turn in session['turns'] for m in turn['messages'] if m.get('role') == 'user']
+        self.assertEqual(len(requests), 3)
+        for request in requests:
+            self.assertIn(f'\n> {request}\n', LEDGER)
 
     def test_physical_requests(self):
         for number, run in [('035', 'inference'), ('039', 'GPU'), ('040', 'guest')]:
