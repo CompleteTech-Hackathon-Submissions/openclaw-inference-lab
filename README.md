@@ -5,7 +5,7 @@
 <!-- showcase:banner:end -->
 
 <!-- showcase:nav:start -->
-**CompleteTech-Hackathon-Submissions** · [All repositories](https://github.com/CompleteTech-Hackathon-Submissions) · [Docs](docs/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · Internal
+**CompleteTech-Hackathon-Submissions** · [All repositories](https://github.com/CompleteTech-Hackathon-Submissions) · [Docs](docs/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 <!-- showcase:nav:end -->
 
 <div align="center">
@@ -244,6 +244,10 @@ Across OC-012 to OC-015 there were 20 calls: one denied, and 19 bound receipts m
 - **How the native session was wired:** the model-enabled controller ran outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
 - **Recovery mode** allows status and restore. It can change state by undoing or reconciling work, so it is not read-only.
 - **Records:** [reproducibility evidence](REPRODUCIBILITY.md), [native protocol](NATIVE.md), [boundary design](BOUNDARY.md), [plan](PLAN.md) and [numbered prompts](PROMPTS.md).
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 CompleteTech LLC. OpenClaw, NVIDIA OpenShell, AsyncSSH and the other tools it works with are separate projects under their own licenses.
 
 <!-- showcase:credit:start -->
 <!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
