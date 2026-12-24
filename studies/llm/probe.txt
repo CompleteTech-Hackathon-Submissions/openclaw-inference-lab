@@ -1,0 +1,20 @@
+idle {'temp_c': 39, 'mem_mib': 2, 'power_w': 12.77, 'clock_mhz': 2010}
+plain                 refactor  wall=5.74s n=283 tok/s=50.6 draft=None/None out=ae974b44f4828e7a stop=eos {'temp_c': 49, 'mem_mib': 4656, 'power_w': 60.13, 'clock_mhz': 1725}
+plain                 summary   wall=4.04s n=180 tok/s=49.8 draft=None/None out=e5d9601ab874244d stop=limit {'temp_c': 50, 'mem_mib': 4660, 'power_w': 59.92, 'clock_mhz': 2085}
+plain                 refactor  wall=5.77s n=283 tok/s=50.4 draft=None/None out=ae974b44f4828e7a stop=eos {'temp_c': 52, 'mem_mib': 4660, 'power_w': 60.03, 'clock_mhz': 1725}
+plain                 summary   wall=4.06s n=180 tok/s=49.7 draft=None/None out=e5d9601ab874244d stop=limit {'temp_c': 53, 'mem_mib': 4666, 'power_w': 59.97, 'clock_mhz': 1995}
+draft n8              refactor  wall=2.57s n=283 tok/s=117.5 draft=264/249 out=ae974b44f4828e7a stop=eos {'temp_c': 54, 'mem_mib': 5714, 'power_w': 59.87, 'clock_mhz': 1905}
+draft n8              summary   wall=3.98s n=180 tok/s=51.4 draft=370/131 out=ffa7fa9d545fd71a stop=limit {'temp_c': 54, 'mem_mib': 5720, 'power_w': 59.91, 'clock_mhz': 1770}
+draft n8              refactor  wall=2.59s n=283 tok/s=117.7 draft=264/249 out=ae974b44f4828e7a stop=eos {'temp_c': 55, 'mem_mib': 5720, 'power_w': 59.87, 'clock_mhz': 1935}
+draft n8              summary   wall=4.01s n=180 tok/s=51.3 draft=370/131 out=ffa7fa9d545fd71a stop=limit {'temp_c': 57, 'mem_mib': 5736, 'power_w': 59.74, 'clock_mhz': 1725}
+('speculative.n_max', 0)refactor  wall=2.59s n=283 tok/s=117.4 draft=264/249 out=ae974b44f4828e7a stop=eos {'temp_c': 56, 'mem_mib': 5736, 'power_w': 59.81, 'clock_mhz': 1860}
+('speculative.n_max', 0)summary   wall=4.00s n=180 tok/s=51.3 draft=370/131 out=ffa7fa9d545fd71a stop=limit {'temp_c': 55, 'mem_mib': 5736, 'power_w': 60.07, 'clock_mhz': 1620}
+('speculative.types', 'none')refactor  wall=2.57s n=283 tok/s=118.1 draft=264/249 out=ae974b44f4828e7a stop=eos {'temp_c': 56, 'mem_mib': 5736, 'power_w': 60.07, 'clock_mhz': 1920}
+('speculative.types', 'none')summary   wall=3.99s n=180 tok/s=51.6 draft=370/131 out=ffa7fa9d545fd71a stop=limit {'temp_c': 58, 'mem_mib': 5736, 'power_w': 60.15, 'clock_mhz': 1785}
+('speculative.n_max', 4)refactor  wall=2.57s n=283 tok/s=118.4 draft=264/249 out=ae974b44f4828e7a stop=eos {'temp_c': 58, 'mem_mib': 5736, 'power_w': 59.93, 'clock_mhz': 1860}
+('speculative.n_max', 4)summary   wall=3.99s n=180 tok/s=51.6 draft=370/131 out=ffa7fa9d545fd71a stop=limit {'temp_c': 59, 'mem_mib': 5736, 'power_w': 60.25, 'clock_mhz': 1620}
+ngram-mod             refactor  wall=2.06s n=283 tok/s=148.6 draft=256/197 out=ae974b44f4828e7a stop=eos {'temp_c': 59, 'mem_mib': 4658, 'power_w': 58.89, 'clock_mhz': 1920}
+ngram-mod             summary   wall=4.11s n=180 tok/s=48.9 draft=None/None out=e5d9601ab874244d stop=limit {'temp_c': 59, 'mem_mib': 4662, 'power_w': 59.07, 'clock_mhz': 1890}
+ngram-mod             refactor  wall=0.53s n=283 tok/s=815.7 draft=320/275 out=ae974b44f4828e7a stop=eos {'temp_c': 60, 'mem_mib': 4662, 'power_w': 58.42, 'clock_mhz': 1830}
+ngram-mod             summary   wall=2.28s n=171 tok/s=93.3 draft=128/85 out=b7e93167ffad557d stop=eos {'temp_c': 60, 'mem_mib': 4670, 'power_w': 60.14, 'clock_mhz': 1710}
+after {'temp_c': 56, 'mem_mib': 2, 'power_w': 54.8, 'clock_mhz': 2550}

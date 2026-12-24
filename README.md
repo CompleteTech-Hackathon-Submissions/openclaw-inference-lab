@@ -86,7 +86,7 @@ This enforces **one route**. It uses the OpenShell supervisor directly. It is no
 
 ## Results
 
-The inference job is small and synthetic: a tiny classifier that reads digits from generated meter images. These are kernel timings for that job, not claims about large models, whole machines or agent speed.
+The agent's inference job is small and synthetic: a tiny classifier that reads digits from generated meter images. Those rows are kernel timings for that job. The last row is a separate, scripted study of a **real language model**. None of them are claims about whole machines or agent speed.
 
 | Study | Change | Median paired reduction | Verdict |
 |---|---|---:|---|
@@ -95,6 +95,7 @@ The inference job is small and synthetic: a tiny classifier that reads digits fr
 | [Disposable CPU target 2](studies/pooled/field-report.md) | `pooled` | 44.69% | **Confirmed**, used, restored |
 | [Physical laptop CPU](studies/physical/field-report.md) | `packed` | 84.44% | **Confirmed**, used, restored |
 | [Physical laptop GPU](studies/physical/lab.html) | `packed` | −0.64% | **Rejected**, no gain |
+| [Qwen2.5 7B on a laptop GPU](studies/llm/README.md), scripted | `ngram-mod` | 21.56% | **Confirmed**, same output |
 
 Each study has its own control, so the rows can't be compared or added up. The same idea was rejected on one target and confirmed on another, which is why the lab measures each time.
 

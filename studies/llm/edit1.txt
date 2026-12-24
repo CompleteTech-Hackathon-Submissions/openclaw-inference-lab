@@ -1,0 +1,18 @@
+@contextmanager
+def placement(pin, mask):
+    if not pin:
+        yield
+        return
+    require(mask and len(mask) > 1 and envelope.affinity() == mask, 'affinity unavailable')
+    target = {min(mask)}
+    try:
+        try:
+            os.sched_setaffinity(0, target)  # Linux: calling thread only.
+        except (AttributeError, OSError, NotImplementedError) as exc:
+            raise Refused('affinity unavailable') from exc
+        require(envelope.affinity() == target, 'affinity readback failed')
+        yield
+    finally:
+        if envelope.affinity() != mask:
+            os.sched_setaffinity(0, mask)
+        require(envelope.affinity() == mask, 'affinity restoration failed')

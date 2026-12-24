@@ -1,0 +1,29 @@
+def usage():
+    try:
+        r = envelope.resource
+        return r.getrusage(r.RUSAGE_SELF)
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
+def sample(name, batch, mask):
+    kernel, pin = model.PROFILES[name]
+    before = usage()
+    cpu = time.process_time_ns()
+    start = time.perf_counter_ns()
+    with placement(pin, mask):
+        result = model.infer(kernel, batch.rows)
+    elapsed = time.perf_counter_ns() - start
+    cpu = time.process_time_ns() - cpu
+    after = usage()
+    output = model.verify(batch, result)
+    costs = None
+    if before is not None and after is not None:
+        costs = dict(peak_rss_kib=after.ru_maxrss, minor_faults=after.ru_minflt - before.ru_minflt,
+                     major_faults=after.ru_majflt - before.ru_majflt,
+                     voluntary_switches=after.ru_nvcsw - before.ru_nvcsw,
+                     involuntary_switches=after.ru_nivcsw - before.ru_nivcsw)
+    return dict(wall_ns=elapsed, cpu_ns=cpu, costs=costs, output_sha256=output,
+                placement='restored' if pin else 'unchanged'), result[1]
+
+

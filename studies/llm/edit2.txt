@@ -1,0 +1,9 @@
+def validate_sample(raw, name, batch='tune'):
+    fields(raw, 'wall_ns', 'cpu_ns', 'costs', 'output_sha256', 'placement')
+    require(integer(raw['wall_ns'], 1, LIMIT_NS) and integer(raw['cpu_ns'], 1, LIMIT_NS)
+            and raw['placement'] == ('restored' if model.PROFILES[name][1] else 'unchanged')
+            and raw['output_sha256'] == OUTPUT[batch], 'invalid measurement or output')
+    if raw['costs'] is not None:
+        fields(raw['costs'], 'peak_rss_kib', 'minor_faults', 'major_faults',
+               'voluntary_switches', 'involuntary_switches')
+        require(all(integer(x, 0, 2**63 - 1) for x in raw['costs'].values()), 'invalid usage')
