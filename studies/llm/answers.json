@@ -1,0 +1,24 @@
+{
+ "text": [
+  "```python\n@contextmanager\ndef placement(pin, allowed_cpus):\n    if not pin:\n        yield\n        return\n    require(allowed_cpus and len(allowed_cpus) > 1 and envelope.affinity() == allowed_cpus, 'affinity unavailable')\n    target = {min(allowed_cpus)}\n    try:\n        try:\n            os.sched_setaffinity(0, target)  # Linux: calling thread only.\n        except (AttributeError, OSError, NotImplementedError) as exc:\n            raise Refused('affinity unavailable') from exc\n        require(envelope.affinity() == target, 'affinity readback failed')\n        yield\n    finally:\n        if envelope.affinity() != allowed_cpus:\n            os.sched_setaffinity(0, allowed_cpus)\n        require(envelope.affinity() == allowed_cpus, 'affinity restoration failed')\n```",
+  "```python\ndef validate_sample(reading, name, batch='tune'):\n    fields(reading, 'wall_ns', 'cpu_ns', 'costs', 'output_sha256', 'placement')\n    require(integer(reading['wall_ns'], 1, LIMIT_NS) and integer(reading['cpu_ns'], 1, LIMIT_NS)\n            and reading['placement'] == ('restored' if model.PROFILES[name][1] else 'unchanged')\n            and reading['output_sha256'] == OUTPUT[batch], 'invalid measurement or output')\n    if reading['costs'] is not None:\n        fields(reading['costs'], 'peak_rss_kib', 'minor_faults', 'major_faults',\n               'voluntary_switches', 'involuntary_switches')\n        require(all(integer(x, 0, 2**63 - 1) for x in reading['costs'].values()), 'invalid usage')\n```"
+ ],
+ "args": [
+  "/opt/completetech/bin/llama-server",
+  "-m",
+  "/opt/completetech/models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18977",
+  "-ngl",
+  "all",
+  "-c",
+  "4096",
+  "-np",
+  "1",
+  "--offline",
+  "-fit",
+  "off"
+ ]
+}

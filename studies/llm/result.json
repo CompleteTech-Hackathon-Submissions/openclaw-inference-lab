@@ -1,0 +1,121 @@
+{
+ "plan": {
+  "goal_pct": 15,
+  "pairs": 16,
+  "seed": "inspiron-llm-20261223",
+  "incumbent": "normal",
+  "choice": "ngram-mod",
+  "edits": [
+   [
+    "edit1.txt",
+    "mask",
+    "allowed_cpus",
+    420
+   ],
+   [
+    "edit2.txt",
+    "raw",
+    "reading",
+    420
+   ]
+  ],
+  "quality": "exact same tokens as the first normal run",
+  "fresh_server_per_sample": true,
+  "confirm": "only if the trial qualifies; reverse order",
+  "max_temp_c": 85,
+  "deadline_s": 790
+ },
+ "idle": {
+  "temp_c": 43,
+  "mem_mib": 2,
+  "power_w": 2.47,
+  "clock_mhz": 210
+ },
+ "baseline": {
+  "median_ns": 7896493084.5,
+  "mad_ns": 15053580.0,
+  "correct_per_batch": 320,
+  "cpu_median_ns": 7860000000.0,
+  "stable": true
+ },
+ "trial": {
+  "A": {
+   "median_ns": 7888104954.5,
+   "mad_ns": 5701643.0,
+   "correct_per_batch": 320,
+   "cpu_median_ns": 7850000000.0,
+   "stable": true
+  },
+  "B": {
+   "median_ns": 6183557178.5,
+   "mad_ns": 4837885.5,
+   "correct_per_batch": 320,
+   "cpu_median_ns": 6109999999.5,
+   "stable": true
+  },
+  "reference_median_ns": 7896493084.5,
+  "wins": {
+   "AB": 8,
+   "BA": 8
+  },
+  "paired_median_bp": 2161,
+  "interval_bp": [
+   2150,
+   2178
+  ],
+  "sign_tail": [
+   1,
+   65536
+  ],
+  "checks": {
+   "stable": true,
+   "drift": true,
+   "median_goal": true,
+   "lower_bound": true,
+   "both_orders": true,
+   "cpu_budget": true
+  },
+  "passed": true,
+  "verdict": "qualified"
+ },
+ "confirm": {
+  "A": {
+   "median_ns": 7888059626.5,
+   "mad_ns": 5634460.0,
+   "correct_per_batch": 320,
+   "cpu_median_ns": 7850000000.0,
+   "stable": true
+  },
+  "B": {
+   "median_ns": 6186767226.5,
+   "mad_ns": 5473733.0,
+   "correct_per_batch": 320,
+   "cpu_median_ns": 6119999999.0,
+   "stable": true
+  },
+  "reference_median_ns": 7896493084.5,
+  "wins": {
+   "AB": 8,
+   "BA": 8
+  },
+  "paired_median_bp": 2156,
+  "interval_bp": [
+   2146,
+   2165
+  ],
+  "sign_tail": [
+   1,
+   65536
+  ],
+  "checks": {
+   "stable": true,
+   "drift": true,
+   "median_goal": true,
+   "lower_bound": true,
+   "both_orders": true,
+   "cpu_budget": true
+  },
+  "passed": true,
+  "verdict": "qualified"
+ }
+}
