@@ -1,6 +1,6 @@
 <!-- showcase:banner:start -->
 <p align="center">
-  <img src="docs/images/banner.png" alt="openclaw-inference-lab by CompleteTech LLC" width="100%">
+  <img src="docs/images/banner.png" alt="OpenClaw Inference Lab: My AI agent found an 83% speedup. The lab said no. A stern lobster in a lab coat stamps a sheet while a small orange lobster cheers." width="100%">
 </p>
 <!-- showcase:banner:end -->
 
@@ -32,7 +32,26 @@ In a [recorded live session](studies/live/README.md), OpenClaw tried a faster in
 
 OpenClaw Inference Lab lets an AI agent tune real work without having to trust the agent's word for it.
 
+## Meet the cast
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/story/cast-openclaw.jpg" alt="OpenClaw, a small orange lobster in a blue scarf, holding up a gold star" width="100%"></td>
+<td width="33%"><img src="docs/images/story/cast-openshell.jpg" alt="NVIDIA OpenShell, a blue shell-shaped gate" width="100%"></td>
+<td width="33%"><img src="docs/images/story/cast-lab-worker.jpg" alt="The lab worker, a tall red lobster in a lab coat, checking a stopwatch" width="100%"></td>
+</tr>
+<tr>
+<td valign="top"><b>Has the ideas.</b> The agent reads the evidence and picks what to try next.</td>
+<td valign="top"><b>Guards the door.</b> The policy decides which requests get through.</td>
+<td valign="top"><b>Holds the stopwatch.</b> The target measures the work and decides what counts.</td>
+</tr>
+</table>
+
+The agent never grades its own homework.
+
 ## What it does
+
+<img src="docs/images/story/steps.jpg" alt="Five steps: measure the current setting, try one change and undo it, confirm with fresh measurements, use it on a separate job, restore the original and verify" width="100%">
 
 You give OpenClaw a plain goal, such as "make this at least 15% faster". It is for anyone who wants an agent to tune a machine but does not want to find out later that the win was noise, or that it can't be undone.
 
@@ -73,6 +92,13 @@ It cannot approve its own result. The target measures the work and applies the g
 
 ## Where OpenShell fits
 
+<table>
+<tr>
+<td width="50%"><img src="docs/images/story/blocked.jpg" alt="The gate is shut and stamped 403. OpenShell blocked the request, and the lab worker never noticed it" width="100%"></td>
+<td width="50%"><img src="docs/images/story/allowed.jpg" alt="The gate is open. OpenShell allowed the request" width="100%"></td>
+</tr>
+</table>
+
 In the guarded setup, every tool request goes through an NVIDIA OpenShell network policy, then a TLS broker and a pinned SSH command.
 
 | Policy mode | Allowed | Blocked |
@@ -85,6 +111,19 @@ In [OC-022](PROMPTS.md#oc-022--operator--native-controller--recover--baseline-de
 This enforces **one route**. It uses the OpenShell supervisor directly. It is not OpenClaw's managed OpenShell sandbox backend or a machine-wide firewall. [Design and trust limits](BOUNDARY.md).
 
 ## Results
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/story/rejected.jpg" alt="83 percent, rejected. It won 16 of 16 pairs but the timing was not stable" width="100%"></td>
+<td width="50%"><img src="docs/images/story/confirmed.jpg" alt="84.44 percent, confirmed. Measured again, used and restored" width="100%"></td>
+</tr>
+<tr>
+<td valign="top">The <a href="studies/live/README.md">live agent session</a>. A big win with shaky timing gets thrown out.</td>
+<td valign="top">A separate <a href="studies/physical/field-report.md">laptop CPU study</a>. This one held up when measured again.</td>
+</tr>
+</table>
+
+<img src="docs/images/story/results-board.jpg" alt="Six studies. Rejected: live agent session 83.34%, CPU target 1 82.15%, laptop GPU -0.64%. Confirmed: CPU target 2 44.69%, laptop CPU 84.44%, Qwen2.5 7B 21.56%. The table below has the same numbers." width="100%">
 
 The agent's inference job is small and synthetic: a tiny classifier that reads digits from generated meter images. Those rows are kernel timings for that job. The last row is a separate, scripted study of a **real language model**. None of them are claims about whole machines or agent speed.
 
@@ -185,7 +224,7 @@ These are two separate comparisons of a timed compression workload, not one comb
 | OpenShell | Enforced which requests could use the route |
 | SSH target | Checked grants, measured work and decided whether a change qualified |
 
-![Decision path: OpenShell refuses a report baseline in recover mode. In tune mode a three-worker trial rolls back, then a fresh comparison keeps three workers. Restore returns to the original one worker.](docs/images/decision-path.svg)
+![Decision path: OpenShell refuses a report baseline in recover mode. In tune mode a three-worker trial rolls back, then a fresh comparison keeps three workers. Restore returns to the original one worker.](docs/images/story/decision-path.jpg)
 
 <details>
 <summary>Editable Mermaid source for the sequence</summary>
@@ -247,9 +286,11 @@ Across OC-012 to OC-015 there were 20 calls: one denied, and 19 bound receipts m
 - **Recovery mode** allows status and restore. It can change state by undoing or reconciling work, so it is not read-only.
 - **Records:** [reproducibility evidence](REPRODUCIBILITY.md), [native protocol](NATIVE.md), [boundary design](BOUNDARY.md), [plan](PLAN.md) and [numbered prompts](PROMPTS.md).
 
+<img src="docs/images/story/finale.jpg" alt="OpenClaw Inference Lab. Keep only what you can prove." width="100%">
+
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 CompleteTech LLC. OpenClaw, NVIDIA OpenShell, AsyncSSH and the other tools it works with are separate projects under their own licenses.
+[MIT](LICENSE). Copyright (c) 2026 CompleteTech LLC. OpenClaw, NVIDIA OpenShell, AsyncSSH and the other tools it works with are separate projects under their own licenses. The OpenClaw and NVIDIA OpenShell logos belong to their owners, and their use here implies no endorsement. The characters and scenes are illustrations made with OpenAI image generation. The numbers on them come from the linked studies.
 
 <!-- showcase:credit:start -->
 <!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->

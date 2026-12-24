@@ -1,9 +1,9 @@
 {
  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
- "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
+ "fingerprint": "d19ceef2c349f886a087c51d87f861b7391232a8eb86e103ab15595a9dace666",
  "inputs": {
   "description": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original.",
-  "icon_sha256": "85d47ff861f7cba6a376cc489a24746cc44690f7c814a7ca48181523648468bf",
+  "icon_sha256": "5db54c9314f5ab22a34c3b528bb0e5b2437f3380573b4ef19357076e1f59f822",
   "language": "Python",
   "license": "MIT",
   "override_sha256": null,
@@ -20,7 +20,7 @@
    "sqlite"
   ],
   "type": "plugin",
-  "visibility": "private"
+  "visibility": "public"
  },
  "outputs": {
   "README.md": {
@@ -35,58 +35,11 @@
    },
    "tagline_sha256": "248a030510fc0a4fd8a7fb9edca458b64f9c7d4658cca7c69769d6cc50633b33"
   },
-  "banner.png": {
-   "bytes": 97222,
-   "chips": [
-    {
-     "box": [
-      520,
-      241.5,
-      169.0,
-      38
-     ],
-     "kind": "key",
-     "source": "cli",
-     "text": "Six native tools"
-    },
-    {
-     "box": [
-      701.0,
-      241.5,
-      180.8,
-      38
-     ],
-     "kind": "attr",
-     "source": "cli",
-     "text": "OpenShell + SSH"
-    },
-    {
-     "box": [
-      893.8,
-      241.5,
-      172.0,
-      38
-     ],
-     "kind": "attr",
-     "source": "cli",
-     "text": "Verified restore"
-    }
-   ],
-   "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
-   "icon_source": "repo",
-   "px": [
-    2560,
-    720
-   ],
-   "repository_id": 1508087950,
-   "scale": 2,
-   "sha256": "1ee608318ba455edee18bb67f415fd91d3c5b37d81a0562e66fd9201cb216c83"
-  },
   "card.svg": {
-   "bytes": 24947,
-   "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
+   "bytes": 26911,
+   "fingerprint": "d19ceef2c349f886a087c51d87f861b7391232a8eb86e103ab15595a9dace666",
    "repository_id": 1508087950,
-   "sha256": "d6972fc305349d7912e1f2c5d68d1de3e9a5026ab8c2e74a18c256add055595c"
+   "sha256": "a7602137fd9140697d7a1f10b2f953e1f7af3d7d0e4f69cad8ecb5c1fafdd107"
   }
  },
  "schema": 1,
