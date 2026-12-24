@@ -10,7 +10,7 @@ Read the [full scope and trust limits](BOUNDARY.md#scope-and-trust).
 
 ## Report a security concern
 
-Tell the maintainers privately through a trusted channel you already have with them. Do not put security details in an issue or pull request. If you have no such channel, keep the details private until you have one.
+Use **Report a vulnerability** on this repository's Security tab if it is available, or a private channel you already have with the maintainers. Do not put security details in an issue or pull request. If you have no such channel, keep the details private until you have one.
 
 Include the project revision, the route used, what you expected and what happened. Use a minimal synthetic reproduction. Leave out secrets, addresses, hardware identifiers, private inputs and raw logs.
 

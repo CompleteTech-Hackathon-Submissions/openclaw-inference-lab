@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>Physical laptop lab · OpenClaw Device Lab</title>
+<title>Physical laptop lab · OpenClaw Inference Lab</title>
 <script>
 (function(){
   "use strict";
@@ -146,7 +146,7 @@ nav,.controls,.skip{display:none!important}
 <a class="skip" href="#main">Skip to the results</a>
 <header><div class="wrap">
 <div class="bar">
-<p class="brand"><strong>OpenClaw Device Lab</strong> <span>by CompleteTech LLC</span></p>
+<p class="brand"><strong>OpenClaw Inference Lab</strong> <span>by CompleteTech LLC</span></p>
 <div class="controls" role="group" aria-label="Theme">
 <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
 <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
@@ -187,9 +187,9 @@ nav,.controls,.skip{display:none!important}
 <figure class="seq">
 <svg viewBox="0 0 320 466" role="img" aria-labelledby="seq-t seq-d">
 <title id="seq-t">Actual request path and verified receipt</title>
-<desc id="seq-d">A native OpenClaw agent on Lighthouse uses the six-tool skill. Requests pass an enforced NVIDIA OpenShell network proxy, then the operator TLS broker and dedicated fixed-command OpenSSH transport, to an isolated non-root worker on the Inspiron. A verified receipt returns. Denied requests stop at the proxy.</desc>
+<desc id="seq-d">A native OpenClaw agent on the controller uses the six-tool skill. Requests pass an enforced NVIDIA OpenShell network proxy, then the operator TLS broker and dedicated fixed-command OpenSSH transport, to an isolated non-root worker on the Inspiron. A verified receipt returns. Denied requests stop at the proxy.</desc>
 <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0L10 5L0 10Z"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="backhead" d="M0 0L10 5L0 10Z"/></marker></defs>
-<rect class="node" x="10" y="8" width="264" height="54" rx="8"/><text class="title" x="142" y="31" text-anchor="middle">1 · Native OpenClaw agent</text><text x="142" y="51" text-anchor="middle">on Lighthouse</text>
+<rect class="node" x="10" y="8" width="264" height="54" rx="8"/><text class="title" x="142" y="31" text-anchor="middle">1 · Native OpenClaw agent</text><text x="142" y="51" text-anchor="middle">on the controller</text>
 <path class="wire" d="M142 62V90" marker-end="url(#h)"/>
 <rect class="node" x="10" y="92" width="264" height="74" rx="8"/><text class="title" x="142" y="115" text-anchor="middle">2 · Six-tool skill</text><text x="142" y="136" text-anchor="middle">status · baseline · trial</text><text x="142" y="155" text-anchor="middle">keep · restore · job</text>
 <path class="wire" d="M142 166V194" marker-end="url(#h)"/>
@@ -224,7 +224,7 @@ nav,.controls,.skip{display:none!important}
 <p>Full turn 86.830291 s, including 9.506513244 s in SSH.</p>
 <details><summary>SSH time for each of the eight calls</summary><div class="tablewrap" tabindex="0" role="region" aria-label="OC-035 SSH times"><table><thead><tr><th scope="col">call</th><th scope="col">SSH ms</th></tr></thead><tbody>
 <tr><td>1 status</td><td>1083.114</td></tr><tr><td>2 baseline</td><td>806.96</td></tr><tr><td>3 trial</td><td>916.533</td></tr><tr><td>4 keep</td><td>979.184</td></tr><tr><td>5 status</td><td>937.995</td></tr><tr><td>6 job</td><td>949.116</td></tr><tr><td>7 restore</td><td>1149.095</td></tr><tr><td>8 status</td><td>2684.516</td></tr></tbody></table></div></details>
-<p class="note">Source: signed controller <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/b1e09d3"><code>b1e09d3</code></a> with the unchanged signed target CPU subset <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/f3dafe2"><code>f3dafe2</code></a>. <a href="../../PROMPTS.md#oc-035--operator--native-controller--physical-laptop-inference">Exact request</a>.</p>
+<p class="note">Source: signed controller <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/b1e09d3"><code>b1e09d3</code></a> with the unchanged signed target CPU subset <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/f3dafe2"><code>f3dafe2</code></a>. <a href="../../PROMPTS.md#oc-035--operator--native-controller--physical-laptop-inference">Exact request</a>.</p>
 
 <div class="box" id="projection">
 <h3>What if the faster profile had stayed?</h3>
@@ -259,7 +259,7 @@ nav,.controls,.skip{display:none!important}
 <p class="note"><a href="../../PROMPTS.md#oc-040--operator--native-controller--physical-laptop-guest">Exact request</a> · <a href="../../SYSTEMS.md">SYSTEMS.md</a> · <a href="../../guest/README.md">Guest guide</a></p>
 
 <div class="box"><h3>OC-039 and OC-040 checks</h3><ul>
-<li>Signed release <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/a6015ee3a251857764087b3562856d1a864b2333"><code>a6015ee3a251857764087b3562856d1a864b2333</code></a>, <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51298239132">CI run 51298239132</a> passed.</li>
+<li>Signed commit <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/a6015ee3a251857764087b3562856d1a864b2333"><code>a6015ee3a251857764087b3562856d1a864b2333</code></a>, <a href="https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51298239132">CI run 51298239132</a> passed.</li>
 <li>In an independent preflight for each, the recovery policy let one status reach SSH and blocked a valid <code>PUT /v1/trial</code> with 403 before SSH. The operator switched policy, not the agent.</li>
 <li>Both reopened receipts matched the original trial replies byte for byte. No controller changes were retained.</li></ul></div>
 </section>
@@ -316,7 +316,7 @@ nav,.controls,.skip{display:none!important}
 <ul>
 <li><strong>The operator is trusted.</strong> The physical SSH transport was supplied outside this checkout, with the grants, policy switching and isolation. This page cannot verify them.</li>
 <li><strong>The endpoint pins are trusted.</strong> The TLS broker and the dedicated fixed-command OpenSSH route are assumed to reach the intended Inspiron and run only the signed worker.</li>
-<li><strong>Enforcement covers one route.</strong> OpenShell constrains requests sent through its proxy. It does not restrict other processes or other network paths on Lighthouse or the laptop.</li>
+<li><strong>Enforcement covers one route.</strong> OpenShell constrains requests sent through its proxy. It does not restrict other processes or other network paths on the controller or the laptop.</li>
 <li><strong>The worker is non-root and isolated as the operator set it up.</strong> Receipts detect mismatches, not a malicious writer with the same user rights.</li>
 <li><strong>Numbers are sanitized operator observations.</strong> Opening this page reruns and probes nothing.</li>
 </ul>
@@ -349,7 +349,7 @@ nav,.controls,.skip{display:none!important}
 </div>
 </section>
 </main>
-<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab · Private</p><p>Innovation at Every Integration</p><p>Offline page. No upload, automatic run, remote asset or device probe. Source links open only if you choose them.</p></div></footer>
+<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Inference Lab</p><p>Innovation at Every Integration</p><p>Offline page. No upload, automatic run, remote asset or device probe. Source links open only if you choose them.</p></div></footer>
 <script type="application/json" id="lab-data">
 {"goal":15,"projection":{"saving_ns":2511420,"turn_ns":86830291000,"max":100000},"sets":[
 {"id":"cpu-trial","group":"native","title":"OC-035 CPU trial, dense vs packed","b":"packed","unit":"ns","first":"AB","y":[0,100],"pairs":[[3002095,457451],[3492934,482954],[3057749,466842],[2974272,466418],[2962840,456568],[2995809,456041],[2963270,453861],[2980275,455678],[2968747,469621],[3018807,464798],[2935942,463292],[2974513,462292],[2953098,470430],[2983103,466337],[2960951,464265],[3011363,465450]]},

@@ -13,8 +13,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, encode, store
-from device_lab.inference import __main__ as cli, envelope, lab, ledger, measure, model
+from inference_lab import Refused, encode, store
+from inference_lab.inference import __main__ as cli, envelope, lab, ledger, measure, model
 
 
 class Transitions(unittest.TestCase):
@@ -225,7 +225,7 @@ class LocalCLI(unittest.TestCase):
             root = str(Path(tmp).resolve())
 
             def command(*args, stdin=None):
-                result = subprocess.run([sys.executable, '-B', '-m', 'device_lab.inference', *args],
+                result = subprocess.run([sys.executable, '-B', '-m', 'inference_lab.inference', *args],
                                         input=stdin, capture_output=True, timeout=45)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertNotIn(root.encode(), result.stdout)

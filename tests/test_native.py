@@ -12,8 +12,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, compression, measure
-from device_lab.native import dispatch
+from inference_lab import Refused, compression, measure
+from inference_lab.native import dispatch
 from tools.prepare_offline import prepare
 
 
@@ -25,7 +25,7 @@ class GrantedLab(unittest.TestCase):
         self.inputs, self.work = root / "inputs", root / "work"
         for folder in (self.inputs, self.work):
             folder.mkdir(mode=0o700)
-        env = patch.dict(os.environ, DEVICE_LAB_GRANTS=str(self.inputs), DEVICE_LAB_WORK=str(self.work))
+        env = patch.dict(os.environ, INFERENCE_LAB_GRANTS=str(self.inputs), INFERENCE_LAB_WORK=str(self.work))
         env.start()
         self.addCleanup(env.stop)
         prepare()

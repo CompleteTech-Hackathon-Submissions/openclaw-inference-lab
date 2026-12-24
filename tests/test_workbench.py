@@ -8,9 +8,9 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from device_lab import Refused, encode
-from device_lab.inference import envelope, ledger, measure, model, policy
-from device_lab.workbench import __main__ as cli, page, study
+from inference_lab import Refused, encode
+from inference_lab.inference import envelope, ledger, measure, model, policy
+from inference_lab.workbench import __main__ as cli, page, study
 
 RUN = 'feedfacecafebeef'
 SEED = 32

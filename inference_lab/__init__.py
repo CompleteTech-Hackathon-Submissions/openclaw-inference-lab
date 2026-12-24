@@ -1,4 +1,4 @@
-"""OpenClaw Device Lab · CompleteTech LLC · local report workload, format 1."""
+"""OpenClaw Inference Lab · CompleteTech LLC · local report workload, format 1."""
 
 import hashlib
 import json

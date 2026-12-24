@@ -2,8 +2,8 @@
 
 import unittest
 
-from device_lab import Refused
-from device_lab.measure import SAMPLES, evaluate, stable
+from inference_lab import Refused
+from inference_lab.measure import SAMPLES, evaluate, stable
 
 
 class DecisionTests(unittest.TestCase):

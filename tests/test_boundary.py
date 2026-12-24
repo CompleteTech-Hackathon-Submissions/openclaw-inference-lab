@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
-from device_lab import Refused
-from device_lab.boundary import HOST, METHODS, check_route, policy
-from device_lab.native import FIELDS
+from inference_lab import Refused
+from inference_lab.boundary import HOST, METHODS, check_route, policy
+from inference_lab.native import FIELDS
 from lab_boundary.origin import Broker
 from lab_boundary.supervisor import Supervisor
 

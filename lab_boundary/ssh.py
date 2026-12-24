@@ -5,8 +5,8 @@ import hashlib
 import sys
 import asyncssh
 
-from device_lab import encode, grants, require
-from device_lab.boundary import COMMAND, LOOPBACK
+from inference_lab import encode, grants, require
+from inference_lab.boundary import COMMAND, LOOPBACK
 from . import SOURCE
 
 

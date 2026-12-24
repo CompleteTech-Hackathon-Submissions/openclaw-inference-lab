@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import ssl
 
-from device_lab import encode, grants, require
-from device_lab.boundary import HOST, LOOPBACK, check_route
+from inference_lab import encode, grants, require
+from inference_lab.boundary import HOST, LOOPBACK, check_route
 
 
 def supervisor_peer(pid, remote, local):

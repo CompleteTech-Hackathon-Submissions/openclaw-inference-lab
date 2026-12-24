@@ -5,7 +5,7 @@ import sys
 
 sys.path.append(str(Path(__file__).resolve().parent))
 
-from device_lab.native import main
+from inference_lab.native import main
 
 if __name__ == "__main__":
     sys.exit(main())

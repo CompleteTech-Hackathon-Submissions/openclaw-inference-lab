@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, encode
-from device_lab.inference import envelope, measure, model, policy
+from inference_lab import Refused, encode
+from inference_lab.inference import envelope, measure, model, policy
 
 
 class Classifier(unittest.TestCase):

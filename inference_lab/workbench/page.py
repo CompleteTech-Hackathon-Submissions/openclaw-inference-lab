@@ -300,7 +300,7 @@ def render(view, csv_text):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{policy}">
 <meta name="referrer" content="no-referrer">
-<title>Inference field report · OpenClaw Device Lab</title>
+<title>Inference field report · OpenClaw Inference Lab</title>
 <link rel="icon" href="data:,">
 <style>{css}</style>
 <script>{script}</script>
@@ -308,9 +308,9 @@ def render(view, csv_text):
 <body>
 <a class="skip" href="#main">Skip to report</a>
 <header><div class="wrap">
-<div class="bar"><p class="brand"><strong>OpenClaw Device Lab</strong> <span>by CompleteTech LLC</span></p><div class="theme">{themes}</div></div>
+<div class="bar"><p class="brand"><strong>OpenClaw Inference Lab</strong> <span>by CompleteTech LLC</span></p><div class="theme">{themes}</div></div>
 <h1>Guarded CPU inference</h1>
-<p class="lede">Private field report on a seven-segment meter classifier with synthetic inputs and exact-output checks.</p>
+<p class="lede">Field report on a seven-segment meter classifier with synthetic inputs and exact-output checks.</p>
 <nav aria-label="Sections"><a href="#main">Summary</a><a href="#decision">Threshold</a><a href="#pairs">Pairs</a><a href="#quality">Quality</a><a href="#envelope">Machine</a><a href="#restore">Restoration</a><a href="#method">Method</a><a href="#raw">Raw data</a></nav>
 </div></header>
 <main id="main" class="wrap">
@@ -331,7 +331,7 @@ def render(view, csv_text):
 <h3>The stopwatch excludes</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in study.EXCLUDED)}</ul></section>
 <section id="raw"><h2>7 · Raw data</h2><p><a download="matched-pairs.csv" href="{download}">Download matched pairs (CSV)</a></p>{raw_table(view)}</section>
 </main>
-<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Device Lab</p><p class="motto">Innovation at Every Integration</p><p>Generated offline from a replayed journal. Private readings, run handles, proofs and paths are not included.</p></div></footer>
+<footer><div class="wrap"><p><strong>CompleteTech LLC</strong> · OpenClaw Inference Lab</p><p class="motto">Innovation at Every Integration</p><p>Generated offline from a replayed journal. Private readings, run handles, proofs and paths are not included.</p></div></footer>
 </body>
 </html>
 '''
@@ -353,7 +353,7 @@ def results_svg(view):
             y += 30
         return y
 
-    out.append(text(48, 56, 'OPENCLAW DEVICE LAB · GUARDED CPU INFERENCE', 'k'))
+    out.append(text(48, 56, 'OPENCLAW INFERENCE LAB · GUARDED CPU INFERENCE', 'k'))
     out.append(text(48, 108, title, 'h'))
     y = paragraph(148, detail, 'n')
 

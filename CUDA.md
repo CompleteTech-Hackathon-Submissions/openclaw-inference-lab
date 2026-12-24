@@ -3,7 +3,7 @@
 The standalone CLI below is operator-only. For a separate signed, guarded trial use [systems setup](SYSTEMS.md) and `cuda_compare` through the existing status and trial tools, not both routes. No toolkit, extra packages, downloads or persistent selection. From a trusted checkout, these checks need no GPU. Inspection describes the plan, **not** hardware availability. The tests use synthetic timings and Python driver replies, not PTX execution.
 
 ```sh
-python3 -B -m device_lab.cuda --inspect
+python3 -B -m inference_lab.cuda --inspect
 python3 -B -m unittest discover -s tests -p 'test_cuda*.py' -v
 ```
 
@@ -12,10 +12,10 @@ python3 -B -m unittest discover -s tests -p 'test_cuda*.py' -v
 Use a fresh non-root x86-64 Linux sandbox with private process and disconnected network namespaces, loopback only, procfs, read-only release and trusted read-only system libraries. Check GPU access, other users, temperature and disk space **outside** the child. Keep telemetry and a hard watchdog outside it too. The command below assumes that isolation already exists. From the release root, substitute the trusted absolute Python 3.11+ path if different.
 
 ```sh
-timeout -k 2s 30s env -i CUDA_CACHE_DISABLE=1 /usr/bin/python3 -EsSB -m device_lab.cuda --run-private-disconnected
+timeout -k 2s 30s env -i CUDA_CACHE_DISABLE=1 /usr/bin/python3 -EsSB -m inference_lab.cuda --run-private-disconnected
 ```
 
-No arguments or `device_lab.cuda.run()` means inspection without loading CUDA. Only `run(private_disconnected=True)` in the same isolated conditions opts in from Python. The fixed loader checks `/run/opengl-driver/lib/libcuda.so.1` and [standard system locations](device_lab/cuda/admission.py). Require driver API ≥11080, exactly one visible device, CC 8.0, 8.6 or 8.9, passing launch limits and ≥768 MiB free after the 1,146,960-byte workspace. No CPU fallback. The internal 20 s checks cannot interrupt a blocked driver call.
+No arguments or `inference_lab.cuda.run()` means inspection without loading CUDA. Only `run(private_disconnected=True)` in the same isolated conditions opts in from Python. The fixed loader checks `/run/opengl-driver/lib/libcuda.so.1` and [standard system locations](inference_lab/cuda/admission.py). Require driver API ≥11080, exactly one visible device, CC 8.0, 8.6 or 8.9, passing launch limits and ≥768 MiB free after the 1,146,960-byte workspace. No CPU fallback. The internal 20 s checks cannot interrupt a blocked driver call.
 
 ## Read the single JSON result
 

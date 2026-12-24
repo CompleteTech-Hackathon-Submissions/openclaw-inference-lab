@@ -10,8 +10,8 @@ import unittest
 from unittest.mock import patch
 
 import boundary_bridge
-from device_lab import Refused, cuda, digest, encode, grants, guest, native, systems_cuda
-from device_lab.boundary import check_route
+from inference_lab import Refused, cuda, digest, encode, grants, guest, native, systems_cuda
+from inference_lab.boundary import check_route
 
 
 def cuda_result(miss=None):
@@ -40,8 +40,8 @@ class Systems(unittest.TestCase):
         self.lab = self.work / 'systems'
         for path in (self.inputs, self.work, self.lab):
             path.mkdir(mode=0o700)
-        self.enterContext(patch.dict(os.environ, DEVICE_LAB_GRANTS=str(self.inputs),
-                                     DEVICE_LAB_WORK=str(self.work)))
+        self.enterContext(patch.dict(os.environ, INFERENCE_LAB_GRANTS=str(self.inputs),
+                                     INFERENCE_LAB_WORK=str(self.work)))
         self.start = self.enterContext(patch.object(subprocess, 'Popen'))
         self.start.return_value.__enter__.return_value.poll.return_value = 0
         self.file = self.inputs / 'systems.json'
@@ -91,7 +91,7 @@ class Systems(unittest.TestCase):
         check_route('PUT', '/v1/trial', trial)
         with self.assertRaises(Refused):
             check_route('POST', '/v1/status', trial)
-        with (patch.dict(os.environ, DEVICE_LAB_BOUNDARY=str(route)),
+        with (patch.dict(os.environ, INFERENCE_LAB_BOUNDARY=str(route)),
               patch.object(boundary_bridge, 'tunnel') as tunnel,
               patch.object(boundary_bridge.secrets, 'token_hex', return_value='c'*32)):
             conn = tunnel.return_value
@@ -112,7 +112,7 @@ class Systems(unittest.TestCase):
         with patch.object(systems_cuda, '_output', return_value=cuda_result()):
             self.trial()  # discard the reply
         args, kw = self.start.call_args
-        self.assertEqual(args[0], [sys.executable, '-EsSB', '-m', 'device_lab.cuda', '--run-private-disconnected'])
+        self.assertEqual(args[0], [sys.executable, '-EsSB', '-m', 'inference_lab.cuda', '--run-private-disconnected'])
         self.assertEqual(kw['env'], {'CUDA_CACHE_DISABLE': '1'})
         self.assertEqual(kw['cwd'], Path(__file__).resolve().parents[1])
         with self.assertRaises(Refused):

@@ -55,7 +55,7 @@ def write_new(folder, files):
 
 
 def run(argv, stdin):
-    parser = Parser(prog='python3 -m device_lab.workbench', allow_abbrev=False,
+    parser = Parser(prog='python3 -m inference_lab.workbench', allow_abbrev=False,
                     description='Render a replayed inference inspection report, offline.')
     parser.add_argument('--out', required=True, help='existing, empty, owned, mode 0700 folder')
     require(sum(a.partition('=')[0] == '--out' for a in argv) <= 1, 'duplicate flag')

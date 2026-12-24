@@ -9,8 +9,8 @@ import socket
 import tempfile
 
 from boundary_bridge import tunnel
-from device_lab import encode, require
-from device_lab.boundary import LOOPBACK, policy
+from inference_lab import encode, require
+from inference_lab.boundary import LOOPBACK, policy
 
 DEPS = Path('/opt/deps/openshell')
 BIN = DEPS / 'openshell-supervisor'

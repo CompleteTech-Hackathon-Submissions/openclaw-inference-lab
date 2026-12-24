@@ -5,7 +5,7 @@ import csv
 import hashlib
 import json
 
-from device_lab import require
+from inference_lab import require
 from .checks import Tools, negative_controls
 
 

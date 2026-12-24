@@ -1,8 +1,8 @@
 # OC-033 · disposable Linux guests
 
-Optional backend. No keep action. The operator runs the [controller](../device_lab/guest.py) in an isolated, offline, non-root, single-threaded Linux process. Never run [init.c](init.c)'s binary on the controller, even as a test. The only intended execution is as PID 1 inside the VM.
+Optional backend. No keep action. The operator runs the [controller](../inference_lab/guest.py) in an isolated, offline, non-root, single-threaded Linux process. Never run [init.c](init.c)'s binary on the controller, even as a test. The only intended execution is as PID 1 inside the VM.
 
-**Guarded `guest_compare` instead of the standalone exercise:** follow [systems setup](../SYSTEMS.md). Use a new private `DEVICE_LAB_WORK/systems/guest` (0700) as `LAB` instead of `mktemp -d`. Prepare and verify one control `baseline` only. Stop there. The guarded trial consumes the candidate and fresh inverse. Systems status only reads evidence; unlike the CLI status below, it never probes QEMU or reconciles. Leave any recovery to the operator.
+**Guarded `guest_compare` instead of the standalone exercise:** follow [systems setup](../SYSTEMS.md). Use a new private `INFERENCE_LAB_WORK/systems/guest` (0700) as `LAB` instead of `mktemp -d`. Prepare and verify one control `baseline` only. Stop there. The guarded trial consumes the candidate and fresh inverse. Systems status only reads evidence; unlike the CLI status below, it never probes QEMU or reconciles. Leave any recovery to the operator.
 
 ## Offline checks
 
@@ -25,7 +25,7 @@ From the checkout, set `CONTROL` and `CANDIDATE` to absolute paths for the two a
 
 ```sh
 SRC=$PWD
-CTL=$SRC/device_lab/guest.py
+CTL=$SRC/inference_lab/guest.py
 LAB=$(mktemp -d)
 cd "${LAB:?}" || exit 1
 mkdir -m 700 grant state

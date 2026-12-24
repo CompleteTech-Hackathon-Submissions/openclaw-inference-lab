@@ -28,8 +28,8 @@ def directory(path):
 
 def roots():
     require(os.getuid() != 0 and os.geteuid() == os.getuid(), "non-root identity required")
-    grants = directory(Path(os.environ.get("DEVICE_LAB_GRANTS", "")))
-    work = directory(Path(os.environ.get("DEVICE_LAB_WORK", "")))
+    grants = directory(Path(os.environ.get("INFERENCE_LAB_GRANTS", "")))
+    work = directory(Path(os.environ.get("INFERENCE_LAB_WORK", "")))
     require(not grants.is_relative_to(work) and not work.is_relative_to(grants),
             "grant and work directories must be disjoint")
     return grants, work

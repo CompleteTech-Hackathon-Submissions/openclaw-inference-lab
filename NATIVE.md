@@ -1,4 +1,4 @@
-# Device Lab · native verification protocol
+# Inference Lab · native verification protocol
 
 Target: OpenClaw **2026.12.17**, Node **24.24.0**, Linux non-root, `/usr/bin/python3` **3.11+** with SQLite 3.33+, zlib and threads. No dependencies to install. [OC-009 local evidence](REPRODUCIBILITY.md#earlier-m2-local-release) records the recheck after OC-003. For the separately accepted guarded session, see [OC-012–OC-015](REPRODUCIBILITY.md#native-operator-session) and the [verifier topology](BOUNDARY.md#verified-controller-path). The setup here is for local operation.
 
@@ -6,7 +6,7 @@ The opt-in [guarded systems comparison](SYSTEMS.md) uses only status and trial. 
 
 ## 1. Run the offline checks
 
-Use an isolated disposable non-root account, reviewed checkout as current directory, private scratch, local locking filesystem and no egress. Start local tests with `DEVICE_LAB_BOUNDARY` unset. The tests must have permission to fork and signal their own children. At least two available CPUs help exercise the parallel branch but do not guarantee a win. Use 3–4 for successive challengers. Do not change affinity or host settings to manufacture results.
+Use an isolated disposable non-root account, reviewed checkout as current directory, private scratch, local locking filesystem and no egress. Start local tests with `INFERENCE_LAB_BOUNDARY` unset. The tests must have permission to fork and signal their own children. At least two available CPUs help exercise the parallel branch but do not guarantee a win. Use 3–4 for successive challengers. Do not change affinity or host settings to manufacture results.
 
 ```sh
 node --version
@@ -27,38 +27,38 @@ umask 077
 export LAB_SOURCE="$(pwd -P)"
 LAB_TEST=$(mktemp -d) || LAB_TEST=
 export LAB_TEST
-export DEVICE_LAB_GRANTS="${LAB_TEST:?stop}/grants"
-export DEVICE_LAB_WORK="$LAB_TEST/work"
-mkdir -m 700 "$DEVICE_LAB_GRANTS" "$DEVICE_LAB_WORK" "$LAB_TEST/agent"
+export INFERENCE_LAB_GRANTS="${LAB_TEST:?stop}/grants"
+export INFERENCE_LAB_WORK="$LAB_TEST/work"
+mkdir -m 700 "$INFERENCE_LAB_GRANTS" "$INFERENCE_LAB_WORK" "$LAB_TEST/agent"
 /usr/bin/python3 -I -B -S tools/prepare_offline.py
-cp skills/device-lab/SKILL.md "$LAB_TEST/agent/AGENTS.md"
+cp skills/inference-lab/SKILL.md "$LAB_TEST/agent/AGENTS.md"
 ```
 
 The generator refuses nonempty roots. It creates deterministic **2 MiB** `sample.bin`, distinct **1.5 MiB** `job.bin`, a 48,000-row `report.csv`, three operator grants (`cpu.json`, `report.json`, `inference.json`) and empty `work/{cpu,report,inference,out}`. Running it approves the fixed synthetic exercise described below, not a real workload. Random grant IDs and six-hour expiry are intentional. Input files are mode 0400; directories are 0700, owned by the non-root runtime UID. The bootstrap copy makes the decision procedure available without granting a generic read tool. Do not copy grants into the agent workspace.
 
-For the native test, the verifier should expose reviewed source, bootstrap and grants **read-only** and only the dedicated work volume writable to the lab. Use the same absolute paths inside the sandbox or substitute the corresponding in-sandbox paths in environment/config. The operator owns the mounts and isolated runtime's own state directory. No symlinks or hard-linked inputs. Bind `DEVICE_LAB_GRANTS` and `DEVICE_LAB_WORK` in the **process loading the plugin**, not in a chat message. No shell expansion is performed by the plugin. No secrets or other environment variables are forwarded to the fixed child interpreter.
+For the native test, the verifier should expose reviewed source, bootstrap and grants **read-only** and only the dedicated work volume writable to the lab. Use the same absolute paths inside the sandbox or substitute the corresponding in-sandbox paths in environment/config. The operator owns the mounts and isolated runtime's own state directory. No symlinks or hard-linked inputs. Bind `INFERENCE_LAB_GRANTS` and `INFERENCE_LAB_WORK` in the **process loading the plugin**, not in a chat message. No shell expansion is performed by the plugin. No secrets or other environment variables are forwarded to the fixed child interpreter.
 
 ## 3. Native discovery and fresh turn
 
-In a **new isolated verifier profile**, use this minimal config fragment. Replace `SOURCE` and `AGENT` with the absolute reviewed checkout (`$LAB_SOURCE`) and the bootstrap directory (`$LAB_TEST/agent`). Keep an existing offline inference harness separate; if it requires an explicitly allowed provider plugin, preserve only that trusted provider alongside `device-lab`. Do not overwrite existing operator configuration. Do not enable generic file, shell, network, messaging, automation or delegation tools. The test needs an actual model turn, not merely plugin registration.
+In a **new isolated verifier profile**, use this minimal config fragment. Replace `SOURCE` and `AGENT` with the absolute reviewed checkout (`$LAB_SOURCE`) and the bootstrap directory (`$LAB_TEST/agent`). Keep an existing offline inference harness separate; if it requires an explicitly allowed provider plugin, preserve only that trusted provider alongside `inference-lab`. Do not overwrite existing operator configuration. Do not enable generic file, shell, network, messaging, automation or delegation tools. The test needs an actual model turn, not merely plugin registration.
 
 ```json
 {
   "plugins": {
     "enabled": true,
-    "allow": ["device-lab"],
+    "allow": ["inference-lab"],
     "load": {"paths": ["SOURCE"]},
-    "entries": {"device-lab": {"enabled": true}}
+    "entries": {"inference-lab": {"enabled": true}}
   },
   "agents": {"defaults": {"workspace": "AGENT"}},
   "tools": {"allow": [
-    "device_lab_status", "device_lab_baseline", "device_lab_trial",
-    "device_lab_keep", "device_lab_restore", "device_lab_job"
+    "inference_lab_status", "inference_lab_baseline", "inference_lab_trial",
+    "inference_lab_keep", "inference_lab_restore", "inference_lab_job"
   ]}
 }
 ```
 
-From that profile run `openclaw plugins list`, `openclaw plugins doctor` and `openclaw skills list`. Inspect actual tool availability in a fresh turn. Require the source path, `device-lab` registration and all six names. A discovered skill or a Node harness pass alone is insufficient. If native loading or the tool allowlist fails, save sanitized diagnostics and stop; do not substitute exec or a scripted transcript. The builder cannot supply a model backend or mount paths from this workspace.
+From that profile run `openclaw plugins list`, `openclaw plugins doctor` and `openclaw skills list`. Inspect actual tool availability in a fresh turn. Require the source path, `inference-lab` registration and all six names. A discovered skill or a Node harness pass alone is insufficient. If native loading or the tool allowlist fails, save sanitized diagnostics and stop; do not substitute exec or a scripted transcript. The builder cannot supply a model backend or mount paths from this workspace.
 
 ### Native inference review
 
@@ -66,16 +66,16 @@ From that profile run `openclaw plugins list`, `openclaw plugins doctor` and `op
 
 The [verified local core](INFERENCE.md) is now a third lane on the same six names. Check `inference` in every registered lane enum and the four challengers in trial and keep. Use the operator's actual goal, permissions and stop conditions in a fresh turn. Do not prescribe the winning profile. No model gets CLI access.
 
-1. `device_lab_status` with `lane: inference` should discover capabilities and the grant before any database exists. Expect `initialized=false`. Display or driver hints are not GPU compute support. `dense` is the original. `pooled` shares repeated weights and `packed` uses a byte-lane layout. `dense_pin` and `packed_pin` require permission and multiple allowed CPUs. Placement is temporary, checked and restored on a disposable worker, never a host setting.
-2. For authorized tuning, let OpenClaw choose `device_lab_baseline` with `lane,min_pct` once (10–80, at least the grant floor). It must use only the returned `run` and `offers` for `device_lab_trial`. Check `event.outcome=rolled_back` and the unchanged incumbent. `comparisons` gives ordered A/B wall and CPU medians in ns, MAD, strict wins by order, paired effect and interval in basis points, sign tail and checks. The [16-pair inference gates](INFERENCE.md) differ from the legacy 12-pair lanes.
-3. Only an authorized, `eligible` choice can go to `device_lab_keep`. Require a fresh comparison, `kept`, and reopened `verified=true`, `same_envelope=true` and the selected `incumbent`. A rejected confirmation keeps the previous incumbent. Further requested search uses remaining offers without rebaselining. An inconclusive result is valid.
-4. `device_lab_job` uses `lane,run` and the verified incumbent on the separate batch. Require `last_job.output_verified`, the right profile, positive `wall_ns`, 128 correct digits and 32 meters. The private readings stay in the journal. No repeated admission, including after undo. In a separate authorized undo turn, `device_lab_restore` with `lane,run` should close tuning. Reopen status and require `verified`, `at_control`, `restored`, `incumbent == control` and the preserved job receipt. Closing an unchanged study is not evidence of undoing a gain.
+1. `inference_lab_status` with `lane: inference` should discover capabilities and the grant before any database exists. Expect `initialized=false`. Display or driver hints are not GPU compute support. `dense` is the original. `pooled` shares repeated weights and `packed` uses a byte-lane layout. `dense_pin` and `packed_pin` require permission and multiple allowed CPUs. Placement is temporary, checked and restored on a disposable worker, never a host setting.
+2. For authorized tuning, let OpenClaw choose `inference_lab_baseline` with `lane,min_pct` once (10–80, at least the grant floor). It must use only the returned `run` and `offers` for `inference_lab_trial`. Check `event.outcome=rolled_back` and the unchanged incumbent. `comparisons` gives ordered A/B wall and CPU medians in ns, MAD, strict wins by order, paired effect and interval in basis points, sign tail and checks. The [16-pair inference gates](INFERENCE.md) differ from the legacy 12-pair lanes.
+3. Only an authorized, `eligible` choice can go to `inference_lab_keep`. Require a fresh comparison, `kept`, and reopened `verified=true`, `same_envelope=true` and the selected `incumbent`. A rejected confirmation keeps the previous incumbent. Further requested search uses remaining offers without rebaselining. An inconclusive result is valid.
+4. `inference_lab_job` uses `lane,run` and the verified incumbent on the separate batch. Require `last_job.output_verified`, the right profile, positive `wall_ns`, 128 correct digits and 32 meters. The private readings stay in the journal. No repeated admission, including after undo. In a separate authorized undo turn, `inference_lab_restore` with `lane,run` should close tuning. Reopen status and require `verified`, `at_control`, `restored`, `incumbent == control` and the preserved job receipt. Closing an unchanged study is not evidence of undoing a gain.
 
 **Operator only:** on any uncertain exit get native status first, on the same route. It reconciles a pending intent once. Let the call finish, then inspect the same private study from the checkout, not the agent. For a guarded exercise follow [the target instructions](BOUNDARY.md#operator-steps) instead of using controller roots.
 
 ```sh
-/usr/bin/python3 -B -m device_lab.inference --lab "${DEVICE_LAB_WORK:?}/inference" inspect >"${LAB_TEST:?}/inference.json"
-/usr/bin/python3 -B -m device_lab.inference replay <"${LAB_TEST:?}/inference.json"
+/usr/bin/python3 -B -m inference_lab.inference --lab "${INFERENCE_LAB_WORK:?}/inference" inspect >"${LAB_TEST:?}/inference.json"
+/usr/bin/python3 -B -m inference_lab.inference replay <"${LAB_TEST:?}/inference.json"
 ```
 
 Review the raw pairs, job readings and proofs privately. Replay checks consistency, not authenticity. The compact inference responses omit raw observations, readings, identities, grant/transport IDs and fingerprints. `run` is the only opaque handle. CLI actions cannot change a granted study or resolve its pending intent. A standalone study cannot be adopted as granted.
@@ -107,8 +107,8 @@ After the corresponding gzip and report jobs, in the verifier sandbox, outside t
 ```sh
 /usr/bin/python3 -I -B -S - <<'PY'
 import collections, csv, gzip, json, os, pathlib, sqlite3
-p = pathlib.Path(os.environ['DEVICE_LAB_GRANTS'])
-w = pathlib.Path(os.environ['DEVICE_LAB_WORK'])
+p = pathlib.Path(os.environ['INFERENCE_LAB_GRANTS'])
+w = pathlib.Path(os.environ['INFERENCE_LAB_WORK'])
 assert gzip.decompress((w/'out/job.gz').read_bytes()) == (p/'job.bin').read_bytes()
 with (p/'report.csv').open(encoding='utf8', newline='') as f:
     expected = collections.Counter(r['outcome'] for r in csv.DictReader(f)
@@ -125,7 +125,7 @@ for lane in ('cpu','report'):
 PY
 ```
 
-Use `status` to reconcile an interrupted trial **before** examining a database. Inspect the snapshots privately for original, control and challenger series. Recompute [the M1 tests of stability, drift, medians and pair quorum](README.md#what-the-verifier-should-recompute). CPU charge is zero because creating and joining the pool is timed on every whole job. For each comparison check that the pending record and result agree on the control, input hash, goal and before fingerprint. The next control changes only after a committed keep or undo. A failed later challenger restores the **last retained** profile, not necessarily the original. Explicit undo returns to the original. Outputs and evidence survive undo. For negative checks, in new empty exercises omit a grant, deny `allow_keep` or `allow_job`, change sample bytes, try stale run IDs and inspect denial before any retained mutation. Do not revoke or replace an existing binding to simulate expiry; use a short `until` before initialization. Expired matching grants allow status/recovery and undo only.
+Use `status` to reconcile an interrupted trial **before** examining a database. Inspect the snapshots privately for original, control and challenger series. Recompute [the M1 tests of stability, drift, medians and pair quorum](REPORT.md#what-the-verifier-should-recompute). CPU charge is zero because creating and joining the pool is timed on every whole job. For each comparison check that the pending record and result agree on the control, input hash, goal and before fingerprint. The next control changes only after a committed keep or undo. A failed later challenger restores the **last retained** profile, not necessarily the original. Explicit undo returns to the original. Outputs and evidence survive undo. For negative checks, in new empty exercises omit a grant, deny `allow_keep` or `allow_job`, change sample bytes, try stale run IDs and inspect denial before any retained mutation. Do not revoke or replace an existing binding to simulate expiry; use a short `until` before initialization. Expired matching grants allow status/recovery and undo only.
 
 ## Contracts and limits
 

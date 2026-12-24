@@ -12,7 +12,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lab_boundary import SOURCE, SSH_LIB
-from device_lab import Refused, require
+from inference_lab import Refused, require
 from lab_boundary.supervisor import BIN, REGO, Supervisor, verify_pins
 
 
@@ -70,7 +70,7 @@ def fixtures(home):
     home.mkdir(mode=0o700)
     for sub in ('work', 'grants'):
         (home / sub).mkdir(mode=0o700)
-    env = {'DEVICE_LAB_WORK': str(home / 'work'), 'DEVICE_LAB_GRANTS': str(home / 'grants')}
+    env = {'INFERENCE_LAB_WORK': str(home / 'work'), 'INFERENCE_LAB_GRANTS': str(home / 'grants')}
     subprocess.run([sys.executable, '-I', '-B', '-S', str(SOURCE / 'tools/prepare_offline.py')],
                    env=env, check=True, timeout=15)
     return env
@@ -118,7 +118,7 @@ if __name__ == '__main__':
     os.umask(0o077)
     try:
         preflight()
-        with tempfile.TemporaryDirectory(prefix='device-lab-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='inference-lab-') as temporary:
             sys.exit(asyncio.run(launch(Path(temporary).resolve(), args.test)))
     except Refused as exc:
         print('FAIL:', exc, file=sys.stderr)

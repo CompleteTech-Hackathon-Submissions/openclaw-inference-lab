@@ -9,9 +9,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, cuda
-from device_lab.cuda import admission, driver
-from device_lab.cuda.__main__ import main
+from inference_lab import Refused, cuda
+from inference_lab.cuda import admission, driver
+from inference_lab.cuda.__main__ import main
 
 
 class Admission(unittest.TestCase):

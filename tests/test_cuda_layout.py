@@ -2,9 +2,9 @@
 
 import unittest
 
-from device_lab import Refused
-from device_lab.cuda import layout
-from device_lab.inference import model
+from inference_lab import Refused
+from inference_lab.cuda import layout
+from inference_lab.inference import model
 
 
 class Layout(unittest.TestCase):

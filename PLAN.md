@@ -1,6 +1,6 @@
-# OpenClaw Device Lab · CompleteTech LLC
+# OpenClaw Inference Lab · CompleteTech LLC
 
-**OC-016 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-011 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
+**OC-016 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed commit `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-011 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
 
 ### Reviewer path
 
@@ -30,7 +30,7 @@ Start with repeated, selective reports from an operator's CSV, a useful workload
 
 ## Independent verifier handoff for M1
 
-Use the commands and interpretation in `README.md`. Run on a disposable private non-root Linux system outside the authoring workspace. Keep raw evidence private; return sanitized command lines, revision or source hashes, Python/SQLite versions, exit codes, complete test results including failures/retries, and the run's status/history JSON without row values or identifiers. Do not send input data, secrets, hostnames or operator paths. Record separately:
+Use the commands and interpretation in [REPORT.md](REPORT.md). Run on a disposable private non-root Linux system outside the authoring workspace. Keep raw evidence private; return sanitized command lines, revision or source hashes, Python/SQLite versions, exit codes, complete test results including failures/retries, and the run's status/history JSON without row values or identifiers. Do not send input data, secrets, hostnames or operator paths. Record separately:
 
 - Does an unseen CSV produce the right report by an independent count? Does changing predicate frequency change eligibility or index order? Check refusal for a non-selective workload.
 - Recalculate the decision from raw pairs, build cost, expected reads and page cost. Check that a trial never persists an index and a stale/failed trial cannot authorize retention. Reopen after a keep, compare output and query plan, then restore and compare logical fingerprints. No favorable timing is required to pass safety tests, **but a real verified win is required before claiming a performance improvement**. Report noisy/no-win runs rather than replacing them.

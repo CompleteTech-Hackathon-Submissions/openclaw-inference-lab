@@ -2,8 +2,8 @@
 
 import unittest
 
-from device_lab import Refused
-from device_lab.cuda import policy
+from inference_lab import Refused
+from inference_lab.cuda import policy
 
 
 class Gates(unittest.TestCase):

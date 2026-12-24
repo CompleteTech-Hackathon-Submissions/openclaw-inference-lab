@@ -1,8 +1,8 @@
-# Device Lab · reproducibility record
+# Inference Lab · reproducibility record
 
 ## Accepted boundary
 
-[Signed release `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
+[Signed commit `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
 
 | Check | What passed |
 |---|---|
@@ -28,17 +28,17 @@ A **separate** OpenClaw 2026.12.17 session used OpenAI GPT-6.3 Astra Max and the
 | 1 → 2 | 12/12 | 18,340,771.5 | 9,566,551 | 12/12 |
 | 2 → 3 | 11/12 | 9,278,303.5 | 7,117,844 | 12/12 |
 
-For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,303.5 ns. The [other acceptance checks](README.md#what-the-verifier-should-recompute) still matter, as OC-013 shows. Do not add step percentages. The report confirmation in `--test` and the rejected OC-013 trial were different runs.
+For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,303.5 ns. The [other acceptance checks](REPORT.md#what-the-verifier-should-recompute) still matter, as OC-013 shows. Do not add step percentages. The report confirmation in `--test` and the rejected OC-013 trial were different runs.
 
 **Reconciliation:** 2 + 5 + 10 + 3 = 20 calls. One denied, 19 distinct bound receipts on one target and 19 SSH executions. The environment was disposed after verification. These are workload timings, not agent throughput or whole-machine performance.
 
 ## Earlier M2 local release
 
-**Signed release:** `7eadcb66dab85e9fd893310be6ea83c28d2c6675`. Source: independent operator verification reported in [OC-009](PROMPTS.md#oc-009--operator--builder--evidence-checkpoint). This checkpoint did not rerun the release.
+**Signed commit:** `7eadcb66dab85e9fd893310be6ea83c28d2c6675`. Source: independent operator verification reported in [OC-009](PROMPTS.md#oc-009--operator--builder--evidence-checkpoint). This checkpoint did not rerun the release.
 
 **Disconnected checks:** 30 Python and 3 Node tests passed, zero skipped. Duplicate-key request and grant tests left no database. After SIGKILL at output rename, recovery reconciled the archive and retry left it untouched.
 
-**Separate native exercise:** Fresh OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max, the [reviewed skill](skills/device-lab/SKILL.md) as bootstrap, six lab tools only, private non-root Linux sandbox. Synthetic inputs, real timings. No OpenShell or SSH.
+**Separate native exercise:** Fresh OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max, the [reviewed skill](skills/inference-lab/SKILL.md) as bootstrap, six lab tools only, private non-root Linux sandbox. Synthetic inputs, real timings. No OpenShell or SSH.
 
 | Prompt | Observed result |
 |---|---|
