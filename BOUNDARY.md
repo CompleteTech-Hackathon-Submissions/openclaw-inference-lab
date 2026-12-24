@@ -27,7 +27,7 @@ The operator selected `recover` for OC-012, `tune` for OC-013 and OC-014, then `
    | `openshell-supervisor` 0.1.13 | `833944b7c15cb54944f75fd3c5cc3cbbd8e50470cbd5ae4102ec635fb5c3f6d7` |
    | `sandbox-policy.rego` | `5b56c2c5108e6bf7d96f9e91ef2973a17e35c440643f074946e560647d4124ef` |
 
-3. **Check local compatibility first.** In a clean test process with `DEVICE_LAB_BOUNDARY` unset, run the following. These suites do **not** prove live policy enforcement.
+3. **Check local compatibility first.** In a clean test process with `INFERENCE_LAB_BOUNDARY` unset, run the following. These suites do **not** prove live policy enforcement.
 
    ```sh
    /usr/bin/python3 -B -m unittest discover -s tests -v
@@ -48,9 +48,9 @@ The operator selected `recover` for OC-012, `tune` for OC-013 and OC-014, then `
 
 5. **Optional actual OpenClaw turn, separate from the regression.** In another clean disposable exercise run `/usr/bin/python3 -I -B tools/boundary_lab.py --serve`. It starts in `recover`. Only the operator may enter `counts`, `tune`, `recover` or `stop` on this launcher's stdin. Wait for `READY` after each switch; finish one request before switching. The target and grants persist through policy changes; the proxy, session and trust descriptor rotate.
 
-   Use the isolated [native profile and reviewed bootstrap](NATIVE.md#3-native-discovery-and-fresh-turn) with the same six tools and an already available offline controller. **Do not run the local fixture setup or set local work/grant variables on this controller.** Set only `DEVICE_LAB_BOUNDARY` for the plugin route to the absolute `route.json` path printed by the launcher. It must be visible to the plugin at the same private path. Never expose the launcher stdin, scratch, shell or filesystem to the model. No controller connectivity is required for step 4.
+   Use the isolated [native profile and reviewed bootstrap](NATIVE.md#3-native-discovery-and-fresh-turn) with the same six tools and an already available offline controller. **Do not run the local fixture setup or set local work/grant variables on this controller.** Set only `INFERENCE_LAB_BOUNDARY` for the plugin route to the absolute `route.json` path printed by the launcher. It must be visible to the plugin at the same private path. Never expose the launcher stdin, scratch, shell or filesystem to the model. No controller connectivity is required for step 4.
 
-   Check status and a denied tuning request in `recover`; inspect `counts`. Authorize `tune` on the operator console, then use the [OC-007 report goal](PROMPTS.md). Let OpenClaw choose from measured offers. After a confirmed keep, switch to `recover`, then use OC-008 and inspect the final status. If nothing passed, record that result. Preserve the operator's actual prompts and retries separately. `stop` ends this disposable target. To use the original local workflow, start a **separate** local profile without `DEVICE_LAB_BOUNDARY` as in [NATIVE.md](NATIVE.md).
+   Check status and a denied tuning request in `recover`; inspect `counts`. Authorize `tune` on the operator console, then use the [OC-007 report goal](PROMPTS.md). Let OpenClaw choose from measured offers. After a confirmed keep, switch to `recover`, then use OC-008 and inspect the final status. If nothing passed, record that result. Preserve the operator's actual prompts and retries separately. `stop` ends this disposable target. To use the original local workflow, start a **separate** local profile without `INFERENCE_LAB_BOUNDARY` as in [NATIVE.md](NATIVE.md).
 
 6. **Native inference alternative for step 5.** `--serve` runs the same operator fixture generator, including the fixed inference grant. It never calls the regression or selects profiles. Use the [native inference review](NATIVE.md#native-inference-review) with real operator goals and only the six tools. In `recover`, verify status and a denied baseline. Check `counts` before switching. In `tune`, let the agent decide whether to trial, keep or stop and run the separate job if authorized. Switch back to `recover` between turns for undo and status. For inference the client verifies target, nonce and session internally, then returns only `boundary.mode` and `boundary.bound=true`. A proxy denial returns HTTP 403 without that receipt. Never retry via local grants.
 
@@ -58,9 +58,9 @@ The operator selected `recover` for OC-012, `tune` for OC-013 and OC-014, then `
 
    ```sh
    STUDY="${ROUTE:?use the original descriptor}"
-   /usr/bin/python3 -B -m device_lab.inference --lab "${STUDY%/*}/target/work/inference" inspect \
+   /usr/bin/python3 -B -m inference_lab.inference --lab "${STUDY%/*}/target/work/inference" inspect \
      >"${PRIVATE_REPORT:?choose a fresh private output}"
-   /usr/bin/python3 -B -m device_lab.inference replay <"$PRIVATE_REPORT"
+   /usr/bin/python3 -B -m inference_lab.inference replay <"$PRIVATE_REPORT"
    ```
 
    The harness does not provision a model, GPU backend, remote production host or privileged actuator. A live supervisor/SSH exercise and a real OpenClaw decision turn are separate checks.
@@ -68,5 +68,5 @@ The operator selected `recover` for OC-012, `tune` for OC-013 and OC-014, then `
 ## Scope and trust
 
 - Guarded path: registered handler → fixed isolated Python client → loopback OpenShell network proxy → TLS broker → pinned AsyncSSH forced command `device-lab-v1` → shared target bridge and lane grants. A present but unusable descriptor fails closed. No redirects or local retry. Only the proxy's temporary CA is trusted by the client; the proxy additionally trusts the temporary origin CA. The target host pin travels over a private startup pipe, not SSH first use. No system SSH daemon, user passwords, external listeners or generic command runner.
-- [Policy generator](device_lab/boundary.py): `recover` allows POST `/v1/status` and `/v1/restore`; `tune` adds PUT for `/v1/baseline`, `/v1/trial`, `/v1/keep`, `/v1/job`. Recovery can reconcile unfinished work and undo changes; it is not a read-only mode. The broker checks the supervisor process's TCP socket, session, nonce and exact method/path/body agreement. Its secondary rejection is **not** accepted as a proxy denial. Target grant or correctness refusals are downstream and distinct from proxy denials.
+- [Policy generator](inference_lab/boundary.py): `recover` allows POST `/v1/status` and `/v1/restore`; `tune` adds PUT for `/v1/baseline`, `/v1/trial`, `/v1/keep`, `/v1/job`. Recovery can reconcile unfinished work and undo changes; it is not a read-only mode. The broker checks the supervisor process's TCP socket, session, nonce and exact method/path/body agreement. Its secondary rejection is **not** accepted as a proxy denial. Target grant or correctness refusals are downstream and distinct from proxy denials.
 - This tests one enforced route, **not** a managed OpenShell cluster, machine-wide egress filter, separate physical host or protection from the operator. In the shipped loopback test, the tool harness, proxy, broker and target share a disposable kernel and UID. The separate native controller topology is described above. The operator, reviewed source, procfs and mounts are trusted. Arbitrary same-UID code could tamper with files, access process material, call the local bridge or bypass the tool interface. The six-tool allowlist, isolated namespace and absence of agent filesystem/shell access are essential. Do not provide both production access modes. Changing policy does not cancel an already admitted operation. On uncertain transport failure, use guarded status on the same live target before any retry. No automatic remote lease, SSH deployment or broader system tuning is claimed.

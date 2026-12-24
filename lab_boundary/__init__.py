@@ -1,4 +1,4 @@
-"""Disposable verifier components. Not imported by local Device Lab tools."""
+"""Disposable verifier components. Not imported by local Inference Lab tools."""
 
 from pathlib import Path
 

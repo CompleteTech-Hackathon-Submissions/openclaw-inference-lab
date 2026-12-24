@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from device_lab import cuda, encode
-from device_lab.cuda import admission, dispatch, driver, layout
+from inference_lab import cuda, encode
+from inference_lab.cuda import admission, dispatch, driver, layout
 
 
 class Replies:

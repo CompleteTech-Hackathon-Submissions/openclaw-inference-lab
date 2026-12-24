@@ -6,7 +6,7 @@ import re
 import subprocess
 import unittest
 
-from device_lab.inference import model
+from inference_lab.inference import model
 
 
 ROOT = Path(__file__).resolve().parents[1]

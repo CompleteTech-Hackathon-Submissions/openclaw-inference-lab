@@ -10,9 +10,9 @@ import sys
 import time
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from device_lab import digest
-from device_lab.grants import roots
-from device_lab.inference.model import MODEL
+from inference_lab import digest
+from inference_lab.grants import roots
+from inference_lab.inference.model import MODEL
 
 
 def fixture(seed, blocks):

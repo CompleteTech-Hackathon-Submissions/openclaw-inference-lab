@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, digest, encode, store
-from device_lab.inference import __main__ as cli, lab, measure, model
-from device_lab.native import CHOICES, dispatch
+from inference_lab import Refused, digest, encode, store
+from inference_lab.inference import __main__ as cli, lab, measure, model
+from inference_lab.native import CHOICES, dispatch
 from tools.prepare_offline import prepare
 
 
@@ -22,7 +22,7 @@ class NativeInference(unittest.TestCase):
         inputs, work = root / 'grants', root / 'work'
         for folder in (inputs, work):
             folder.mkdir(mode=0o700)
-        env = patch.dict(os.environ, DEVICE_LAB_GRANTS=str(inputs), DEVICE_LAB_WORK=str(work))
+        env = patch.dict(os.environ, INFERENCE_LAB_GRANTS=str(inputs), INFERENCE_LAB_WORK=str(work))
         env.start()
         self.addCleanup(env.stop)
         prepare()

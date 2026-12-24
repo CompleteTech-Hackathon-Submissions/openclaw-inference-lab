@@ -15,7 +15,7 @@ plugin.register({registerTool(tool) {
 }});
 const load = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url), 'utf8'));
 async function invoke(action, args) {
-  const result = await tools.get('device_lab_' + action).execute('offline', args);
+  const result = await tools.get('inference_lab_' + action).execute('offline', args);
   assert.deepEqual(result.details, JSON.parse(result.content[0].text));
   return result.details;
 }
@@ -30,13 +30,13 @@ test('package, manifest and registered contracts agree', () => {
   assert.deepEqual([...tools.keys()].sort(), [...manifest.contracts.tools].sort());
   for (const tool of tools.values()) {
     assert.equal(tool.parameters.additionalProperties, false);
-    const systems = ['device_lab_trial', 'device_lab_status'].includes(tool.name);
+    const systems = ['inference_lab_trial', 'inference_lab_status'].includes(tool.name);
     assert.deepEqual(tool.parameters.properties.lane.enum,
       ['cpu', 'report', 'inference', ...(systems ? ['systems'] : [])]);
     if (tool.parameters.properties.choice) {
       assert.deepEqual(tool.parameters.properties.choice.enum,
         ['2', '3', '4', 'narrow', 'cover', 'pooled', 'packed', 'dense_pin', 'packed_pin',
-          ...(tool.name === 'device_lab_trial' ? ['cuda_compare', 'guest_compare'] : [])]);
+          ...(tool.name === 'inference_lab_trial' ? ['cuda_compare', 'guest_compare'] : [])]);
     }
   }
 });
@@ -60,9 +60,9 @@ test('rejects arbitrary command/path, extra action, unbounded count and malforme
 test('systems: guarded status and trial only, matching the installed skill', async t => {
   sandbox(t); // both local roots configured, no boundary
   const lane = 'systems', run = '1'.repeat(16), choice = 'cuda_compare';
-  const skill = readFileSync(new URL('../skills/device-lab/SKILL.md', import.meta.url), 'utf8');
+  const skill = readFileSync(new URL('../skills/inference-lab/SKILL.md', import.meta.url), 'utf8');
   const branch = skill.split('## Guarded systems only')[1].split('\n## ')[0];
-  assert.deepEqual([...new Set(branch.match(/device_lab_\w+/g))].sort(), ['device_lab_status', 'device_lab_trial']);
+  assert.deepEqual([...new Set(branch.match(/inference_lab_\w+/g))].sort(), ['inference_lab_status', 'inference_lab_trial']);
   for (const word of ['lane: systems', 'cuda_compare', 'guest_compare', 'boundary.bound=true', 'Never retry']) {
     assert.ok(branch.includes(word));
   }
@@ -76,22 +76,22 @@ test('systems: guarded status and trial only, matching the installed skill', asy
       ['trial', {run, choice, lane:'inference'}]]) {
     assert.match((await invoke(action, {lane, ...args})).error, /Invalid/);
   }
-  process.env.DEVICE_LAB_BOUNDARY = join(process.env.DEVICE_LAB_WORK, 'absent');
+  process.env.INFERENCE_LAB_BOUNDARY = join(process.env.INFERENCE_LAB_WORK, 'absent');
   assert.match((await invoke('status', {lane})).error, /Guarded route unavailable/);
 });
 
 function sandbox(t) {
   assert.notEqual(process.getuid(), 0, 'use a private non-root Linux sandbox');
-  assert.equal(process.env.DEVICE_LAB_BOUNDARY, undefined, 'local tests require an unset boundary');
+  assert.equal(process.env.INFERENCE_LAB_BOUNDARY, undefined, 'local tests require an unset boundary');
   const dir = mkdtempSync(join(tmpdir(), 'lab-test-'));
-  const saved = {DEVICE_LAB_BOUNDARY: undefined};
+  const saved = {INFERENCE_LAB_BOUNDARY: undefined};
   t.after(() => {
     for (const [key, value] of Object.entries(saved)) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
     rmSync(dir, {recursive:true, force:true});
   });
-  for (const key of ['DEVICE_LAB_GRANTS', 'DEVICE_LAB_WORK']) {
+  for (const key of ['INFERENCE_LAB_GRANTS', 'INFERENCE_LAB_WORK']) {
     saved[key] = process.env[key];
     process.env[key] = join(dir, key);
     mkdirSync(process.env[key], {mode:0o700});
@@ -145,9 +145,9 @@ test('inference: no fallback, real target decisions, checked job, private replay
   const lane = 'inference';
   assert.ok((await invoke('status', {lane})).error);
   prepare();
-  process.env.DEVICE_LAB_BOUNDARY = join(process.env.DEVICE_LAB_WORK, 'missing.json');
+  process.env.INFERENCE_LAB_BOUNDARY = join(process.env.INFERENCE_LAB_WORK, 'missing.json');
   assert.ok((await invoke('baseline', {lane, min_pct:10})).error);
-  delete process.env.DEVICE_LAB_BOUNDARY;
+  delete process.env.INFERENCE_LAB_BOUNDARY;
   const call = async (action, args = {}) => {
     const result = await invoke(action, {lane, ...args});
     assert.equal(result.error, undefined);
@@ -189,9 +189,9 @@ test('inference: no fallback, real target decisions, checked job, private replay
   const final = await call('status');
   assert.ok(final.restored && final.verified && final.at_control);
   assert.deepEqual(final.last_job, job);
-  const py = ['-B', '-m', 'device_lab.inference'];
+  const py = ['-B', '-m', 'inference_lab.inference'];
   const root = fileURLToPath(new URL('../', import.meta.url));
-  const input = execFileSync('/usr/bin/python3', [...py, '--lab', join(process.env.DEVICE_LAB_WORK, lane), 'inspect'], {cwd:root});
+  const input = execFileSync('/usr/bin/python3', [...py, '--lab', join(process.env.INFERENCE_LAB_WORK, lane), 'inspect'], {cwd:root});
   const replay = JSON.parse(execFileSync('/usr/bin/python3', [...py, 'replay'], {cwd:root, input}));
   assert.equal(replay.run, run);
   assert.equal(replay.state.original, replay.state.verified);

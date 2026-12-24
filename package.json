@@ -1,5 +1,5 @@
 {
-  "name": "device-lab",
+  "name": "inference-lab",
   "version": "0.2.0",
   "description": "CompleteTech LLC local workload tools for OpenClaw",
   "private": true,

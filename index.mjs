@@ -47,15 +47,15 @@ function valid(action, args, properties, required) {
 
 function invoke(action, args, signal) {
   // Presence selects the guarded route, even when empty or broken. Never retry locally.
-  const guarded = Object.hasOwn(process.env, 'DEVICE_LAB_BOUNDARY');
-  if (args.lane === 'systems' && (!guarded || !process.env.DEVICE_LAB_BOUNDARY)) {
+  const guarded = Object.hasOwn(process.env, 'INFERENCE_LAB_BOUNDARY');
+  if (args.lane === 'systems' && (!guarded || !process.env.INFERENCE_LAB_BOUNDARY)) {
     return response({error: 'Systems requires the guarded route. No local fallback.'});
   }
   const bridge = guarded ? guardedBridge : localBridge;
-  const env = guarded ? { DEVICE_LAB_BOUNDARY: process.env.DEVICE_LAB_BOUNDARY } :
-    { DEVICE_LAB_GRANTS: process.env.DEVICE_LAB_GRANTS ?? '',
-      DEVICE_LAB_WORK: process.env.DEVICE_LAB_WORK ?? '' };
-  if (!guarded && (!env.DEVICE_LAB_GRANTS || !env.DEVICE_LAB_WORK)) {
+  const env = guarded ? { INFERENCE_LAB_BOUNDARY: process.env.INFERENCE_LAB_BOUNDARY } :
+    { INFERENCE_LAB_GRANTS: process.env.INFERENCE_LAB_GRANTS ?? '',
+      INFERENCE_LAB_WORK: process.env.INFERENCE_LAB_WORK ?? '' };
+  if (!guarded && (!env.INFERENCE_LAB_GRANTS || !env.INFERENCE_LAB_WORK)) {
     return response({error: 'Operator roots are not configured.'});
   }
   return new Promise(resolve => {
@@ -77,19 +77,19 @@ function invoke(action, args, signal) {
 }
 
 export default {
-  id: 'device-lab',
-  name: 'Device Lab',
+  id: 'inference-lab',
+  name: 'Inference Lab',
   description: 'Granted CPU compression, CSV reports, meter inference and guarded one-shot systems comparisons.',
   register(api) {
     for (const [action, [description, properties]] of Object.entries(actions)) {
       const required = Object.keys(properties).filter(k => !(action === 'baseline' && k === 'run'));
       api.registerTool({
-        name: `device_lab_${action}`,
-        label: `Device Lab: ${action}`,
+        name: `inference_lab_${action}`,
+        label: `Inference Lab: ${action}`,
         description,
         parameters: {type: 'object', properties, required, additionalProperties: false},
         async execute(_toolCallId, params, signal) {
-          if (!valid(action, params, properties, required)) return response({error: 'Invalid Device Lab arguments.'});
+          if (!valid(action, params, properties, required)) return response({error: 'Invalid Inference Lab arguments.'});
           return invoke(action, params, signal);
         },
       });

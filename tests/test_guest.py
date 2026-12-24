@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 import zlib
 
-from device_lab import guest as vm
+from inference_lab import guest as vm
 
 
 def bz(release):

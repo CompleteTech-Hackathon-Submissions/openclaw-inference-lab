@@ -37,7 +37,7 @@ def private_lab(directory, *, create=False):
             require(not entries, "init requires a new empty directory")
         else:
             require(FILE in entries and entries <= {FILE, FILE + "-journal"},
-                    "expected a dedicated Device Lab directory")
+                    "expected a dedicated Inference Lab directory")
             for entry in entries:
                 item = os.stat(entry, dir_fd=fd, follow_symlinks=False)
                 require(stat.S_ISREG(item.st_mode) and item.st_nlink == 1
@@ -72,7 +72,7 @@ def connect(path, *, new=False, reader=False):
         if not new:
             require(db.execute("PRAGMA application_id").fetchone()[0] == APP_ID
                     and db.execute("PRAGMA user_version").fetchone()[0] == 1,
-                    "not a supported Device Lab database")
+                    "not a supported Inference Lab database")
         yield db
     finally:
         db.close()  # rolls back any remaining open transaction

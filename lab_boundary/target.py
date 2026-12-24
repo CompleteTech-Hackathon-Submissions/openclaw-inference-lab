@@ -10,9 +10,9 @@ from lab_boundary import SOURCE, SSH_LIB
 sys.path.insert(0, str(SSH_LIB))
 import asyncssh
 
-from device_lab import encode, grants, require
-from device_lab.boundary import COMMAND, LOOPBACK
-from device_lab.native import validate
+from inference_lab import encode, grants, require
+from inference_lab.boundary import COMMAND, LOOPBACK
+from inference_lab.native import validate
 
 
 def audit(event):
@@ -40,8 +40,8 @@ async def forced(process):
                 sys.executable, '-I', '-B', '-S', str(SOURCE / 'native_bridge.py'),
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.DEVNULL,
-                env={'DEVICE_LAB_GRANTS': str(Path.cwd() / 'grants'),
-                     'DEVICE_LAB_WORK': str(Path.cwd() / 'work')})
+                env={'INFERENCE_LAB_GRANTS': str(Path.cwd() / 'grants'),
+                     'INFERENCE_LAB_WORK': str(Path.cwd() / 'work')})
             output, _ = await child.communicate(bytes(raw))
             require(child.returncode in (0, 2) and len(output) <= 116000, 'target failed')
             process.stdout.write(output)

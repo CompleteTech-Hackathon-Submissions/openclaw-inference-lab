@@ -1,8 +1,8 @@
-# Device Lab · reproducibility record
+# Inference Lab · reproducibility record
 
 ## Accepted boundary
 
-[Signed release `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
+[Signed release `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
 
 | Check | What passed |
 |---|---|
@@ -38,7 +38,7 @@ For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,30
 
 **Disconnected checks:** 30 Python and 3 Node tests passed, zero skipped. Duplicate-key request and grant tests left no database. After SIGKILL at output rename, recovery reconciled the archive and retry left it untouched.
 
-**Separate native exercise:** Fresh OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max, the [reviewed skill](skills/device-lab/SKILL.md) as bootstrap, six lab tools only, private non-root Linux sandbox. Synthetic inputs, real timings. No OpenShell or SSH.
+**Separate native exercise:** Fresh OpenClaw 2026.12.17 with OpenAI GPT-6.3 Astra Max, the [reviewed skill](skills/inference-lab/SKILL.md) as bootstrap, six lab tools only, private non-root Linux sandbox. Synthetic inputs, real timings. No OpenShell or SSH.
 
 | Prompt | Observed result |
 |---|---|

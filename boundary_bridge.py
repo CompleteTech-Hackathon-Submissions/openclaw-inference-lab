@@ -9,13 +9,13 @@ import ssl
 import sys
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from device_lab import Refused, encode, grants, require
-from device_lab.boundary import HOST, LOOPBACK, MODES, route
+from inference_lab import Refused, encode, grants, require
+from inference_lab.boundary import HOST, LOOPBACK, MODES, route
 
 
 def invoke(request):
     method, path = route(request)
-    name = Path(os.environ["DEVICE_LAB_BOUNDARY"])
+    name = Path(os.environ["INFERENCE_LAB_BOUNDARY"])
     grants.directory(name.parent)
     config = grants.strict_json(grants.read_fixed(name, 16384))
     require(set(config) == {"port", "ca", "session", "target", "mode"}

@@ -4,7 +4,7 @@
 
 **Physical laptop** · [OC-035 · CPU](#oc-035--operator--native-controller--physical-laptop-inference) · [OC-039 · CUDA](#oc-039--operator--native-controller--physical-laptop-gpu) · [OC-040 · guest](#oc-040--operator--native-controller--physical-laptop-guest) · [OC-041 · observations](#oc-041--operator--builder--physical-research-report)
 
-Headings count requests in this project from OC-001. Continue from the last heading here, even after a failed attempt. Expand **Original wording** to read a request. Numbers and observation keys in earlier verbatim quotes refer to the original receipts in the [historical appendix](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/blob/3be19c2a3f728d78da8eb1ce590d157c9fffb54c/PROMPTS.md). Archived skills keep their historical filenames.
+Headings count requests in this project from OC-001. Continue from the last heading here, even after a failed attempt. Expand **Original wording** to read a request. Numbers and observation keys in earlier verbatim quotes refer to the original receipts in the [historical appendix](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/blob/3be19c2a3f728d78da8eb1ce590d157c9fffb54c/PROMPTS.md). Archived skills keep their historical filenames.
 
 Public-safe task content only. Exclude transport/runtime envelopes, private instructions, hidden reasoning, identities, secrets, machine paths, device data and raw tool output. Number each new user or authored agent prompt in order, including retries, corrections and failed attempts; never overwrite an earlier entry to hide a failure. Mark redactions in place. Link versioned local prompt files rather than repeating them. Record verification failures as outcomes, not imaginary prompts.
 
@@ -295,7 +295,7 @@ Design model, as reported by the session runtime: `openrouter/anthropic/claude-s
 
 ### Authored procedure · revision 3
 
-[Native decision skill revision 3](skills/device-lab/SKILL.md). Adds the inference decision branch. Not an operator trial.
+[Native decision skill revision 3](skills/inference-lab/SKILL.md). Adds the inference decision branch. Not an operator trial.
 
 ## OC-022 · operator → native controller · recover · baseline denied
 

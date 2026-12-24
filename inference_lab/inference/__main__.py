@@ -15,7 +15,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def run(argv, stdin):
-    parser = Parser(prog='python3 -m device_lab.inference', allow_abbrev=False,
+    parser = Parser(prog='python3 -m inference_lab.inference', allow_abbrev=False,
                     argument_default=argparse.SUPPRESS)
     parser.add_argument('action', choices=('probe', 'baseline', 'inspect', 'trial', 'keep',
                                            'job', 'restore', 'replay'))

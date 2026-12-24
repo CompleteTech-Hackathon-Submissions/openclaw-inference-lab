@@ -7,8 +7,8 @@ import shutil
 
 import asyncssh
 
-from device_lab import encode, grants, require
-from device_lab.boundary import HOST, LOOPBACK, route
+from inference_lab import encode, grants, require
+from inference_lab.boundary import HOST, LOOPBACK, route
 from . import SOURCE
 
 
@@ -27,7 +27,7 @@ async def negative_controls(supervisor):
     except asyncssh.HostKeyNotVerifiable:
         pass
     async with target.connect(target.pin) as connection:
-        result = await connection.run('not-device-lab', encoding=None, request_pty=False, timeout=5)
+        result = await connection.run('not-inference-lab', encoding=None, request_pty=False, timeout=5)
         require(result.exit_status == 126, 'unexpected command not refused')
     require('refused-command' in target.audit() and not any(
         line.startswith('execute ') for line in target.audit()), 'unexpected target execution')
@@ -50,11 +50,11 @@ class Tools:
         self.origin = supervisor.origin
         self.target = self.origin.target
         self.decoy = decoy
-        self.local = Path(decoy['DEVICE_LAB_WORK'])
+        self.local = Path(decoy['INFERENCE_LAB_WORK'])
         self.original = snapshot(self.local)
 
     async def invoke(self, request, descriptor=None):
-        env = {**self.decoy, 'DEVICE_LAB_BOUNDARY': str(descriptor or self.supervisor.descriptor)}
+        env = {**self.decoy, 'INFERENCE_LAB_BOUNDARY': str(descriptor or self.supervisor.descriptor)}
         child = await asyncio.create_subprocess_exec(
             shutil.which('node'), str(SOURCE / 'tools/boundary_call.mjs'), env=env,
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE)

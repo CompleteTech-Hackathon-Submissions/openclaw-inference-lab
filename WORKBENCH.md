@@ -11,10 +11,10 @@ The checkout already has a populated [`reports/`](reports/field-report.md), gene
 ```sh
 python3 -B -m unittest discover -s tests -p 'test_workbench.py' -v
 mkdir -m 700 reports-new
-python3 -B -m device_lab.workbench --out reports-new <"${PRIVATE_REPORT:?set the inspection JSON}"
+python3 -B -m inference_lab.workbench --out reports-new <"${PRIVATE_REPORT:?set the inspection JSON}"
 ```
 
-`PRIVATE_REPORT` is the saved output of `python3 -B -m device_lab.inference --lab <study> inspect`. The output folder must exist, be yours, be mode 0700 and be empty. Existing files are never overwritten. To regenerate, use a new folder.
+`PRIVATE_REPORT` is the saved output of `python3 -B -m inference_lab.inference --lab <study> inspect`. The output folder must exist, be yours, be mode 0700 and be empty. Existing files are never overwritten. To regenerate, use a new folder.
 
 | File | Contents |
 |---|---|
@@ -25,7 +25,7 @@ python3 -B -m device_lab.workbench --out reports-new <"${PRIVATE_REPORT:?set the
 
 ## What is and is not included
 
-Fields are copied by name from an [allowlist](device_lab/workbench/study.py). Timing vectors, decisions, profile names and the machine envelope are included. Readings, run handles, masks, proofs, digests and grant or transport IDs are not. The envelope's CPU counts, memory limits, kernel series and Python version still describe a machine, so review them before sharing.
+Fields are copied by name from an [allowlist](inference_lab/workbench/study.py). Timing vectors, decisions, profile names and the machine envelope are included. Readings, run handles, masks, proofs, digests and grant or transport IDs are not. The envelope's CPU counts, memory limits, kernel series and Python version still describe a machine, so review them before sharing.
 
 The report is replayed before any file is created. Replay checks internal consistency only. It cannot authenticate the source or notice a removed suffix.
 

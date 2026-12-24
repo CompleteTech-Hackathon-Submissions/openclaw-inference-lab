@@ -9,7 +9,7 @@ from . import Refused, encode, engine, measure, store, workload
 
 
 def arguments(argv):
-    parser = argparse.ArgumentParser(prog="python3 -m device_lab", allow_abbrev=False)
+    parser = argparse.ArgumentParser(prog="python3 -m inference_lab", allow_abbrev=False)
     parser.add_argument("--lab", required=True, help="existing, private 0700 directory")
     commands = parser.add_subparsers(dest="action", required=True)
     init = commands.add_parser("init", allow_abbrev=False, help="import a private working copy")

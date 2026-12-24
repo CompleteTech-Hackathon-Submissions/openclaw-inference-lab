@@ -11,8 +11,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from device_lab import Refused, measure, store, workload
-from device_lab.__main__ import run
+from inference_lab import Refused, measure, store, workload
+from inference_lab.__main__ import run
 
 ROOT = Path(__file__).resolve().parents[1]
 GOAL = ["--min-pct", "20", "--reads", "1000", "--budget-kib", "4096"]
@@ -241,7 +241,7 @@ class LocalLab(unittest.TestCase):
 
     def test_live_unmodified_cli_honors_the_observed_outcome(self):
         def cli(*argv):
-            p = subprocess.run([sys.executable, "-B", "-m", "device_lab", *self.args, *argv],
+            p = subprocess.run([sys.executable, "-B", "-m", "inference_lab", *self.args, *argv],
                                cwd=ROOT, capture_output=True, text=True, timeout=90, check=False,
                                stdin=subprocess.DEVNULL)
             self.assertEqual(p.returncode, 0, p.stderr)

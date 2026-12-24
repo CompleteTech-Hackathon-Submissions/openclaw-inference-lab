@@ -30,7 +30,7 @@ def launch():
     from .cuda import MAX_JSON
     source = Path(__file__).resolve(strict=True).parents[1]
     require(Path(sys.executable).is_absolute(), 'trusted interpreter required')
-    argv = [sys.executable, '-EsSB', '-m', 'device_lab.cuda', '--run-private-disconnected']
+    argv = [sys.executable, '-EsSB', '-m', 'inference_lab.cuda', '--run-private-disconnected']
     with subprocess.Popen(argv, cwd=source, env={'CUDA_CACHE_DISABLE': '1'},
                           stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                           stdout=subprocess.PIPE) as child:

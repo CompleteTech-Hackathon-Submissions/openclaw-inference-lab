@@ -8,7 +8,7 @@ Use a trusted checkout, non-root Linux, Python 3.11+ with SQLite 3.33+, private 
 python3 -B -m unittest discover -s tests -p 'test_inference*.py' -v
 python3 -B -m unittest discover -s tests -v
 node --test tests/plugin.test.mjs
-python3 -B -m device_lab.inference probe
+python3 -B -m inference_lab.inference probe
 ```
 
 The last test suite needs Node 24 for the existing plugin. The Python tests include synthetic timing vectors, a SIGKILL of their own child and an unmodified CLI run that accepts either measured branch. Test fixtures are not evidence of a gain.
@@ -21,7 +21,7 @@ Run in a disposable private sandbox. Stop on any error. The helper prints a summ
 ROOT=$(mktemp -d) || ROOT=
 mkdir -m 700 "${ROOT:?stop}/study"
 infer() {
-  python3 -B -m device_lab.inference --lab "${ROOT:?}/study" "$@" >"${ROOT:?}/latest.json" &&
+  python3 -B -m inference_lab.inference --lab "${ROOT:?}/study" "$@" >"${ROOT:?}/latest.json" &&
   python3 -B -c 'import json,sys; r=json.load(sys.stdin); print(r["spec"]["run"], r["live"], r["state"], r["decisions"][-1])' <"$ROOT/latest.json"
 }
 infer baseline --seed 32 --min-pct 10
@@ -43,7 +43,7 @@ infer inspect
 infer job --run "$RUN"
 infer restore --run "$RUN"
 infer inspect
-python3 -B -m device_lab.inference replay <"${ROOT:?}/latest.json"
+python3 -B -m inference_lab.inference replay <"${ROOT:?}/latest.json"
 ```
 
 `job` decodes 32 synthetic four-digit meter readings using the incumbent, once per epoch. Inspect its terminal `event.raw.readings` and timing. `restore` closes tuning even with no winner. Require `original == active == verified == live.verified` and `incumbent == control`. Save the final report and reviewed source revision privately. Preserve failures and no-wins. No automatic cleanup.
