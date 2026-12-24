@@ -2,7 +2,7 @@
 
 Turns one private [`device-lab.inference.v1` inspection report](INFERENCE.md#device-labinferencev1-report-contract) into shareable files. Python 3.11+ standard library, Linux, no network. It reads stdin and writes to one folder. It never opens or changes a study.
 
-**Status:** the operator verified the first version (OC-025) with 71 Python and 4 Node tests, link and CSV checks, independent recalculation and offline browser checks. The OC-026 changes to the renderer and its tests have not been run or reviewed.
+**Status:** the operator verified the first version (OC-025) with 71 Python and 4 Node tests, link and CSV checks, independent recalculation and offline browser checks. The later renderer changes (OC-026) are covered by the offline test suite, which passes.
 
 ## Check, then generate
 

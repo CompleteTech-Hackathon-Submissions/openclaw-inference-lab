@@ -1,6 +1,6 @@
 # OpenClaw Inference Lab · CompleteTech LLC
 
-**OC-016 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-011 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
+**OC-016 · documentation review.** M1 and M2 passed their earlier local reviews. The combined M3/M4 **disposable route** is independently accepted on [signed commit `274b886`](REPRODUCIBILITY.md#accepted-boundary), following the OC-011 interruption and hostname correction. The six tool contracts are unchanged. The release evidence separates CI, model-free enforcement checks and the later model-enabled session.
 
 ### Reviewer path
 

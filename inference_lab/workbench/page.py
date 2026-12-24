@@ -310,7 +310,7 @@ def render(view, csv_text):
 <header><div class="wrap">
 <div class="bar"><p class="brand"><strong>OpenClaw Inference Lab</strong> <span>by CompleteTech LLC</span></p><div class="theme">{themes}</div></div>
 <h1>Guarded CPU inference</h1>
-<p class="lede">Private field report on a seven-segment meter classifier with synthetic inputs and exact-output checks.</p>
+<p class="lede">Field report on a seven-segment meter classifier with synthetic inputs and exact-output checks.</p>
 <nav aria-label="Sections"><a href="#main">Summary</a><a href="#decision">Threshold</a><a href="#pairs">Pairs</a><a href="#quality">Quality</a><a href="#envelope">Machine</a><a href="#restore">Restoration</a><a href="#method">Method</a><a href="#raw">Raw data</a></nav>
 </div></header>
 <main id="main" class="wrap">

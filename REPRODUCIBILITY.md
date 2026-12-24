@@ -2,7 +2,7 @@
 
 ## Accepted boundary
 
-[Signed release `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
+[Signed commit `274b886111c175fe65b8785903a11b4a63c6c1d6`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [Actions run 51253978641](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [operator record OC-016](PROMPTS.md). Results below are independent verifier observations, not a rerun during documentation.
 
 | Check | What passed |
 |---|---|
@@ -34,7 +34,7 @@ For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,30
 
 ## Earlier M2 local release
 
-**Signed release:** `7eadcb66dab85e9fd893310be6ea83c28d2c6675`. Source: independent operator verification reported in [OC-009](PROMPTS.md#oc-009--operator--builder--evidence-checkpoint). This checkpoint did not rerun the release.
+**Signed commit:** `7eadcb66dab85e9fd893310be6ea83c28d2c6675`. Source: independent operator verification reported in [OC-009](PROMPTS.md#oc-009--operator--builder--evidence-checkpoint). This checkpoint did not rerun the release.
 
 **Disconnected checks:** 30 Python and 3 Node tests passed, zero skipped. Duplicate-key request and grant tests left no database. After SIGKILL at output rename, recovery reconciled the archive and retry left it untouched.
 

@@ -23,13 +23,25 @@
   "visibility": "private"
  },
  "outputs": {
+  "README.md": {
+   "bytes": 15007,
+   "fingerprint": "8082015d16fbadd87b13a84742fec8fedadf831b36d76a4ff622cf6869ae64c4",
+   "repository_id": 1508087950,
+   "sha256": "7057154039e4715fdbde040cc509c391d4cf05e9a390be5c6b42d5f3529c80ea",
+   "staged_description": {
+    "live_description_sha256": "b7fd0f2c2ab547a9925db93b9d177e2125c13f5699737aaa4d7105420318a6ab",
+    "sha256": "e0e2dd6b07fed43beef7aed08b996ebcf0d0853fdef2d9bfbf04358d13159677",
+    "text": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original."
+   },
+   "tagline_sha256": "248a030510fc0a4fd8a7fb9edca458b64f9c7d4658cca7c69769d6cc50633b33"
+  },
   "banner.png": {
-   "bytes": 97829,
+   "bytes": 97222,
    "chips": [
     {
      "box": [
       520,
-      243.0,
+      241.5,
       169.0,
       38
      ],
@@ -40,7 +52,7 @@
     {
      "box": [
       701.0,
-      243.0,
+      241.5,
       180.8,
       38
      ],
@@ -51,7 +63,7 @@
     {
      "box": [
       893.8,
-      243.0,
+      241.5,
       172.0,
       38
      ],
@@ -60,7 +72,7 @@
      "text": "Verified restore"
     }
    ],
-   "fingerprint": "ce485a2e9916846eba6a9d50a89f1d8477c9d0e07c9734ddd020ec8a8f856e82",
+   "fingerprint": "604b418d8f192259699b5794d5f5126e83b8a59f94351aba6da5a34cb7feb19d",
    "icon_source": "repo",
    "px": [
     2560,
@@ -68,13 +80,23 @@
    ],
    "repository_id": 1508087950,
    "scale": 2,
-   "sha256": "3d5a22e71dae1eed23536cef564a9463fa1078fc2c967e8bea5aea40fe885601"
+   "sha256": "1ee608318ba455edee18bb67f415fd91d3c5b37d81a0562e66fd9201cb216c83",
+   "staged_description": {
+    "live_description_sha256": "b7fd0f2c2ab547a9925db93b9d177e2125c13f5699737aaa4d7105420318a6ab",
+    "sha256": "e0e2dd6b07fed43beef7aed08b996ebcf0d0853fdef2d9bfbf04358d13159677",
+    "text": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original."
+   }
   },
   "card.svg": {
-   "bytes": 21237,
-   "fingerprint": "ce485a2e9916846eba6a9d50a89f1d8477c9d0e07c9734ddd020ec8a8f856e82",
+   "bytes": 24947,
+   "fingerprint": "604b418d8f192259699b5794d5f5126e83b8a59f94351aba6da5a34cb7feb19d",
    "repository_id": 1508087950,
-   "sha256": "08993ea9108a2693572d5307da12a48c4c4b84bc21f7cedf59369ec190bfe5e8"
+   "sha256": "d6972fc305349d7912e1f2c5d68d1de3e9a5026ab8c2e74a18c256add055595c",
+   "staged_description": {
+    "live_description_sha256": "b7fd0f2c2ab547a9925db93b9d177e2125c13f5699737aaa4d7105420318a6ab",
+    "sha256": "e0e2dd6b07fed43beef7aed08b996ebcf0d0853fdef2d9bfbf04358d13159677",
+    "text": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original."
+   }
   }
  },
  "schema": 1,

@@ -8,7 +8,7 @@
 
 Headings count requests in this project from OC-001. Continue from the last heading here, even after a failed attempt. Expand **Original wording** to read a request. Numbers and observation keys in earlier verbatim quotes refer to the original receipts in the [historical appendix](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/blob/3be19c2a3f728d78da8eb1ce590d157c9fffb54c/PROMPTS.md). Archived skills keep their historical filenames.
 
-Public-safe task content only. Exclude transport/runtime envelopes, private instructions, hidden reasoning, identities, secrets, machine paths, device data and raw tool output. Number each new user or authored agent prompt in order, including retries, corrections and failed attempts; never overwrite an earlier entry to hide a failure. Mark redactions in place. Link versioned local prompt files rather than repeating them. Record verification failures as outcomes, not imaginary prompts.
+Public-safe task content only. Exclude transport/runtime envelopes, private instructions, hidden reasoning, identities, secrets, machine paths, device identifiers and raw transcripts. Device models and sanitized timings appear where a study needs them. Number each new user or authored agent prompt in order, including retries, corrections and failed attempts; never overwrite an earlier entry to hide a failure. Mark redactions in place. Link versioned local prompt files rather than repeating them. Record verification failures as outcomes, not imaginary prompts.
 
 ## OC-001 · operator → builder · initial request
 
@@ -250,7 +250,7 @@ Follow-up: the operator accepted the corrected boundary, then submitted the four
 
 </details>
 
-Design model, as reported by the session runtime: `openrouter/anthropic/claude-sonnet-5.6`. Visual and factual review pending.
+Design model, as reported by the session runtime: `openrouter/anthropic/claude-sonnet-5.6`. A later review is recorded in OC-019.
 
 ## OC-019 · operator → builder · visual and navigation fixes
 

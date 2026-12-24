@@ -72,11 +72,13 @@ Operator-verified physical experiments on a Dell Inspiron 16 Plus 7630 over Open
 | OC-039 | CUDA meter batch | −0.64% [−4.42, +1.09]. Rejected, dense restored. |
 | OC-040 | Guest kernels | Original, candidate, fresh original. Descriptive only, no promotion. |
 
+The GPU and guest figures are operator observations recorded in [OC-041](PROMPTS.md#oc-041--operator--builder--physical-research-report). They have no separate receipt file in this repository.
+
 The runs are never aggregated. The direct browser, CUDA CLI and guest recovery checks are separate operator evidence. Guides: [SYSTEMS.md](SYSTEMS.md).
 
 ```mermaid
 sequenceDiagram
-    participant A as OpenClaw agent (Lighthouse)
+    participant A as OpenClaw agent (controller)
     participant S as Six-tool skill
     participant P as NVIDIA OpenShell proxy
     participant B as Operator TLS broker + fixed-command OpenSSH

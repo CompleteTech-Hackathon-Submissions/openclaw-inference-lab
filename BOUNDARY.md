@@ -1,6 +1,6 @@
 # Disposable OpenShell → SSH proof
 
-**Independently accepted for the scoped route.** On [signed release `274b886`](REPRODUCIBILITY.md#accepted-boundary) the real pinned `--test` returned 0. The separate native Gateway `tools.invoke` check also passed. Neither used a model. The earlier OC-011 failure remains recorded: the broker refused an IP CONNECT authority. The corrected launcher requests hostname CONNECT and the broker accepts **only** `device-lab.test:443`.
+**Independently accepted for the scoped route.** On [signed commit `274b886`](REPRODUCIBILITY.md#accepted-boundary) the real pinned `--test` returned 0. The separate native Gateway `tools.invoke` check also passed. Neither used a model. The earlier OC-011 failure remains recorded: the broker refused an IP CONNECT authority. The corrected launcher requests hostname CONNECT and the broker accepts **only** `device-lab.test:443`.
 
 **OC-021 update.** The inference extension uses the same six action paths, host pin and forced command. At signed commit `4cf070c0c5798ce123812bc642234a65dc086494` (CI `51269426854`), 63 Python and 4 Node checks passed. Isolated boundary **regression tests** verified both rollback and retention: one SQLite run reached no confirmation and exited 3, and a separate run confirmed and exercised undo. Both are preserved. **Real agent evidence** is separate: the [OC-022 to OC-024 session](CASE_STUDY.md) retained nothing.
 

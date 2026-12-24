@@ -1,6 +1,6 @@
 <!-- showcase:banner:start -->
 <p align="center">
-  <img src="docs/images/banner.png" alt="openclaw-device-lab by CompleteTech LLC" width="100%">
+  <img src="docs/images/banner.png" alt="openclaw-inference-lab by CompleteTech LLC" width="100%">
 </p>
 <!-- showcase:banner:end -->
 
@@ -12,9 +12,14 @@
 
 # OpenClaw Inference Lab
 
+<!-- showcase:badges:start -->
+![Language Python](https://img.shields.io/badge/language-Python-1E3A8A)
+![Type Plugin](https://img.shields.io/badge/type-Plugin-005ADD)
+<!-- showcase:badges:end -->
+
 <!-- showcase:tagline:start -->
-<!-- showcase:tagline:generated sha256=28bbcc7e0f8fc6ff843615c5678df093e0a117b27a84d31c142715939a97c596 -->
-**Run bounded gzip and SQLite tuning experiments with OpenClaw and keep only verified gains.**
+<!-- showcase:tagline:generated sha256=97b1059728649035f8f582c100ac1fbb3f79ac189f66b6f38b003224a825cbc9 -->
+**Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original.**
 <!-- showcase:tagline:end -->
 
 </div>
@@ -229,13 +234,13 @@ Across OC-012 to OC-015 there were 20 calls: one denied, and 19 bound receipts m
 
 ## More detail
 
-**Evidence:** [signed release `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [disconnected CI run](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) · [native turns](REPRODUCIBILITY.md#native-operator-session). These are separate evidence. The opt-in OpenShell and pinned SSH route was independently accepted on that release. Local operation remains the default.
+**Evidence:** [signed commit `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [disconnected CI run](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) · [native turns](REPRODUCIBILITY.md#native-operator-session). These are separate evidence. The opt-in OpenShell and pinned SSH route was independently accepted on that release. Local operation remains the default.
 
 - **SQLite report lane:** [operator guide and verifier rules](REPORT.md) for the first milestone.
 - **Workbench:** the [offline generator](WORKBENCH.md) turns a private inspection report into an [interactive page](reports/index.html), a field report and matched pairs.
 - **CPU inference:** [Local CLI and replay](INFERENCE.md) independently checked at `7e73bbf` (54 Python and 3 Node checks). The [six-tool inference lane](NATIVE.md#native-inference-review) and its guarded route have later [operator-reported checks and one agent session](CASE_STUDY.md), which retained no change.
 - **What the timings cover:** synthetic workloads measured on the target. They say nothing about whole-device speed or end-to-end agent performance.
-- **What the boundary covers:** one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. Read the [scope and trust limits](BOUNDARY.md#scope-and-trust).
+- **What the boundary covers:** in the disposable studies, one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. Read the [scope and trust limits](BOUNDARY.md#scope-and-trust).
 - **How the native session was wired:** the model-enabled controller ran outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
 - **Recovery mode** allows status and restore. It can change state by undoing or reconciling work, so it is not read-only.
 - **Records:** [reproducibility evidence](REPRODUCIBILITY.md), [native protocol](NATIVE.md), [boundary design](BOUNDARY.md), [plan](PLAN.md) and [numbered prompts](PROMPTS.md).
