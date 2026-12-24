@@ -1,11 +1,11 @@
 {
  "outputs": {
   "social-preview.png": {
-   "bytes": 90611,
+   "bytes": 629852,
    "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
    "live_social_preview": true,
    "repository_id": 1508087950,
-   "sha256": "67b2736fcd39d7d284855a73afaa99fe2ac3962e48fad10587efbffa64dea414"
+   "sha256": "65a571afd8777c8bf7244767b7d77a3f68924db5ecc4f879867d76f55763d21b"
   }
  },
  "schema": 1,
