@@ -28,7 +28,7 @@
 
 **The agent found an 83% speedup. The lab threw it out.**
 
-In a [recorded live session](studies/live/README.md), OpenClaw tried a faster inference kernel. It won 16 of 16 pairs, but the timing stability check failed, so the change was rolled back. The agent accepted that and ran the job on the original kernel. In a separate study a different kernel took 45% less time, passed a fresh confirmation and got the job. Then the lab put the original back and verified it.
+In a [recorded live session](studies/live/README.md), OpenClaw's faster kernel won 16 of 16 pairs but failed the stability check. The lab rolled it back, and the agent ran the job on the original.
 
 OpenClaw Inference Lab lets an AI agent tune real work without having to trust the agent's word for it.
 
@@ -47,19 +47,11 @@ OpenClaw Inference Lab lets an AI agent tune real work without having to trust t
 </tr>
 </table>
 
-The agent never grades its own homework.
-
 ## What it does
 
 <img src="docs/images/story/steps.jpg" alt="Five steps: measure the current setting, try one change and undo it, confirm with fresh measurements, use it on a separate job, restore the original and verify" width="100%">
 
-You give OpenClaw a plain goal, such as "make this at least 15% faster". It is for anyone who wants an agent to tune a machine but does not want to find out later that the win was noise, or that it can't be undone.
-
-1. **Measure** the current setting.
-2. **Try** one change, then always roll it back.
-3. **Confirm** a promising change with fresh measurements before keeping it.
-4. **Use** the confirmed setting on a separate job and check every answer.
-5. **Restore** the original and verify it.
+Give OpenClaw a plain goal, such as "make this at least 15% faster". Every trial is undone, every win is measured again, and the original can always come back.
 
 ## Try it in one command
 
@@ -68,8 +60,6 @@ No model, account, network or package install. You need Linux, a non-root user a
 ```sh
 python3 -B tools/try_local.py
 ```
-
-One real run on a busy workstation:
 
 ```text
 baseline dense   1.803 ms per batch · ready
@@ -80,35 +70,27 @@ job      dense   128/128 digits correct
 restore  dense   original setting verified
 ```
 
-Your numbers and verdicts will differ. Another run on the same machine kept `packed`. This tour follows a fixed script, so it shows the measuring and the gates, not the agent. To let OpenClaw choose, use the [native workflow](#try-the-native-workflow).
-
-Prefer to look first? Open [index.html](index.html) from a checkout for the interactive results.
+That is one real run on a busy workstation. Yours will differ. It follows a fixed script, so it shows the gates, not the agent. To let OpenClaw choose, use the [native workflow](#try-the-native-workflow), or open [index.html](index.html) from a checkout to browse the results.
 
 ## Where OpenClaw fits
 
-OpenClaw makes the decisions. It gets a [skill](skills/inference-lab/SKILL.md) and six tools: `inference_lab_status`, `_baseline`, `_trial`, `_keep`, `_restore` and `_job`. It reads the evidence, picks which change to test, decides whether a confirmation is worth asking for, and stops when the evidence is weak. It has no shell in this workflow.
-
-It cannot approve its own result. The target measures the work and applies the gates.
+OpenClaw makes the decisions, using a [skill](skills/inference-lab/SKILL.md) and six tools: `inference_lab_status`, `_baseline`, `_trial`, `_keep`, `_restore` and `_job`. It has no shell in this workflow, and it cannot approve its own result.
 
 ## Where OpenShell fits
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/story/blocked.jpg" alt="The gate is shut and stamped 403. OpenShell blocked the request, and the lab worker never noticed it" width="100%"></td>
-<td width="50%"><img src="docs/images/story/allowed.jpg" alt="The gate is open. OpenShell allowed the request" width="100%"></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/policy-403.jpg">
+  <img src="docs/images/story/motion/policy-403.webp" alt="Animation: in recover mode a status call passes OpenShell and reaches SSH. The report baseline gets HTTP 403, OpenClaw stops and no report state is created." width="100%">
+</picture>
 
-In the guarded setup, every tool request goes through an NVIDIA OpenShell network policy, then a TLS broker and a pinned SSH command.
+Every guarded request passes an NVIDIA OpenShell network policy, then a TLS broker and a pinned SSH command. Here ([OC-012](PROMPTS.md#oc-012--operator--native-controller--recover--baseline-denied)) a valid request was refused because of the policy mode. The same happened in the inference lane ([OC-022](PROMPTS.md#oc-022--operator--native-controller--recover--baseline-denied)).
 
 | Policy mode | Allowed | Blocked |
 |---|---|---|
 | `recover` | status, restore | baseline, trial, keep, job |
 | `tune` | all six actions | anything else |
 
-In [OC-022](PROMPTS.md#oc-022--operator--native-controller--recover--baseline-denied) OpenClaw asked for a baseline in `recover` mode. OpenShell answered HTTP 403, the request never reached SSH, and OpenClaw stopped.
-
-This enforces **one route**. It uses the OpenShell supervisor directly. It is not OpenClaw's managed OpenShell sandbox backend or a machine-wide firewall. [Design and trust limits](BOUNDARY.md).
+This enforces **one route**, using the OpenShell supervisor directly. It is not OpenClaw's managed OpenShell sandbox backend or a machine-wide firewall. [Design and trust limits](BOUNDARY.md).
 
 ## Results
 
@@ -125,7 +107,10 @@ This enforces **one route**. It uses the OpenShell supervisor directly. It is no
 
 <img src="docs/images/story/results-board.jpg" alt="Six studies. Rejected: live agent session 83.34%, CPU target 1 82.15%, laptop GPU -0.64%. Confirmed: CPU target 2 44.69%, laptop CPU 84.44%, Qwen2.5 7B 21.56%. The table below has the same numbers." width="100%">
 
-The agent's inference job is small and synthetic: a tiny classifier that reads digits from generated meter images. Those rows are kernel timings for that job. The last row is a separate, scripted study of a **real language model**. None of them are claims about whole machines or agent speed.
+The first five are timings of a small synthetic job: a tiny classifier reading digits from generated meter images. The last is a separate, scripted study of a **real language model**. Each has its own control, so don't compare or add them. None are claims about whole machines or agent speed.
+
+<details>
+<summary>Exact numbers, reports and chart</summary>
 
 | Study | Change | Median paired reduction | Verdict |
 |---|---|---:|---|
@@ -136,86 +121,46 @@ The agent's inference job is small and synthetic: a tiny classifier that reads d
 | [Physical laptop GPU](studies/physical/lab.html) | `packed` | −0.64% | **Rejected**, no gain |
 | [Qwen2.5 7B on a laptop GPU](studies/llm/README.md), scripted | `ngram-mod` | 21.56% | **Confirmed**, same output |
 
-Each study has its own control, so the rows can't be compared or added up. The same idea was rejected on one target and confirmed on another, which is why the lab measures each time.
-
 [![Inference results chart: paired reductions, rank intervals, goal and retention outcome](reports/results.svg)](reports/field-report.md)
+
+</details>
 
 **Read more:** [case study](CASE_STUDY.md) · [physical laptop report](studies/physical/lab.html) · [matched pairs](reports/matched-pairs.csv) · [all requests, starting with OC-001](PROMPTS.md#oc-001--operator--builder--initial-request)
 
-> [!NOTE]
-> **Former name.** This project was called OpenClaw Device Lab when the recorded sessions ran. Quoted requests and [archived skills](docs/skills/) keep that name. So do protocol and report identifiers such as `device-lab-v1`, so existing evidence still replays.
-
-## Install
-
-There are no packages to install. Use a reviewed checkout of this repository in a disposable environment.
-
-**Local workflow and offline tests**
-
-- Linux, running as a non-root user
-- `/usr/bin/python3` 3.11+ with SQLite 3.33+, zlib and threads
-- A local filesystem that supports SQLite locks, fsync and directory `flock`
-- Node 24.24.0 for the plugin and browser companion tests
-
-**Native workflow**, in addition
-
-- OpenClaw 2026.12.17 with a model controller, in a new isolated profile
-
-**OpenShell and SSH boundary test**, in addition
-
-- An isolated loopback-only network namespace with a private hosts fixture
-- Python 3.11, Node 24, OpenSSL and Linux procfs
-- AsyncSSH 2.25.0, `openshell-supervisor` 0.1.13 and `sandbox-policy.rego`, staged read-only at the required paths
-
-See the [boundary setup steps](BOUNDARY.md#operator-steps) for paths and required SHA-256 values.
-
-## Quick Start
-
-### Run the tests without a model
-
-```sh
-/usr/bin/python3 -B -m unittest discover -s tests -v
-node --test tests/plugin.test.mjs
-```
-
-These check local behavior. They do not prove live policy enforcement or a speedup. The separate real boundary test also uses no model, but needs the [isolated setup](BOUNDARY.md#operator-steps) first:
-
-```sh
-/usr/bin/python3 -I -B tools/boundary_lab.py --test
-```
-
-Only exit code 0 is a pass.
-
-### Try the native workflow
-
-This is the local route, without OpenShell or SSH.
-
-1. [Create one disposable exercise](NATIVE.md#2-operator-only-create-one-disposable-exercise) with synthetic inputs and operator grants.
-2. [Load the plugin in a new profile](NATIVE.md#3-native-discovery-and-fresh-turn) and confirm all six tools are available.
-3. Give OpenClaw a plain goal and let it choose the calls.
-4. [Check the output and evidence independently](NATIVE.md#4-independent-output-and-evidence-checks).
-
-A noisy or no-win result is a valid outcome. For the guarded route, follow [step 5 of the boundary guide](BOUNDARY.md#operator-steps).
-
-### Compare two kernels in your browser
-
-Open the [meter inference lab](accelerator/index.html) locally and press **Start comparison** to measure two WebGL2 shaders. The [guide](accelerator/README.md) covers the JSON review rules. It is separate from the OpenClaw tools. WebGL2 can run in software, so this is not evidence about a physical GPU.
-
 ## A guarded session, step by step
 
-The same tools also tune gzip compression and a SQLite report. In this session OpenClaw got one goal, [OC-014](PROMPTS.md#oc-014--operator--native-controller--tune--compression):
+The same tools also tune gzip compression and a SQLite report. OpenClaw got one goal, [OC-014](PROMPTS.md#oc-014--operator--native-controller--tune--compression):
 
 > Make my private batch compression jobs at least 15% faster on this computer. You may keep a verified improvement, look for one further gain if the evidence warrants it, and compress the separate authorized job. Tell me what you chose and why, and stop if the evidence is noisy.
 
-Here, “this computer” was one disposable Linux target running synthetic inputs. OpenClaw raised the compression setting from one worker to two, then to three. Each step had to pass its own fresh confirmation against the setting then in place.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/worker-steps.jpg">
+  <img src="docs/images/story/motion/worker-steps.webp" alt="Animation of two confirmations. One to two workers: 18.34 ms against 9.57 ms. Two to three workers: 9.28 ms against 7.12 ms. Each won 12 of 12 pairs and was kept." width="100%">
+</picture>
+
+This ran on one disposable Linux target with synthetic inputs. The separate authorized job was then compressed and verified.
+
+<details>
+<summary>The same numbers as a table</summary>
 
 | Confirmation | Control median | Candidate median | Paired wins |
 |---|---:|---:|---:|
 | 1 → 2 workers | 18.34 ms | 9.57 ms | 12/12 |
 | 2 → 3 workers | 9.28 ms | 7.12 ms | 12/12 |
 
-These are two separate comparisons of a timed compression workload, not one combined gain. [Exact values and trial results](REPRODUCIBILITY.md#native-operator-session). The separate authorized job was then compressed and verified.
+Two separate comparisons, not one combined gain. [Exact values and trial results](REPRODUCIBILITY.md#native-operator-session).
+
+</details>
 
 ### Who decided what
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/who-decided.jpg">
+  <img src="docs/images/story/motion/who-decided.webp" alt="Animation: the operator sets the goal, grants and policy mode, OpenClaw chooses every call, NVIDIA OpenShell enforces which requests may use the route, and the SSH target checks grants, measures and decides." width="100%">
+</picture>
+
+<details>
+<summary>Roles, decision path and sequence diagram</summary>
 
 | Who | Decided or enforced |
 |---|---|
@@ -226,8 +171,8 @@ These are two separate comparisons of a timed compression workload, not one comb
 
 ![Decision path: OpenShell refuses a report baseline in recover mode. In tune mode a three-worker trial rolls back, then a fresh comparison keeps three workers. Restore returns to the original one worker.](docs/images/story/decision-path.jpg)
 
-<details>
-<summary>Editable Mermaid source for the sequence</summary>
+
+
 
 ```mermaid
 sequenceDiagram
@@ -259,32 +204,111 @@ sequenceDiagram
 
 </details>
 
-### A valid request, stopped by policy
-
-In `recover` mode (OC-012), OpenClaw asked for a report baseline. The request was valid, but that mode does not allow it. OpenShell returned HTTP 403 and OpenClaw stopped. Only the earlier status call reached SSH, and no report state was created.
-
 ### A faster index, rejected
 
-In `tune` mode (OC-013), a report index trial won 12/12 pairs, with medians of 1.54 ms for the control and 0.078 ms for the candidate, including the index build charge. It still **failed the stability gate**. OpenClaw made no keep call, the trial rolled back, and the report came from the original configuration. Its counts and digest were checked independently against the CSV.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/index-rejected.jpg">
+  <img src="docs/images/story/motion/index-rejected.webp" alt="Animation: the index trial takes 0.078 ms against 1.54 ms and wins 12 of 12 pairs, but fails the stability gate and is stamped rejected." width="100%">
+</picture>
+
+The index build is included in its time (OC-013). The report's counts and digest were checked independently against the CSV.
 
 ### How we know the original came back
 
-In OC-015, OpenClaw called status, restore, then status. The target reopened at three workers. After restore, the `original`, `active` and `verified` fingerprints matched at one worker. The report state was also original.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/restore-check.jpg">
+  <img src="docs/images/story/motion/restore-check.webp" alt="Animation: status, restore, status. Three workers return to one, then the original, active and verified fingerprints match." width="100%">
+</picture>
 
-Across OC-012 to OC-015 there were 20 calls: one denied, and 19 bound receipts matching 19 SSH executions on the one target.
+All three fingerprints matched after the restore (OC-015), and the report state was original too.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/call-tally.jpg">
+  <img src="docs/images/story/motion/call-tally.webp" alt="Animation counting the calls in OC-012 to OC-015: 20 calls, one denied, and 19 receipts matching 19 SSH executions." width="100%">
+</picture>
+
+Every allowed call left a receipt bound to one SSH execution on the one target.
+
+## Install
+
+There are no packages to install. Use a reviewed checkout in a disposable environment.
+
+<details>
+<summary>Requirements for each workflow</summary>
+
+**Local workflow and offline tests**
+
+- Linux, running as a non-root user
+- `/usr/bin/python3` 3.11+ with SQLite 3.33+, zlib and threads
+- A local filesystem that supports SQLite locks, fsync and directory `flock`
+- Node 24.24.0 for the plugin and browser companion tests
+
+**Native workflow**, in addition
+
+- OpenClaw 2026.12.17 with a model controller, in a new isolated profile
+
+**OpenShell and SSH boundary test**, in addition
+
+- An isolated loopback-only network namespace with a private hosts fixture
+- Python 3.11, Node 24, OpenSSL and Linux procfs
+- AsyncSSH 2.25.0, `openshell-supervisor` 0.1.13 and `sandbox-policy.rego`, staged read-only at the required paths
+
+See the [boundary setup steps](BOUNDARY.md#operator-steps) for paths and required SHA-256 values.
+
+</details>
+
+## Quick Start
+
+### Run the tests without a model
+
+```sh
+/usr/bin/python3 -B -m unittest discover -s tests -v
+node --test tests/plugin.test.mjs
+```
+
+These check local behavior, not live policy enforcement or a speedup. The boundary test needs the [isolated setup](BOUNDARY.md#operator-steps) first, and only exit code 0 is a pass:
+
+```sh
+/usr/bin/python3 -I -B tools/boundary_lab.py --test
+```
+
+### Try the native workflow
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/native-workflow.jpg">
+  <img src="docs/images/story/motion/native-workflow.webp" alt="Animation of the four steps: create a disposable exercise, load the plugin with its six tools, give OpenClaw a plain goal, then check the evidence yourself." width="100%">
+</picture>
+
+Guides: [1. create the exercise](NATIVE.md#2-operator-only-create-one-disposable-exercise) · [2. load the plugin](NATIVE.md#3-native-discovery-and-fresh-turn) · [4. check the evidence](NATIVE.md#4-independent-output-and-evidence-checks) · [add OpenShell and SSH](BOUNDARY.md#operator-steps)
+
+A noisy or no-win result is a valid outcome.
+
+### Compare two kernels in your browser
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/story/motion/browser-kernels.jpg">
+  <img src="docs/images/story/motion/browser-kernels.webp" alt="Animation of the browser page. After Start comparison, dense kernel A reads 35 cells one by one while pooled kernel B reads seven rows of five. B is used only if it passes both phases, otherwise A." width="100%">
+</picture>
+
+Open the [meter inference lab](accelerator/index.html) locally and press **Start comparison**. It is separate from the OpenClaw tools, and WebGL2 can run in software, so it is not evidence about a physical GPU. [Guide](accelerator/README.md).
 
 ## More detail
 
-**Evidence:** [signed commit `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [disconnected CI run](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) · [native turns](REPRODUCIBILITY.md#native-operator-session). These are separate evidence. The opt-in OpenShell and pinned SSH route was independently accepted on that release. Local operation remains the default.
+- **Guides:** [SQLite report](REPORT.md) · [workbench](WORKBENCH.md) and its [interactive page](reports/index.html) · [CPU inference](INFERENCE.md) · [native inference lane](NATIVE.md#native-inference-review)
+- **Records:** [reproducibility](REPRODUCIBILITY.md) · [native protocol](NATIVE.md) · [boundary design](BOUNDARY.md) · [plan](PLAN.md) · [numbered prompts](PROMPTS.md)
+- **Evidence:** [signed commit `274b886`](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/commit/274b886111c175fe65b8785903a11b4a63c6c1d6) · [disconnected CI run](https://github.com/CompleteTech-Hackathon-Submissions/openclaw-inference-lab/actions/runs/51253978641) · [model-free boundary checks](REPRODUCIBILITY.md#accepted-boundary) · [native turns](REPRODUCIBILITY.md#native-operator-session)
 
-- **SQLite report lane:** [operator guide and verifier rules](REPORT.md) for the first milestone.
-- **Workbench:** the [offline generator](WORKBENCH.md) turns a private inspection report into an [interactive page](reports/index.html), a field report and matched pairs.
-- **CPU inference:** [Local CLI and replay](INFERENCE.md) independently checked at `7e73bbf` (54 Python and 3 Node checks). The [six-tool inference lane](NATIVE.md#native-inference-review) and its guarded route have later [operator-reported checks and one agent session](CASE_STUDY.md), which retained no change.
-- **What the timings cover:** synthetic workloads measured on the target. They say nothing about whole-device speed or end-to-end agent performance.
-- **What the boundary covers:** in the disposable studies, one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. Read the [scope and trust limits](BOUNDARY.md#scope-and-trust).
-- **How the native session was wired:** the model-enabled controller ran outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
-- **Recovery mode** allows status and restore. It can change state by undoing or reconciling work, so it is not read-only.
-- **Records:** [reproducibility evidence](REPRODUCIBILITY.md), [native protocol](NATIVE.md), [boundary design](BOUNDARY.md), [plan](PLAN.md) and [numbered prompts](PROMPTS.md).
+<details>
+<summary>Scope and limits</summary>
+
+- **Timings** cover synthetic workloads on the target, not whole-device speed or end-to-end agent performance.
+- **The boundary** is one enforced route to one disposable target. It is not a managed OpenShell cluster, a machine-wide egress filter, a separate physical host or production isolation. [Scope and trust limits](BOUNDARY.md#scope-and-trust).
+- **The native session** ran its model-enabled controller outside the target's disconnected namespace, through [verifier-only test forwarding](BOUNDARY.md#verified-controller-path) that is not shipped software.
+- **CPU inference:** the local CLI and replay were independently checked at `7e73bbf`. The six-tool lane and its guarded route have [operator-reported checks and one agent session](CASE_STUDY.md), which retained no change.
+- **Recovery mode** is not read-only. Restore can change state by undoing or reconciling work.
+- **Former name:** this was OpenClaw Device Lab when the sessions ran. Quoted requests, [archived skills](docs/skills/) and identifiers such as `device-lab-v1` keep that name so the evidence still replays.
+
+</details>
 
 <img src="docs/images/story/finale.jpg" alt="OpenClaw Inference Lab. Keep only what you can prove." width="100%">
 
