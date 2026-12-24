@@ -1,5 +1,7 @@
 # Submission appendix · numbered prompts
 
+**Former name.** The project was called OpenClaw Device Lab when these requests were sent. Quoted wording keeps that name.
+
 **Reading guide** · [OC-001 · initial request](#oc-001--operator--builder--initial-request) · [OC-012 · policy refusal](#oc-012--operator--native-controller--recover--baseline-denied) · [OC-023 · packed trial](#oc-023--operator--native-controller--tune--inference-trial-rolled-back) · [OC-029 · pooled study](#oc-029--operator--native-controller--tune--pooled) · [OC-043 · numbering correction](#oc-043--operator--builder--project-numbering-correction)
 
 **Physical laptop** · [OC-035 · CPU](#oc-035--operator--native-controller--physical-laptop-inference) · [OC-039 · CUDA](#oc-039--operator--native-controller--physical-laptop-gpu) · [OC-040 · guest](#oc-040--operator--native-controller--physical-laptop-guest) · [OC-041 · observations](#oc-041--operator--builder--physical-research-report)

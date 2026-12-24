@@ -1,5 +1,5 @@
 {
-  "description": "Run bounded gzip and SQLite tuning experiments with OpenClaw and keep only verified gains.",
+  "description": "Let OpenClaw tune CPU inference and local jobs behind OpenShell, and keep only verified gains.",
   "topics": ["completetech", "plugin", "python", "openclaw", "performance-tuning", "gzip", "sqlite", "nvidia-openshell"],
   "labels": [
     {"name": "area:controller", "color": "5319e7", "description": "Review how the skill translates goals, selects trials and decides when to stop."},

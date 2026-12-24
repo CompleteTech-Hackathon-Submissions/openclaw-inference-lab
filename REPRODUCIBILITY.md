@@ -28,7 +28,7 @@ A **separate** OpenClaw 2026.12.17 session used OpenAI GPT-6.3 Astra Max and the
 | 1 → 2 | 12/12 | 18,340,771.5 | 9,566,551 | 12/12 |
 | 2 → 3 | 11/12 | 9,278,303.5 | 7,117,844 | 12/12 |
 
-For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,303.5 ns. The [other acceptance checks](README.md#what-the-verifier-should-recompute) still matter, as OC-013 shows. Do not add step percentages. The report confirmation in `--test` and the rejected OC-013 trial were different runs.
+For example, 7,117,844 ns is below 85% of the fresh two-worker control, 9,278,303.5 ns. The [other acceptance checks](REPORT.md#what-the-verifier-should-recompute) still matter, as OC-013 shows. Do not add step percentages. The report confirmation in `--test` and the rejected OC-013 trial were different runs.
 
 **Reconciliation:** 2 + 5 + 10 + 3 = 20 calls. One denied, 19 distinct bound receipts on one target and 19 SSH executions. The environment was disposed after verification. These are workload timings, not agent throughput or whole-machine performance.
 
