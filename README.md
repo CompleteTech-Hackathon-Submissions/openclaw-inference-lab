@@ -26,9 +26,9 @@
 
 ---
 
-**The agent found an 82% speedup. The lab threw it out.**
+**The agent found an 83% speedup. The lab threw it out.**
 
-OpenClaw tried a faster inference kernel. It won 16 of 16 pairs, but its timings were unstable, so the change was rolled back. In a separate study a different kernel ran 45% faster, passed a fresh confirmation and got the job. Then the lab put the original back and verified it.
+In a [recorded live session](studies/live/README.md), OpenClaw tried a faster inference kernel. It won 16 of 16 pairs, but the timing stability check failed, so the change was rolled back. The agent accepted that and ran the job on the original kernel. In a separate study a different kernel took 45% less time, passed a fresh confirmation and got the job. Then the lab put the original back and verified it.
 
 OpenClaw Inference Lab lets an AI agent tune real work without having to trust the agent's word for it.
 
@@ -90,6 +90,7 @@ The inference job is small and synthetic: a tiny classifier that reads digits fr
 
 | Study | Change | Median paired reduction | Verdict |
 |---|---|---:|---|
+| [Live agent session](studies/live/README.md) | `packed` | 83.34% | **Rejected**, unstable |
 | [Disposable CPU target 1](reports/field-report.md) | `packed` | 82.15% | **Rejected**, unstable |
 | [Disposable CPU target 2](studies/pooled/field-report.md) | `pooled` | 44.69% | **Confirmed**, used, restored |
 | [Physical laptop CPU](studies/physical/field-report.md) | `packed` | 84.44% | **Confirmed**, used, restored |
