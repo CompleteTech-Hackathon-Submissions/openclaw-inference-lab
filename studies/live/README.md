@@ -23,6 +23,6 @@ Nine agent calls: one denied, and eight that reached the worker. Nothing was kep
 
 ## Files
 
-- [`live-session.json`](live-session.json): exact prompts, agent messages, tool calls and results
+- [`live-session.json`](live-session.json): exact prompts, agent messages, tool calls and results. The prompts are also numbered [OC-044 to OC-047](../../PROMPTS.md#oc-044--operator--native-controller--recover--live-session-test-turn), including the test turn
 - [`replay-events.json`](replay-events.json): the short event list used for the video, with shortened quotes
 - [`openshell.log`](openshell.log): OpenShell's own decisions. It also includes three launcher startup probes for each policy switch, which are not agent calls.
