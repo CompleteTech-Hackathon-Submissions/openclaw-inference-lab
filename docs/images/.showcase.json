@@ -1,14 +1,14 @@
 {
- "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
- "fingerprint": "ce485a2e9916846eba6a9d50a89f1d8477c9d0e07c9734ddd020ec8a8f856e82",
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
  "inputs": {
-  "description": "Run bounded gzip and SQLite tuning experiments with OpenClaw and keep only verified gains.",
-  "icon_sha256": "c5b0e3b83fbbf5bc2db02f712cb848dbb4597aba5ca14bab5d32220cb44ec9ee",
+  "description": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original.",
+  "icon_sha256": "85d47ff861f7cba6a376cc489a24746cc44690f7c814a7ca48181523648468bf",
   "language": "Python",
-  "license": null,
+  "license": "MIT",
   "override_sha256": null,
   "owner": "CompleteTech-Hackathon-Submissions",
-  "repo": "openclaw-device-lab",
+  "repo": "openclaw-inference-lab",
   "topics": [
    "completetech",
    "gzip",
@@ -72,7 +72,7 @@
      "text": "Verified restore"
     }
    ],
-   "fingerprint": "604b418d8f192259699b5794d5f5126e83b8a59f94351aba6da5a34cb7feb19d",
+   "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
    "icon_source": "repo",
    "px": [
     2560,
@@ -80,23 +80,13 @@
    ],
    "repository_id": 1508087950,
    "scale": 2,
-   "sha256": "1ee608318ba455edee18bb67f415fd91d3c5b37d81a0562e66fd9201cb216c83",
-   "staged_description": {
-    "live_description_sha256": "b7fd0f2c2ab547a9925db93b9d177e2125c13f5699737aaa4d7105420318a6ab",
-    "sha256": "e0e2dd6b07fed43beef7aed08b996ebcf0d0853fdef2d9bfbf04358d13159677",
-    "text": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original."
-   }
+   "sha256": "1ee608318ba455edee18bb67f415fd91d3c5b37d81a0562e66fd9201cb216c83"
   },
   "card.svg": {
    "bytes": 24947,
-   "fingerprint": "604b418d8f192259699b5794d5f5126e83b8a59f94351aba6da5a34cb7feb19d",
+   "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
    "repository_id": 1508087950,
-   "sha256": "d6972fc305349d7912e1f2c5d68d1de3e9a5026ab8c2e74a18c256add055595c",
-   "staged_description": {
-    "live_description_sha256": "b7fd0f2c2ab547a9925db93b9d177e2125c13f5699737aaa4d7105420318a6ab",
-    "sha256": "e0e2dd6b07fed43beef7aed08b996ebcf0d0853fdef2d9bfbf04358d13159677",
-    "text": "Run guarded CPU inference tuning with OpenClaw and OpenShell, keeping only verified gains and restoring the original."
-   }
+   "sha256": "d6972fc305349d7912e1f2c5d68d1de3e9a5026ab8c2e74a18c256add055595c"
   }
  },
  "schema": 1,

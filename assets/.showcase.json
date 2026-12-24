@@ -1,11 +1,11 @@
 {
  "outputs": {
   "social-preview.png": {
-   "bytes": 81735,
-   "fingerprint": "ce485a2e9916846eba6a9d50a89f1d8477c9d0e07c9734ddd020ec8a8f856e82",
+   "bytes": 90611,
+   "fingerprint": "ae2a3e5da190cce6f14e1d0b616d125876ffeaed3424ef7f2acac3c73d7f4888",
    "live_social_preview": true,
    "repository_id": 1508087950,
-   "sha256": "e884c31ba527d205cf9f6945118cee7a4e4d9012645a936516aeac71e2fde4c6"
+   "sha256": "67b2736fcd39d7d284855a73afaa99fe2ac3962e48fad10587efbffa64dea414"
   }
  },
  "schema": 1,
